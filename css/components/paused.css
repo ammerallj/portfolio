@@ -70,7 +70,7 @@ body.is-paused .page-field {
 
 .pause-mind {
   max-width: var(--width-right-column);
-  font-size: var(--size-lg);
+  font-size: var(--size-sm);
   line-height: 1.4;
 }
 
@@ -82,13 +82,13 @@ body.is-paused .page-field {
 }
 
 .pause-prev {
-  font-size: var(--size-lg);
+  font-size: var(--size-sm);
   line-height: 1.4;
 }
 
 .pause-links a {
   color: inherit;
-  font-size: var(--size-lg);
+  font-size: var(--size-sm);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -282,7 +282,7 @@ html.is-portfolio-open .portfolio-page {
   grid-row: 3;
   align-self: end;
   max-width: var(--width-right-column);
-  font-size: var(--size-lg);
+  font-size: var(--size-sm);
   line-height: 1.4;
 }
 
