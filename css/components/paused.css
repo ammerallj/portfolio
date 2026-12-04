@@ -151,6 +151,8 @@ body.is-paused .page-field {
   gap: 3.25%;
 }
 .pause-still-frame--single { align-items: center; }
+/* A still that already carries its own grey staging fills the frame edge to edge. */
+.pause-still-frame--fill img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Hanging card, like the Messaging collage's: the browser window starts inside the
    frame's top-left and runs off its right and bottom edges, so it is cropped by
    the frame rather than sitting white on a white-ish field. */
