@@ -307,10 +307,10 @@ html.is-portfolio-open .portfolio-page {
     opacity: 0;
     transition: opacity 0.3s ease;
   }
-  /* The clip has no intrinsic size until it loads, so size it from its own ratio (3360 x 2280, uncropped). */
+  /* The clip has no intrinsic size until it loads, so size it from its own ratio (set inline as --still-ratio, uncropped). */
   video.portfolio-still {
-    width: min(calc(52vh * 3360 / 2280), calc(7 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 120px));
-    aspect-ratio: 3360 / 2280;
+    width: min(calc(52vh * var(--still-ratio, 1.5)), calc(7 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 120px));
+    aspect-ratio: var(--still-ratio, 3 / 2);
     object-fit: contain;
   }
   .portfolio-title { transition: opacity 0.3s ease; }
