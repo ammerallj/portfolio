@@ -123,81 +123,28 @@ body.is-paused .page-field {
 
 .pause-nowrap { white-space: nowrap; }
 
-/* CASE-STUDY STILLS — a grid of one still per project, each captioned with the
-   project's name underneath. Stacked under the support block on small screens;
-   on wide ones it sits in the right three columns (see the 769 block). */
+/* SELECTED WORK LIST — the three projects as one group: a bold name over a grey
+   line of context (who, when). Stacked under the support block on small screens;
+   on wide ones it sits in the last third of the columns. The stills that went
+   with it are parked in images/ (ax-meta-browser.jpg, messaging-send-share.webp,
+   threadscape-thoughts.webp); their staging rules are in git history (5b827c4). */
 .pause-stills {
   grid-row: 4;
   margin: var(--gap-group) 0 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap-content);
-}
-.pause-stills figure { margin: 0; }
-/* The staging is the Facebook Messaging page's: a flat #ececec frame, 729:500,
-   with the stills as 8px-radius cards floating in it on a soft ambient shadow
-   (the collage's own rules live in project-overview.css). */
-.pause-still-frame {
-  aspect-ratio: 729 / 500;
-  background-color: #ececec;
-  border-radius: 4px;
-  overflow: hidden;
-  container-type: inline-size;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 3.25%;
-}
-.pause-still-frame--single { align-items: center; }
-/* Two phones on the frame, hanging: they start a little below the top and the
-   frame crops their bottoms, like the Messaging collage's cards. */
-.pause-still-frame--phones img {
-  display: block;
-  flex: 0 0 auto;
-  width: 66cqw;
-  max-width: none;
-  height: auto;
-  margin-top: 7cqw;
-  filter: drop-shadow(0 0 28px rgba(0, 0, 0, 0.2));
-}
-/* A still that already carries its own grey staging fills the frame edge to edge. */
-.pause-still-frame--fill img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Hanging card, like the Messaging collage's: the browser window starts inside the
-   frame's top-left and runs off its right and bottom edges, so it is cropped by
-   the frame rather than sitting white on a white-ish field. */
-.pause-still-frame--hang { justify-content: flex-start; align-items: flex-start; }
-.pause-still-frame--hang img {
-  display: block;
-  flex: 0 0 auto;
-  width: 110cqw;
-  max-width: none;
-  height: auto;
-  margin: 9cqw 0 0 9cqw;
-  border-radius: 8px 0 0 0;
-  box-shadow: 0 0 50px 6px rgba(0, 0, 0, 0.18);
-}
-.pause-still-frame--single img {
-  display: block;
-  width: 84%;
-  height: auto;
-  border-radius: 8px;
-  box-shadow: 0 0 50px 6px rgba(0, 0, 0, 0.18);
-}
-/* Caption: a bold title over a grey line of context (who, when). */
-.pause-stills figcaption {
-  margin-top: var(--space-sm, 12px);
   display: flex;
   flex-direction: column;
+  gap: var(--gap-group);
   font-size: var(--size-lg);
   line-height: 1.3;
 }
-.pause-stills figcaption strong { font-weight: 600; color: var(--color-black); }
-.pause-stills figcaption span { font-weight: 400; color: rgba(0, 0, 0, 0.45); }
+.pause-stills li { display: flex; flex-direction: column; }
+.pause-stills strong { font-weight: 600; color: var(--color-black); }
+.pause-stills span { font-weight: 400; color: rgba(0, 0, 0, 0.45); }
 @media (min-width: 769px) {
-  /* The right seven of the twelve columns: 7 x (100vw - 316px)/12 + 6 x 20px,
-     two tiles across. */
+  /* The last four of the twelve columns: 4 x (100vw - 316px)/12 + 3 x 20px,
+     centred on the frame's height. */
   .pause-stills {
     grid-row: auto;
     grid-column: auto;
@@ -206,9 +153,7 @@ body.is-paused .page-field {
     top: 50%;
     translate: 0 -50%;
     margin: 0;
-    width: calc(58.333vw - 64.33px);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap-group) 20px;
+    width: calc(33.333vw - 45.33px);
   }
 }
 
