@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7226a324" />
+  <link rel="stylesheet" href="style.css?v=311ecb86" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -318,7 +318,7 @@
       <div class="site-container portfolio-inner">
         <h2 class="portfolio-title" id="portfolio-title">Selected Work</h2>
         <div class="portfolio-stills" aria-hidden="true">
-          <img class="portfolio-still" data-still="thoughts" src="images/threadscape-thoughts.webp" width="1400" height="950" alt="" loading="lazy" decoding="async">
+          <video class="portfolio-still" data-still="thoughts" data-src="images/thread-card.mp4" width="3360" height="2280" muted loop playsinline preload="none" tabindex="-1"></video>
           <img class="portfolio-still" data-still="share" src="images/messaging-send-share.webp" width="900" height="1042" alt="" loading="lazy" decoding="async">
         </div>
         <p class="portfolio-desc"><span class="pause-line">Some of this work isn't public at the moment.</span> <span class="pause-line">Please reach out for access.</span> <a class="portfolio-email" href="mailto:ammerallj@gmail.com">ammerallj@gmail.com<svg class="portfolio-email-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
@@ -360,6 +360,17 @@
       }
       btn.addEventListener('click', function () { set(true); });
       if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
+      // The Threadscape clip loads on first hover, restarts each time, pauses on leave.
+      var clip = page.querySelector('video[data-src]');
+      var clipItem = page.querySelector('li[data-still="thoughts"]');
+      if (clip && clipItem) {
+        clipItem.addEventListener('mouseenter', function () {
+          if (!clip.getAttribute('src')) clip.setAttribute('src', clip.getAttribute('data-src'));
+          clip.currentTime = 0;
+          var p = clip.play(); if (p && p.catch) p.catch(function () {});
+        });
+        clipItem.addEventListener('mouseleave', function () { clip.pause(); });
+      }
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && root.classList.contains('is-portfolio-open')) { set(false); btn.focus({ preventScroll: true }); }
       });
