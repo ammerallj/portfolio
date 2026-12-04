@@ -186,7 +186,8 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
    hover and keyboard focus draw a white stroke around it, clockwise from the top
    centre. The path (a pill drawn from 12 o'clock) has pathLength="1", so the dash
    runs 0 -> 1 whatever the size. */
-.top-nav-link::before { background: rgba(255, 255, 255, 0.18); }
+.top-nav-link::before { background: var(--color-white); }
+.top-nav .top-nav-link { color: var(--color-black); }
 
 .top-nav-stroke {
   position: absolute;
@@ -198,7 +199,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 }
 .top-nav-stroke path {
   fill: none;
-  stroke: var(--color-white);
+  stroke: var(--color-black);
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
