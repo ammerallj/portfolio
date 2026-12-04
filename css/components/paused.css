@@ -285,11 +285,3 @@ html.is-portfolio-open .top-nav-stroke path { stroke: var(--color-black); }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-page { transition: none; scale: 1; }
 }
-
-/* The pointer is a waving hand, everywhere on the page (links and buttons
-   included — their own cursor:pointer is overridden). An SVG data URL keeps it
-   asset-free; the hotspot is the middle of the 32px hand. */
-body.is-paused,
-body.is-paused * {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext x='16' y='25' font-size='26' text-anchor='middle'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E") 16 16, auto;
-}
