@@ -218,3 +218,9 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 @media (min-width: 681px) {
   .pause-links .pause-modal-open { display: none; }
 }
+
+/* One nav item, so the bar runs the full page width: the hairline fills the
+   space and Portfolio sits on the right gutter. */
+.top-nav { grid-template-columns: minmax(0, 1fr) auto; }
+.top-nav .top-nav-link,
+.top-nav .top-nav-link:first-of-type { justify-self: end; }
