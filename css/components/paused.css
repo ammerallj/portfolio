@@ -123,84 +123,6 @@ body.is-paused .page-field {
 
 .pause-nowrap { white-space: nowrap; }
 
-/* Portfolio link: a button that reads as one of the links above it. */
-.pause-modal-open {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: var(--size-lg);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-.pause-modal-open:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-
-/* The modal: a cream card over a dimmed page. */
-.pause-modal {
-  width: min(640px, calc(100vw - 2 * var(--page-gutter)));
-  max-height: calc(100svh - 2 * var(--page-gutter));
-  margin: auto;
-  padding: var(--gap-group);
-  border: 0;
-  border-radius: 24px;
-  background: var(--color-bg);
-  color: var(--color-text);
-  overflow: auto;
-
-  /* Motion: it eases in from slightly smaller to full size as it fades up, and
-     the same transition runs backwards on close. The curve is the site's reveal
-     ease (REVEAL.ease in js/main.js). allow-discrete keeps the dialog displayed
-     for the length of the closing transition. */
-  --modal-ease: cubic-bezier(0.33, 1, 0.68, 1);
-  opacity: 0;
-  scale: 0.94;
-  transition:
-    opacity 0.35s var(--modal-ease),
-    scale 0.35s var(--modal-ease),
-    overlay 0.35s allow-discrete,
-    display 0.35s allow-discrete;
-}
-.pause-modal[open] { opacity: 1; scale: 1; }
-@starting-style {
-  .pause-modal[open] { opacity: 0; scale: 0.94; }
-}
-
-.pause-modal::backdrop {
-  background: rgba(0, 0, 0, 0);
-  transition:
-    background-color 0.35s var(--modal-ease, ease),
-    overlay 0.35s allow-discrete,
-    display 0.35s allow-discrete;
-}
-.pause-modal[open]::backdrop { background: rgba(0, 0, 0, 0.5); }
-@starting-style {
-  .pause-modal[open]::backdrop { background: rgba(0, 0, 0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pause-modal, .pause-modal::backdrop { transition: none; scale: 1; }
-}
-.pause-modal-title { margin: 0 0 var(--space-xs); font-size: var(--size-lg); font-weight: 500; }
-.pause-modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.pause-modal-close svg { width: 20px; height: 20px; }
-.pause-modal-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-
 /* The top nav's one item is a button (it opens the modal): strip the button
    chrome so it reads as the nav's own link (hero.css .top-nav-link). With one
    item it sits where the first link did, on the right column's left edge. */
@@ -214,10 +136,6 @@ button.top-nav-link {
 }
 button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 4px; }
 
-/* Above 680 the top nav carries Portfolio, so the bottom list drops its copy. */
-@media (min-width: 681px) {
-  .pause-links .pause-modal-open { display: none; }
-}
 
 /* One nav item, so the bar runs the full page width: the hairline fills the
    space and Portfolio sits on the right gutter. */
@@ -259,3 +177,67 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
    the pill's left edge is 15px outside its text (so the line, which stops 24px
    short of the text, is 9px from the pill), and the time gets that 9px too. */
 .top-nav-lead { gap: 9px; }
+
+/* The nav stays on at every width now: it carries Portfolio / Close, and the
+   bottom link list no longer has its own copy. */
+@media (max-width: 680px) {
+  .top-nav { display: flex; gap: var(--gap-group); padding-inline: 24px; }
+  .top-nav-lead { flex: 1 1 auto; padding-right: 0; }
+}
+
+/* PORTFOLIO PAGE — a white page stacked over the home. It sits under the nav
+   (z-index 95), which turns to dark type while the page is up. It eases in with
+   the same fade + slight scale the modal had, and back out on close. */
+.portfolio-page {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  background: var(--color-white);
+  color: var(--color-black);
+  opacity: 0;
+  scale: 0.98;
+  visibility: hidden;
+  transition:
+    opacity 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    scale 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0.35s;
+}
+html.is-portfolio-open .portfolio-page {
+  opacity: 1;
+  scale: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.portfolio-inner {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  padding-block: var(--gap-group);
+}
+.portfolio-title {
+  grid-row: 2;
+  font-size: var(--section-title-size);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.portfolio-desc {
+  grid-row: 3;
+  align-self: end;
+  max-width: var(--width-right-column);
+  font-size: var(--size-lg);
+  line-height: 1.4;
+}
+
+/* While it is up, the nav reads dark on white. */
+html.is-portfolio-open .top-nav { color: var(--color-black); }
+html.is-portfolio-open .top-nav-rule { background: rgba(0, 0, 0, 0.85); }
+html.is-portfolio-open .top-nav-link { color: var(--color-black); }
+html.is-portfolio-open .top-nav-link::before { background: rgba(0, 0, 0, 0.06); }
+html.is-portfolio-open .top-nav-stroke path { stroke: var(--color-black); }
+.top-nav, .top-nav-rule, .top-nav-link, .top-nav-link::before { transition: color 0.35s ease, background-color 0.35s ease; }
+.top-nav-stroke path { transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1), stroke 0.35s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-page { transition: none; scale: 1; }
+}

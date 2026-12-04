@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=96c2531f" />
+  <link rel="stylesheet" href="style.css?v=04aaaf25" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -284,7 +284,7 @@
         <time class="top-nav-clock">Pacific Time</time>
         <span class="top-nav-rule" aria-hidden="true"></span>
       </div>
-      <button type="button" class="top-nav-link" data-modal-open aria-haspopup="dialog" aria-controls="portfolio-modal">Portfolio<svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
+      <button type="button" class="top-nav-link" data-portfolio-toggle aria-controls="portfolio-page" aria-expanded="false"><span class="top-nav-label">Portfolio</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
     </nav>
 
     <section class="pause" aria-labelledby="pause-heading" id="paused">
@@ -297,7 +297,6 @@
             <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
             <a href="https://github.com/ammerallj" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
             <a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a>
-            <button type="button" class="pause-modal-open" data-modal-open aria-haspopup="dialog" aria-controls="portfolio-modal">Portfolio</button>
           </nav>
         </div>
         <!-- COMMITS:START (scripts/update-github-commits.py) -->
@@ -312,28 +311,45 @@
       </div>
     </section>
 
+    <!-- Portfolio page: a white page stacked over the home, opened by the top nav's
+         Portfolio item (which becomes Close). Closed = inert + hidden. -->
+    <section class="portfolio-page" id="portfolio-page" aria-labelledby="portfolio-title" aria-hidden="true" inert>
+      <div class="site-container portfolio-inner">
+        <h2 class="portfolio-title" id="portfolio-title">Portfolio.</h2>
+        <p class="portfolio-desc">Please reach out to request access to selected work.</p>
+      </div>
+    </section>
+
   </main>
 
 
-  <!-- Portfolio modal (native <dialog>): opened by the Portfolio link above.
-       Placeholder content until Jenna supplies it. -->
-  <dialog class="pause-modal" id="portfolio-modal" aria-labelledby="portfolio-modal-title">
-    <button type="button" class="pause-modal-close" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-    </button>
-    <h2 class="pause-modal-title" id="portfolio-modal-title">Portfolio</h2>
-    <p>[Placeholder: modal content]</p>
-  </dialog>
+
+
 
   <script>
     (function () {
-      var dlg = document.getElementById('portfolio-modal');
-      var openers = document.querySelectorAll('[data-modal-open]');
-      if (!dlg || !openers.length || !dlg.showModal) return;
-      openers.forEach(function (o) { o.addEventListener('click', function () { dlg.showModal(); }); });
-      dlg.querySelector('.pause-modal-close').addEventListener('click', function () { dlg.close(); });
-      // A click on the backdrop (the dialog element itself, outside its box) closes it.
-      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      var root = document.documentElement;
+      var page = document.getElementById('portfolio-page');
+      var btn = document.querySelector('[data-portfolio-toggle]');
+      var home = document.getElementById('main-content');
+      if (!page || !btn) return;
+      var label = btn.querySelector('.top-nav-label');
+      function set(open) {
+        root.classList.toggle('is-portfolio-open', open);
+        page.inert = !open;
+        page.setAttribute('aria-hidden', open ? 'false' : 'true');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.textContent = open ? 'Close' : 'Portfolio';
+        // The home underneath is out of reach while the page is up — except the
+        // nav, which holds the Close button.
+        home.querySelectorAll('.pause a, .pause button').forEach(function (el) {
+          if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
+        });
+      }
+      btn.addEventListener('click', function () { set(!root.classList.contains('is-portfolio-open')); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && root.classList.contains('is-portfolio-open')) { set(false); btn.focus(); }
+      });
     })();
   </script>
 
