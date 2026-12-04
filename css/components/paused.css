@@ -380,6 +380,27 @@ html.is-portfolio-open .portfolio-page {
   line-height: 1.4;
 }
 
+/* The two projects with a page: the title is the link, with the same up-right arrow
+   as the email button. The link's ::after stretches over the whole item, so the
+   still, the hover and the click all belong to one target. */
+.pause-stills li[data-still] { position: relative; }
+.pause-still-link { color: inherit; text-decoration: none; }
+.pause-still-link::after { content: ''; position: absolute; inset: -6px -8px; }
+.pause-still-link:focus-visible { outline: none; }
+.pause-still-link:focus-visible::after { outline: 2px solid var(--color-black); outline-offset: 0; border-radius: 4px; }
+.pause-still-arrow {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .pause-stills li[data-still]:hover .pause-still-arrow { translate: 0.12em -0.12em; }
+}
+@media (prefers-reduced-motion: reduce) { .pause-still-arrow { transition: none; } }
+
 /* Email as a black pill; the arrow nudges up-right on hover, as on the Messaging page's closing link. */
 .portfolio-email {
   display: inline-block;
