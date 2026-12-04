@@ -281,6 +281,38 @@ html.is-portfolio-open .portfolio-page {
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
+/* Hover a project with a still: the still replaces the "Selected Work" title on the left.
+   Pure CSS (:has); desktop with a real pointer only, so touch and narrow layouts keep the title. */
+.portfolio-stills { display: none; }
+@media (hover: hover) and (min-width: 769px) {
+  .portfolio-stills {
+    display: block;
+    position: absolute;
+    left: var(--page-gutter);
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .portfolio-still {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: auto;
+    height: auto;
+    max-height: 52vh;
+    max-width: calc(7 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 120px);
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .portfolio-title { transition: opacity 0.3s ease; }
+  .portfolio-inner:has(li[data-still="thoughts"]:hover) .portfolio-title,
+  .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-title { opacity: 0; }
+  .portfolio-inner:has(li[data-still="thoughts"]:hover) .portfolio-still[data-still="thoughts"],
+  .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-still[data-still="share"] { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .portfolio-still, .portfolio-title { transition: none; } }
 .portfolio-desc {
   grid-row: 3;
   align-self: end;
