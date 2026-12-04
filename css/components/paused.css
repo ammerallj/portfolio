@@ -224,3 +224,34 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 .top-nav { grid-template-columns: minmax(0, 1fr) auto; }
 .top-nav .top-nav-link,
 .top-nav .top-nav-link:first-of-type { justify-self: end; }
+
+/* The container hover used to reveal (the soft white pill) is the REST state now;
+   hover and keyboard focus draw a white stroke around it, clockwise from the top
+   left. pathLength="1" on the rect lets the dash run 0 -> 1 whatever the size. */
+.top-nav-link::before { background: rgba(255, 255, 255, 0.18); }
+
+.top-nav-stroke {
+  position: absolute;
+  inset: -7px -15px;
+  width: calc(100% + 30px);
+  height: calc(100% + 14px);
+  overflow: visible;
+  pointer-events: none;
+}
+.top-nav-stroke rect {
+  rx: 19px;
+  ry: 19px;
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.top-nav-link:focus-visible .top-nav-stroke rect { stroke-dashoffset: 0; }
+@media (hover: hover) {
+  .top-nav-link:hover .top-nav-stroke rect { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-nav-stroke rect { transition: none; }
+}
