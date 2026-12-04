@@ -206,8 +206,12 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1);
 }
 .top-nav-link:focus-visible .top-nav-stroke path { stroke-dashoffset: 0; }
+/* Hover only eases the whole button down a touch; the stroke is for keyboard focus.
+   filter: opacity(), not opacity — the nav's entrance fade (hero.css) holds opacity
+   with an animation fill, which beats any opacity declaration. */
+button.top-nav-link { transition: filter 0.2s ease, color 0.35s ease; }
 @media (hover: hover) {
-  .top-nav-link:hover .top-nav-stroke path { stroke-dashoffset: 0; }
+  button.top-nav-link:hover { filter: opacity(0.85); }
 }
 @media (prefers-reduced-motion: reduce) {
   .top-nav-stroke path { transition: none; }
