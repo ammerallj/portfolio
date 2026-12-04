@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=c8e8bfef" />
+  <link rel="stylesheet" href="style.css?v=6db85b1e" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -314,6 +314,7 @@
     <!-- Portfolio page: a white page stacked over the home, opened by the top nav's
          Portfolio item (which becomes Close). Closed = inert + hidden. -->
     <section class="portfolio-page" id="portfolio-page" aria-labelledby="portfolio-title" aria-hidden="true" inert>
+      <button type="button" class="portfolio-close" data-portfolio-close aria-label="Close portfolio"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <div class="site-container portfolio-inner">
         <h2 class="portfolio-title" id="portfolio-title">Portfolio.</h2>
         <p class="portfolio-desc"><span class="pause-line">Some of this work isn't public at the moment.</span> <span class="pause-line">If you'd like to see it, get in touch.</span></p>
@@ -340,22 +341,23 @@
       var btn = document.querySelector('[data-portfolio-toggle]');
       var home = document.getElementById('main-content');
       if (!page || !btn) return;
-      var label = btn.querySelector('.top-nav-label');
+      var closeBtn = page.querySelector('[data-portfolio-close]');
       function set(open) {
         root.classList.toggle('is-portfolio-open', open);
         page.inert = !open;
         page.setAttribute('aria-hidden', open ? 'false' : 'true');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (label) label.textContent = open ? 'Close' : 'Portfolio';
-        // The home underneath is out of reach while the page is up — except the
-        // nav, which holds the Close button.
-        home.querySelectorAll('.pause a, .pause button').forEach(function (el) {
+        // The home underneath (nav button included) is out of reach while the
+        // page is up; the X inside the page dismisses it.
+        home.querySelectorAll('.pause a, .pause button, [data-portfolio-toggle]').forEach(function (el) {
           if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
         });
+        if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
       }
-      btn.addEventListener('click', function () { set(!root.classList.contains('is-portfolio-open')); });
+      btn.addEventListener('click', function () { set(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && root.classList.contains('is-portfolio-open')) { set(false); btn.focus(); }
+        if (e.key === 'Escape' && root.classList.contains('is-portfolio-open')) { set(false); btn.focus({ preventScroll: true }); }
       });
     })();
   </script>

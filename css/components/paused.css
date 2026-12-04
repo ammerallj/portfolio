@@ -248,7 +248,9 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   position: fixed;
   /* inset by one page gutter on every side: the home shows around it */
   inset: var(--page-gutter);
-  z-index: 90;
+  border-radius: 4px;
+  overflow: hidden; /* the 4px corners clip the white */
+  z-index: 100; /* over the home's nav (95): the nav stays on the home, covered */
   display: flex;
   background: var(--color-white);
   color: var(--color-black);
@@ -287,26 +289,35 @@ html.is-portfolio-open .portfolio-page {
   line-height: 1.4;
 }
 
-/* While it is up, the nav reads dark on white. */
-html.is-portfolio-open .top-nav { color: var(--color-black); }
-html.is-portfolio-open .top-nav-rule { background: rgba(0, 0, 0, 0.85); }
-html.is-portfolio-open .top-nav-link { color: var(--color-black); }
-html.is-portfolio-open .top-nav-link::before { background: rgba(0, 0, 0, 0.06); }
-html.is-portfolio-open .top-nav-stroke path { stroke: var(--color-black); }
 .top-nav, .top-nav-rule, .top-nav-link, .top-nav-link::before { transition: color 0.35s ease, background-color 0.35s ease; }
 .top-nav { transition: color 0.35s ease, background-color 0.35s ease, padding 0.35s cubic-bezier(0.33, 1, 0.68, 1); }
-/* The nav moves in with the page: while the inset page is up, its items sit one
-   more gutter in from the top and sides, so they stay inside the white. */
-html.is-portfolio-open .top-nav {
-  padding-top: calc(2 * var(--page-gutter) + 7px);
-  padding-left: calc(2 * var(--page-gutter));
-  padding-right: calc(2 * var(--page-gutter) + 15px);
-}
-@media (max-width: 680px) {
-  html.is-portfolio-open .top-nav { padding-inline: calc(2 * var(--page-gutter)); }
-}
 .top-nav-stroke path { transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1), stroke 0.35s ease; }
 
+/* The X that dismisses the page: top-right, one gutter in from the page's edges
+   (the same corner the Portfolio pill holds on the home). On hover it tilts a
+   quarter turn. */
+.portfolio-close {
+  position: absolute;
+  top: var(--page-gutter);
+  right: var(--page-gutter);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-black);
+  cursor: pointer;
+  z-index: 1; /* above .portfolio-inner, which is positioned and comes later */
+}
+.portfolio-close svg { display: block; width: 16px; height: 16px; transition: rotate 0.3s cubic-bezier(0.33, 1, 0.68, 1); }
+.portfolio-close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) {
+  .portfolio-close:hover svg { rotate: 90deg; }
+}
 @media (prefers-reduced-motion: reduce) {
   .portfolio-page { transition: none; scale: 1; }
+  .portfolio-close svg { transition: none; }
 }
