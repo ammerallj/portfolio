@@ -148,8 +148,40 @@ body.is-paused .page-field {
   background: var(--color-bg);
   color: var(--color-text);
   overflow: auto;
+
+  /* Motion: it eases in from slightly smaller to full size as it fades up, and
+     the same transition runs backwards on close. The curve is the site's reveal
+     ease (REVEAL.ease in js/main.js). allow-discrete keeps the dialog displayed
+     for the length of the closing transition. */
+  --modal-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  opacity: 0;
+  scale: 0.94;
+  transition:
+    opacity 0.35s var(--modal-ease),
+    scale 0.35s var(--modal-ease),
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
 }
-.pause-modal::backdrop { background: rgba(0, 0, 0, 0.5); }
+.pause-modal[open] { opacity: 1; scale: 1; }
+@starting-style {
+  .pause-modal[open] { opacity: 0; scale: 0.94; }
+}
+
+.pause-modal::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition:
+    background-color 0.35s var(--modal-ease, ease),
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+.pause-modal[open]::backdrop { background: rgba(0, 0, 0, 0.5); }
+@starting-style {
+  .pause-modal[open]::backdrop { background: rgba(0, 0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pause-modal, .pause-modal::backdrop { transition: none; scale: 1; }
+}
 .pause-modal-title { margin: 0 0 var(--space-xs); font-size: var(--size-lg); font-weight: 500; }
 .pause-modal-close {
   position: absolute;
