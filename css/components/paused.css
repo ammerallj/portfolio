@@ -200,3 +200,21 @@ body.is-paused .page-field {
 }
 .pause-modal-close svg { width: 20px; height: 20px; }
 .pause-modal-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* The top nav's one item is a button (it opens the modal): strip the button
+   chrome so it reads as the nav's own link (hero.css .top-nav-link). With one
+   item it sits where the first link did, on the right column's left edge. */
+button.top-nav-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 4px; }
+
+/* Above 680 the top nav carries Portfolio, so the bottom list drops its copy. */
+@media (min-width: 681px) {
+  .pause-links .pause-modal-open { display: none; }
+}

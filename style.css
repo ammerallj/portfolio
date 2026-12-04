@@ -1,19 +1,19 @@
 /* style.css - Master Compiler */
-/* NOTE: keep the ?v= on each @import in sync with the style.css?v=ca2db9ef in
+/* NOTE: keep the ?v= on each @import in sync with the style.css?v=f576cb41 in
    index.html. Browsers cache @import URLs independently, so bumping only the
    <link> does NOT refetch these component files — the version must be on the
    imports too. */
-@import url('css/components/global.css?v=ca2db9ef');
-@import url('css/components/header.css?v=ca2db9ef');
-@import url('css/components/hero.css?v=ca2db9ef');
-@import url('css/components/sections.css?v=ca2db9ef');
-@import url('css/components/footer.css?v=ca2db9ef');
-@import url('css/components/project-overview.css?v=ca2db9ef');
-@import url('css/components/mobile-menu.css?v=ca2db9ef');
-@import url('css/components/jennaos.css?v=ca2db9ef');
+@import url('css/components/global.css?v=f576cb41');
+@import url('css/components/header.css?v=f576cb41');
+@import url('css/components/hero.css?v=f576cb41');
+@import url('css/components/sections.css?v=f576cb41');
+@import url('css/components/footer.css?v=f576cb41');
+@import url('css/components/project-overview.css?v=f576cb41');
+@import url('css/components/mobile-menu.css?v=f576cb41');
+@import url('css/components/jennaos.css?v=f576cb41');
 
 /* ALWAYS LAST: Media breakpoints override desktop styles */
-@import url('css/components/responsive.css?v=ca2db9ef');
+@import url('css/components/responsive.css?v=f576cb41');
 
 /* SITE PAUSED: gradient + contact only. Delete to resume. */
-@import url('css/components/paused.css?v=ca2db9ef');
+@import url('css/components/paused.css?v=f576cb41');

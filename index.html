@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=ca2db9ef" />
+  <link rel="stylesheet" href="style.css?v=f576cb41" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -199,13 +199,13 @@
         }
       } catch (e) {}
       if (!window.scrollY) root.classList.add('is-at-page-top');
-      root.classList.add('is-loading');
       // LOAD SCREEN: orbs alone until main.js releases it (~5s). Motion on and
       // >480 only — phones draw a single static frame, so there is nothing to watch.
       // The load screen no longer HOLDS (2026-10): is-intro comes off ~0.2s in, so the
       // scrim rise and the hero lockup play together (see runIntro in js/main.js).
-      var intro = root.classList.contains('is-motion') &&
-        window.matchMedia('(min-width: 481px)').matches;
+      // PAUSED SITE (2026-12): no load screen — there is no hero to reveal, and the
+      // intro would hide the top nav and lock scrolling for ~10s.
+      var intro = false;
       if (intro) {
         root.classList.add('is-intro', 'has-intro');
         // The intro always plays from the top: don't let the browser restore a
@@ -276,6 +276,17 @@
     <canvas class="page-field page-field-canvas" id="hero-field" aria-hidden="true"></canvas>
     <div class="page-field page-field-grain" aria-hidden="true"></div>
 
+    <!-- Top nav, as on the full site: Seattle time, the hairline, then the links.
+         There is one item now, Portfolio, and it opens the modal. Hidden at
+         <=680 (the bottom link list carries Portfolio there). -->
+    <nav class="top-nav" aria-label="Site navigation">
+      <div class="top-nav-lead">
+        <time class="top-nav-clock">Pacific Time</time>
+        <span class="top-nav-rule" aria-hidden="true"></span>
+      </div>
+      <button type="button" class="top-nav-link" data-modal-open aria-haspopup="dialog" aria-controls="portfolio-modal">Portfolio</button>
+    </nav>
+
     <section class="pause" aria-labelledby="pause-heading" id="paused">
       <div class="site-container pause-inner">
         <h1 class="pause-message" id="pause-heading">Jenna Ammerall designs <span class="pause-nowrap">cross-products</span> systems and accessible experiences that bridge how people connect and work.</h1>
@@ -286,7 +297,7 @@
             <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
             <a href="https://github.com/ammerallj" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
             <a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a>
-            <button type="button" class="pause-modal-open" aria-haspopup="dialog" aria-controls="portfolio-modal">Portfolio</button>
+            <button type="button" class="pause-modal-open" data-modal-open aria-haspopup="dialog" aria-controls="portfolio-modal">Portfolio</button>
           </nav>
         </div>
         <!-- COMMITS:START (scripts/update-github-commits.py) -->
@@ -317,9 +328,9 @@
   <script>
     (function () {
       var dlg = document.getElementById('portfolio-modal');
-      var open = document.querySelector('.pause-modal-open');
-      if (!dlg || !open || !dlg.showModal) return;
-      open.addEventListener('click', function () { dlg.showModal(); });
+      var openers = document.querySelectorAll('[data-modal-open]');
+      if (!dlg || !openers.length || !dlg.showModal) return;
+      openers.forEach(function (o) { o.addEventListener('click', function () { dlg.showModal(); }); });
       dlg.querySelector('.pause-modal-close').addEventListener('click', function () { dlg.close(); });
       // A click on the backdrop (the dialog element itself, outside its box) closes it.
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
