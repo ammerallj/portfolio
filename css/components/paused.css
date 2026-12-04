@@ -281,10 +281,10 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   /* inset by one page gutter on every side: the home shows around it */
   inset: var(--page-gutter);
   border-radius: 4px;
-  overflow: hidden; /* the 4px corners clip the white */
+  overflow: hidden; /* the 4px corners clip the cream */
   z-index: 100; /* over the home's nav (95): the nav stays on the home, covered */
   display: flex;
-  background: var(--color-white);
+  background: var(--color-bg);
   color: var(--color-black);
   opacity: 0;
   scale: 0.98;
@@ -445,7 +445,7 @@ html.is-portfolio-open .portfolio-page {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #f0f0f0; /* solid (0.06 black on white) so scrolled text never shows through */
+  background: #ecede9; /* solid (0.06 black on cream) so scrolled text never shows through */
   color: var(--color-black);
   cursor: pointer;
   z-index: 3; /* above .portfolio-inner and the project frame, which are positioned and come later */
@@ -491,7 +491,7 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #f0f0f0;
+  background: #ecede9; /* solid (0.06 black on cream) so scrolled text never shows through */
   color: var(--color-black);
   cursor: pointer;
   z-index: 3;
