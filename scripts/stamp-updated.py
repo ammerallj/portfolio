@@ -4,7 +4,7 @@
 Run by scripts/ship.sh just before the live push, so the date on the live site is the day it
 actually shipped. Safe to run by hand:  python3 scripts/stamp-updated.py [YYYY-MM-DD]
 Rewrites only the <time class="footer-updated-date"> element, on index.html, 404.html and
-every work/*.html. Every one of those pages must carry exactly one such element.
+every work/*.html. Every page must carry exactly one such element, except the paused index.html, which has none.
 """
 import datetime, pathlib, re, sys
 
@@ -17,6 +17,8 @@ repl = '<time class="footer-updated-date" datetime="%s">%s</time>' % (day.isofor
 for p in pages:
     s = p.read_text()
     new, n = pat.subn(repl, s)
+    if n == 0 and p.name == "index.html":
+        continue   # the paused homepage has no footer date (site pause, 2026-12)
     if n != 1:
         sys.exit("footer-updated-date element not found exactly once in %s" % p.name)
     if new != s:
