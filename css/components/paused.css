@@ -185,6 +185,9 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 /* Top edge: the Portfolio pill's top (7px above its label) sits one page gutter
    from the top of the screen, as the content sits one gutter from the sides. */
 .top-nav { height: auto; padding-top: calc(var(--page-gutter) + 7px); padding-bottom: 0; }
+/* The pill pokes 15px past its label, so the label stops 15px short of the gutter
+   and the PILL's outer edge lands on it, like the top edge does. */
+.top-nav { padding-right: calc(var(--page-gutter) + 15px); }
 .top-nav .top-nav-link,
 .top-nav .top-nav-link:first-of-type { justify-self: end; }
 
@@ -209,9 +212,11 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+  /* hidden at rest: a zero-length dash still paints a dot at the start point */
+  stroke-opacity: 0;
   transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1);
 }
-.top-nav-link:focus-visible .top-nav-stroke path { stroke-dashoffset: 0; }
+.top-nav-link:focus-visible .top-nav-stroke path { stroke-dashoffset: 0; stroke-opacity: 1; }
 /* Hover only eases the pill's white from 100% to 85%; the label stays solid. The
    stroke is for keyboard focus. (hero.css has its own hover fill for this selector,
    so it is restated here at the same specificity, later.) */
