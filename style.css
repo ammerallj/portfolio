@@ -1,19 +1,19 @@
 /* style.css - Master Compiler */
-/* NOTE: keep the ?v= on each @import in sync with the style.css?v=6ff1364b in
+/* NOTE: keep the ?v= on each @import in sync with the style.css?v=cea866cf in
    index.html. Browsers cache @import URLs independently, so bumping only the
    <link> does NOT refetch these component files — the version must be on the
    imports too. */
-@import url('css/components/global.css?v=6ff1364b');
-@import url('css/components/header.css?v=6ff1364b');
-@import url('css/components/hero.css?v=6ff1364b');
-@import url('css/components/sections.css?v=6ff1364b');
-@import url('css/components/footer.css?v=6ff1364b');
-@import url('css/components/project-overview.css?v=6ff1364b');
-@import url('css/components/mobile-menu.css?v=6ff1364b');
-@import url('css/components/jennaos.css?v=6ff1364b');
+@import url('css/components/global.css?v=cea866cf');
+@import url('css/components/header.css?v=cea866cf');
+@import url('css/components/hero.css?v=cea866cf');
+@import url('css/components/sections.css?v=cea866cf');
+@import url('css/components/footer.css?v=cea866cf');
+@import url('css/components/project-overview.css?v=cea866cf');
+@import url('css/components/mobile-menu.css?v=cea866cf');
+@import url('css/components/jennaos.css?v=cea866cf');
 
 /* ALWAYS LAST: Media breakpoints override desktop styles */
-@import url('css/components/responsive.css?v=6ff1364b');
+@import url('css/components/responsive.css?v=cea866cf');
 
 /* SITE PAUSED: gradient + contact only. Delete to resume. */
-@import url('css/components/paused.css?v=6ff1364b');
+@import url('css/components/paused.css?v=cea866cf');
