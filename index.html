@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=aefd7fad" />
+  <link rel="stylesheet" href="style.css?v=971c74aa" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -315,6 +315,7 @@
          Portfolio item (which becomes Close). Closed = inert + hidden. -->
     <section class="portfolio-page" id="portfolio-page" aria-labelledby="portfolio-title" aria-hidden="true" inert>
       <button type="button" class="portfolio-close" data-portfolio-close aria-label="Close selected work"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="portfolio-project" hidden><iframe class="portfolio-project-frame" title="Case study" src="about:blank"></iframe></div>
       <div class="portfolio-scroll" data-lenis-prevent>
       <div class="site-container portfolio-inner">
         <h2 class="portfolio-title" id="portfolio-title">Selected Work</h2>
@@ -350,6 +351,7 @@
       var closeBtn = page.querySelector('[data-portfolio-close]');
       function set(open) {
         root.classList.toggle('is-portfolio-open', open);
+        if (!open && page.classList.contains('is-project-open')) { page.classList.remove('is-project-open'); proj.hidden = true; frame.src = 'about:blank'; closeBtn.setAttribute('aria-label', 'Close selected work'); }
         // Hold the home still while the page is up (Lenis listens on window).
         if (window.__lenis) { if (open) window.__lenis.stop(); else window.__lenis.start(); }
         page.inert = !open;
@@ -363,7 +365,41 @@
         if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
       }
       btn.addEventListener('click', function () { set(true); });
-      if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
+      // A project with a page opens INSIDE the modal (an iframe of its page, chrome hidden);
+      // the X (or Esc) steps back to the list first, and closes the modal from the list.
+      var proj = page.querySelector('.portfolio-project');
+      var frame = page.querySelector('.portfolio-project-frame');
+      var lastLink = null;
+      function openProject(a) {
+        lastLink = a;
+        frame.src = a.getAttribute('href') + '?embed=1';
+        proj.hidden = false;
+        page.classList.add('is-project-open');
+        closeBtn.setAttribute('aria-label', 'Back to selected work');
+        closeBtn.focus({ preventScroll: true });
+      }
+      function closeProject() {
+        page.classList.remove('is-project-open');
+        proj.hidden = true;
+        frame.src = 'about:blank';
+        closeBtn.setAttribute('aria-label', 'Close selected work');
+        if (lastLink) lastLink.focus({ preventScroll: true });
+      }
+      page.querySelectorAll('.pause-still-link').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; // new tab / window still works
+          e.preventDefault();
+          openProject(a);
+        });
+      });
+      function back() {
+        if (page.classList.contains('is-project-open')) { closeProject(); return; }
+        set(false); btn.focus({ preventScroll: true });
+      }
+      window.addEventListener('message', function (e) {
+        if (e.origin === location.origin && e.data && e.data.type === 'portfolio-close-project' && page.classList.contains('is-project-open')) closeProject();
+      });
+      if (closeBtn) closeBtn.addEventListener('click', back);
       // Each project's clip loads on first hover, restarts each time, pauses on leave.
       page.querySelectorAll('li[data-still]').forEach(function (item) {
         var clip = page.querySelector('video[data-still="' + item.getAttribute('data-still') + '"]');
@@ -376,7 +412,7 @@
         item.addEventListener('mouseleave', function () { clip.pause(); });
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && root.classList.contains('is-portfolio-open')) { set(false); btn.focus({ preventScroll: true }); }
+        if (e.key === 'Escape' && root.classList.contains('is-portfolio-open')) back();
       });
     })();
   </script>

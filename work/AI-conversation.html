@@ -77,7 +77,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=aefd7fad" />
+  <link rel="stylesheet" href="../style.css?v=971c74aa" />
   <script>
     (function () {
       try {
@@ -85,6 +85,16 @@
           document.documentElement.classList.add('is-motion');
         }
       } catch (e) {}
+    })();
+  </script>
+  <script>
+    /* Shown inside the Selected Work modal (?embed): no site chrome, and Esc goes back to the list. */
+    (function () {
+      if (!/[?&]embed\b/.test(location.search)) return;
+      document.documentElement.classList.add('is-embedded');
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage({ type: 'portfolio-close-project' }, location.origin);
+      });
     })();
   </script>
 </head>

@@ -448,7 +448,7 @@ html.is-portfolio-open .portfolio-page {
   background: #f0f0f0; /* solid (0.06 black on white) so scrolled text never shows through */
   color: var(--color-black);
   cursor: pointer;
-  z-index: 1; /* above .portfolio-inner, which is positioned and comes later */
+  z-index: 3; /* above .portfolio-inner and the project frame, which are positioned and come later */
 }
 .portfolio-close svg { display: block; width: 16px; height: 16px; transition: rotate 0.3s cubic-bezier(0.33, 1, 0.68, 1); }
 .portfolio-close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -459,3 +459,16 @@ html.is-portfolio-open .portfolio-page {
   .portfolio-page { transition: none; scale: 1; }
   .portfolio-close svg { transition: none; }
 }
+
+
+/* A project opened inside the Selected Work modal: its page (?embed) fills the modal,
+   the list is hidden, the X steps back. */
+.portfolio-project { position: absolute; inset: 0; }
+.portfolio-project[hidden] { display: none; }
+.portfolio-project-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--color-bg, #fff); }
+.portfolio-page.is-project-open .portfolio-scroll { display: none; }
+/* the page itself, shown inside that frame: no site chrome */
+html.is-embedded .skip-link,
+html.is-embedded .intro-bar--page,
+html.is-embedded .mobile-menu,
+html.is-embedded .site-footer { display: none; }
