@@ -206,11 +206,11 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1);
 }
 .top-nav-link:focus-visible .top-nav-stroke path { stroke-dashoffset: 0; }
-/* Hover only eases the pill's white from 100% to 95%; the label stays solid. The
+/* Hover only eases the pill's white from 100% to 85%; the label stays solid. The
    stroke is for keyboard focus. (hero.css has its own hover fill for this selector,
    so it is restated here at the same specificity, later.) */
 @media (hover: hover) {
-  .top-nav-link:hover::before { background: rgba(255, 255, 255, 0.95); }
+  .top-nav-link:hover::before { background: rgba(255, 255, 255, 0.85); }
 }
 @media (prefers-reduced-motion: reduce) {
   .top-nav-stroke path { transition: none; }
