@@ -123,6 +123,50 @@ body.is-paused .page-field {
 
 .pause-nowrap { white-space: nowrap; }
 
+/* CASE-STUDY STILLS — a grid of one still per project, each captioned with the
+   project's name underneath. Stacked under the support block on small screens;
+   on wide ones it sits in the right three columns (see the 769 block). */
+.pause-stills {
+  grid-row: 4;
+  margin: var(--gap-group) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-content);
+}
+.pause-stills figure { margin: 0; }
+.pause-stills img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.18);
+}
+.pause-stills figcaption {
+  margin-top: 8px;
+  font-size: var(--size-sm, 14px);
+  line-height: 1.3;
+  color: var(--color-white);
+}
+@media (min-width: 769px) {
+  /* The right three of the twelve columns: 3 x (100vw - 316px)/12 + 2 x 20px,
+     two tiles across so each reads as a still rather than a thumbnail. */
+  .pause-stills {
+    grid-row: auto;
+    grid-column: auto;
+    position: absolute;
+    right: var(--page-gutter);
+    top: 50%;
+    translate: 0 -50%;
+    margin: 0;
+    width: calc(25vw - 39px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-group) 20px;
+  }
+}
+
 /* The top nav's one item is a button (it opens the modal): strip the button
    chrome so it reads as the nav's own link (hero.css .top-nav-link). With one
    item it sits where the first link did, on the right column's left edge. */
