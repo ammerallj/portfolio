@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=37c431eb" />
+  <link rel="stylesheet" href="style.css?v=486b95e3" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -286,6 +286,7 @@
             <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
             <a href="https://github.com/ammerallj" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
             <a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a>
+            <button type="button" class="pause-modal-open" aria-haspopup="dialog" aria-controls="portfolio-modal">Portfolio</button>
           </nav>
         </div>
         <!-- COMMITS:START (scripts/update-github-commits.py) -->
@@ -301,6 +302,29 @@
     </section>
 
   </main>
+
+
+  <!-- Portfolio modal (native <dialog>): opened by the Portfolio link above.
+       Placeholder content until Jenna supplies it. -->
+  <dialog class="pause-modal" id="portfolio-modal" aria-labelledby="portfolio-modal-title">
+    <button type="button" class="pause-modal-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+    </button>
+    <h2 class="pause-modal-title" id="portfolio-modal-title">Portfolio</h2>
+    <p>[Placeholder: modal content]</p>
+  </dialog>
+
+  <script>
+    (function () {
+      var dlg = document.getElementById('portfolio-modal');
+      var open = document.querySelector('.pause-modal-open');
+      if (!dlg || !open || !dlg.showModal) return;
+      open.addEventListener('click', function () { dlg.showModal(); });
+      dlg.querySelector('.pause-modal-close').addEventListener('click', function () { dlg.close(); });
+      // A click on the backdrop (the dialog element itself, outside its box) closes it.
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    })();
+  </script>
 
   <script src="js/main.js?v=35138e48" defer></script>
 </body>
