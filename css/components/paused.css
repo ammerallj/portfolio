@@ -227,7 +227,8 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 
 /* The container hover used to reveal (the soft white pill) is the REST state now;
    hover and keyboard focus draw a white stroke around it, clockwise from the top
-   left. pathLength="1" on the rect lets the dash run 0 -> 1 whatever the size. */
+   centre. The path (a pill drawn from 12 o'clock) has pathLength="1", so the dash
+   runs 0 -> 1 whatever the size. */
 .top-nav-link::before { background: rgba(255, 255, 255, 0.18); }
 
 .top-nav-stroke {
@@ -238,20 +239,18 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   overflow: visible;
   pointer-events: none;
 }
-.top-nav-stroke rect {
-  rx: 19px;
-  ry: 19px;
+.top-nav-stroke path {
   fill: none;
   stroke: var(--color-white);
-  stroke-width: 1.5;
+  stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1);
 }
-.top-nav-link:focus-visible .top-nav-stroke rect { stroke-dashoffset: 0; }
+.top-nav-link:focus-visible .top-nav-stroke path { stroke-dashoffset: 0; }
 @media (hover: hover) {
-  .top-nav-link:hover .top-nav-stroke rect { stroke-dashoffset: 0; }
+  .top-nav-link:hover .top-nav-stroke path { stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .top-nav-stroke rect { transition: none; }
+  .top-nav-stroke path { transition: none; }
 }
