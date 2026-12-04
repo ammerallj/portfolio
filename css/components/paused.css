@@ -91,16 +91,20 @@ body.is-paused .page-field {
 
 .pause .contact-commits { margin: 0; }
 
-/* Wide screens: the links go to the bottom-right corner of the frame, and the
-   graph sits under the description at half width so the block stays short. */
+/* Wide screens: the links go to the bottom-right corner of the frame. The
+   description takes the headline's width (the column is sized by the headline
+   alone — contain: inline-size keeps the description's own text out of that
+   sizing) and rests on the bottom edge, with the graph stacked above it. */
 @media (min-width: 769px) {
-  .pause-inner { position: relative; }
+  .pause-inner { position: relative; grid-template-columns: fit-content(100%); }
+  .pause-support { align-self: end; gap: var(--gap-content); }
+  .pause .contact-commits { order: -1; width: 100%; }
+  .pause-meta { display: block; }
+  .pause-mind { max-width: none; contain: inline-size; }
   .pause-links {
     position: absolute;
     right: var(--page-gutter);
     bottom: 0;
     align-items: flex-end;
   }
-  .pause .contact-commits { width: 50%; }
-  .pause-support { gap: var(--gap-content); }
 }
