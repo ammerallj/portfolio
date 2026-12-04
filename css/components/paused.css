@@ -41,7 +41,7 @@ body.is-paused .page-field {
 .pause-message {
   grid-row: 2;
   max-width: none;
-  font-size: var(--display-size);
+  font-size: var(--section-title-size);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
