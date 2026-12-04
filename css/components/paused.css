@@ -211,7 +211,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
    with an animation fill, which beats any opacity declaration. */
 button.top-nav-link { transition: filter 0.2s ease, color 0.35s ease; }
 @media (hover: hover) {
-  button.top-nav-link:hover { filter: opacity(0.85); }
+  button.top-nav-link:hover { filter: opacity(0.95); }
 }
 @media (prefers-reduced-motion: reduce) {
   .top-nav-stroke path { transition: none; }
