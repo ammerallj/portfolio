@@ -115,3 +115,5 @@ body.is-paused .page-field {
     align-items: flex-end;
   }
 }
+
+.pause-nowrap { white-space: nowrap; }
