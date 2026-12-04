@@ -172,12 +172,16 @@ body.is-paused .page-field {
   border-radius: 8px;
   box-shadow: 0 0 50px 6px rgba(0, 0, 0, 0.18);
 }
+/* Caption: a bold title over a grey line of context (who, when). */
 .pause-stills figcaption {
-  margin-top: 8px;
-  font-size: var(--size-sm, 14px);
+  margin-top: var(--space-sm, 12px);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--size-lg);
   line-height: 1.3;
-  color: var(--color-black);
 }
+.pause-stills figcaption strong { font-weight: 600; color: var(--color-black); }
+.pause-stills figcaption span { font-weight: 400; color: rgba(0, 0, 0, 0.45); }
 @media (min-width: 769px) {
   /* The right seven of the twelve columns: 7 x (100vw - 316px)/12 + 6 x 20px,
      two tiles across. */
