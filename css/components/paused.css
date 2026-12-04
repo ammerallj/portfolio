@@ -246,7 +246,8 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
    the same fade + slight scale the modal had, and back out on close. */
 .portfolio-page {
   position: fixed;
-  inset: 0;
+  /* inset by one page gutter on every side: the home shows around it */
+  inset: var(--page-gutter);
   z-index: 90;
   display: flex;
   background: var(--color-white);
@@ -293,6 +294,17 @@ html.is-portfolio-open .top-nav-link { color: var(--color-black); }
 html.is-portfolio-open .top-nav-link::before { background: rgba(0, 0, 0, 0.06); }
 html.is-portfolio-open .top-nav-stroke path { stroke: var(--color-black); }
 .top-nav, .top-nav-rule, .top-nav-link, .top-nav-link::before { transition: color 0.35s ease, background-color 0.35s ease; }
+.top-nav { transition: color 0.35s ease, background-color 0.35s ease, padding 0.35s cubic-bezier(0.33, 1, 0.68, 1); }
+/* The nav moves in with the page: while the inset page is up, its items sit one
+   more gutter in from the top and sides, so they stay inside the white. */
+html.is-portfolio-open .top-nav {
+  padding-top: calc(2 * var(--page-gutter) + 7px);
+  padding-left: calc(2 * var(--page-gutter));
+  padding-right: calc(2 * var(--page-gutter) + 15px);
+}
+@media (max-width: 680px) {
+  html.is-portfolio-open .top-nav { padding-inline: calc(2 * var(--page-gutter)); }
+}
 .top-nav-stroke path { transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1), stroke 0.35s ease; }
 
 @media (prefers-reduced-motion: reduce) {
