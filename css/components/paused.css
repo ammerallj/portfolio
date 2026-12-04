@@ -96,12 +96,12 @@ body.is-paused .page-field {
    alone — contain: inline-size keeps the description's own text out of that
    sizing) and rests on the bottom edge, with the graph stacked above it. */
 @media (min-width: 769px) {
-  /* The headline is long now, so it starts at the top of the frame; the
-     support block (graph over description) takes the rest and rests on the
-     bottom edge, the group gap token still holding the seam between them. */
-  .pause-inner { position: relative; grid-template-columns: fit-content(100%); grid-template-rows: auto 1fr; }
-  .pause-message { grid-row: 1; }
-  .pause-support { grid-row: 2; align-self: end; gap: var(--gap-content); }
+  /* Three rows: the headline sits in the middle one, centred on the frame; the
+     support block (graph over description) takes the last and rests on the
+     bottom edge, the group gap token still holding the seam above it. */
+  .pause-inner { position: relative; grid-template-columns: fit-content(100%); grid-template-rows: 1fr auto 1fr; }
+  .pause-message { grid-row: 2; }
+  .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
   .pause .contact-commits { order: -1; width: 50%; }
   .pause-mind .pause-line { display: inline; }
   .pause-meta { display: block; }
