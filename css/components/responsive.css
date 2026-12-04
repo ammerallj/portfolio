@@ -232,8 +232,8 @@ html.is-hero-stacked {
     padding: 0;
     border: 0;
     border-radius: 0;
-    font-family: var(--font-heading, var(--font-body));
-    font-size: 1.125rem;
+    font-family: var(--font-body); /* Inter */
+    font-size: var(--size-sm); /* 14px */
     letter-spacing: 0;
     color: rgba(0, 0, 0, 0.4);
   }
