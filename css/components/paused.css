@@ -470,5 +470,11 @@ html.is-portfolio-open .portfolio-page {
 /* the page itself, shown inside that frame: no site chrome */
 html.is-embedded .skip-link,
 html.is-embedded .intro-bar--page,
-html.is-embedded .mobile-menu,
-html.is-embedded .site-footer { display: none; }
+html.is-embedded .mobile-menu { display: none; }
+/* The footer is kept in the layout at zero height, not display:none: the rail's scroll-spy
+   (main.js) reads the footer's position to know when to tuck, and a hidden footer reads 0
+   and tucks the rail for good. */
+html.is-embedded .site-footer { height: 0; margin: 0; padding: 0; overflow: hidden; visibility: hidden; }
+
+/* The case-study pages run as one continuous page: no hairline between the sections. */
+main:has(.case-closing-section) > .page-section { border-bottom: none; }
