@@ -136,13 +136,27 @@ body.is-paused .page-field {
   gap: var(--gap-content);
 }
 .pause-stills figure { margin: 0; }
-.pause-stills img {
+/* The staging is the Facebook Messaging page's: a flat #ececec frame, 729:500,
+   with the stills as 8px-radius cards floating in it on a soft ambient shadow
+   (the collage's own rules live in project-overview.css). */
+.pause-still-frame {
+  aspect-ratio: 729 / 500;
+  background-color: #ececec;
+  border-radius: 4px;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3.25%;
+}
+.pause-still-frame--single { align-items: center; }
+.pause-still-frame--single img {
   display: block;
-  width: 100%;
+  width: 84%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  box-shadow: 0 0 50px 6px rgba(0, 0, 0, 0.18);
 }
 .pause-stills figcaption {
   margin-top: 8px;
@@ -151,8 +165,8 @@ body.is-paused .page-field {
   color: var(--color-black);
 }
 @media (min-width: 769px) {
-  /* The right three of the twelve columns: 3 x (100vw - 316px)/12 + 2 x 20px,
-     two tiles across so each reads as a still rather than a thumbnail. */
+  /* The right seven of the twelve columns: 7 x (100vw - 316px)/12 + 6 x 20px,
+     two tiles across. */
   .pause-stills {
     grid-row: auto;
     grid-column: auto;
@@ -161,7 +175,7 @@ body.is-paused .page-field {
     top: 50%;
     translate: 0 -50%;
     margin: 0;
-    width: calc(25vw - 39px);
+    width: calc(58.333vw - 64.33px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap-group) 20px;
   }
