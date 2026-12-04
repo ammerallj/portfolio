@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5efc60dd" />
+  <link rel="stylesheet" href="style.css?v=6d2a3164" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -315,6 +315,7 @@
          Portfolio item (which becomes Close). Closed = inert + hidden. -->
     <section class="portfolio-page" id="portfolio-page" aria-labelledby="portfolio-title" aria-hidden="true" inert>
       <button type="button" class="portfolio-close" data-portfolio-close aria-label="Close selected work"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="portfolio-scroll">
       <div class="site-container portfolio-inner">
         <h2 class="portfolio-title" id="portfolio-title">Selected Work</h2>
         <div class="portfolio-stills" aria-hidden="true">
@@ -329,6 +330,7 @@
           <li><span class="pause-eyebrow">Meta, 2023</span><strong>Bringing Community Chats into Facebook Groups</strong><p>Helped shape where active chats appeared on Group Home so members could see what was happening and join the conversation.</p></li>
           <li><span class="pause-eyebrow">Microsoft, 2022</span><strong>Designing components that stay in sync across Microsoft 365</strong><p>Designed how people edit the same content in Teams chats, Outlook emails, and the Loop canvas.</p></li>
         </ul>
+      </div>
       </div>
     </section>
 
