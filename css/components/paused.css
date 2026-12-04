@@ -151,6 +151,17 @@ body.is-paused .page-field {
   gap: 3.25%;
 }
 .pause-still-frame--single { align-items: center; }
+/* Two phones on the frame, hanging: they start a little below the top and the
+   frame crops their bottoms, like the Messaging collage's cards. */
+.pause-still-frame--phones img {
+  display: block;
+  flex: 0 0 auto;
+  width: 66cqw;
+  max-width: none;
+  height: auto;
+  margin-top: 7cqw;
+  filter: drop-shadow(0 0 28px rgba(0, 0, 0, 0.2));
+}
 /* A still that already carries its own grey staging fills the frame edge to edge. */
 .pause-still-frame--fill img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Hanging card, like the Messaging collage's: the browser window starts inside the
