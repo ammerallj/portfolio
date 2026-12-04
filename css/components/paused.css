@@ -264,6 +264,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
     scale 0.35s cubic-bezier(0.33, 1, 0.68, 1),
     visibility 0s linear 0.35s;
 }
+html.is-portfolio-open { overflow: hidden; } /* the home underneath does not scroll */
 html.is-portfolio-open .portfolio-page {
   opacity: 1;
   scale: 1;
