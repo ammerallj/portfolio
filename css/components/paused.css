@@ -478,3 +478,26 @@ html.is-embedded .site-footer { height: 0; margin: 0; padding: 0; overflow: hidd
 
 /* The case-study pages run as one continuous page: no hairline between the sections. */
 main:has(.case-closing-section) > .page-section { border-bottom: none; }
+
+/* Return button, top-left: the X's twin, shown only while a project is open. */
+.portfolio-back {
+  position: absolute;
+  top: var(--page-gutter);
+  left: var(--page-gutter);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: var(--color-black);
+  cursor: pointer;
+  z-index: 3;
+}
+.portfolio-back[hidden] { display: none; }
+.portfolio-back svg { display: block; width: 16px; height: 16px; transition: translate 0.3s cubic-bezier(0.33, 1, 0.68, 1); }
+.portfolio-back:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) { .portfolio-back:hover svg { translate: -2px 0; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-back svg { transition: none; } }
