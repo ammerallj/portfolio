@@ -1237,7 +1237,7 @@ a.intro-bar-name {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 40px; /* email → line (2026-11, Jenna: 40, on the 4/8px grid); between --gap-content 20 and --gap-group 60 */
+  gap: 24px; /* line → button; was 40 email → line (2026-11, Jenna: 40, on the 4/8px grid); between --gap-content 20 and --gap-group 60 */
 }
 
 .case-closing-heading {
@@ -1274,6 +1274,32 @@ a.intro-bar-name {
   outline: 2px solid var(--color-text);
   outline-offset: 0.1em;
 }
+
+.case-closing-email {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: var(--size-lg, 1.125rem);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+.case-closing-email-arrow {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .case-closing-email:hover { background: rgba(0, 0, 0, 0.85); }
+  .case-closing-email:hover .case-closing-email-arrow { translate: 0.12em -0.12em; }
+}
+.case-closing-email:focus-visible { outline: 2px solid var(--color-black); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .case-closing-email-arrow { transition: none; } }
 
 .case-closing-text {
   margin: 0;
