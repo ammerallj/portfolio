@@ -254,3 +254,8 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 @media (prefers-reduced-motion: reduce) {
   .top-nav-stroke path { transition: none; }
 }
+
+/* The hairline sits the same distance from the time as from the Portfolio pill:
+   the pill's left edge is 15px outside its text (so the line, which stops 24px
+   short of the text, is 9px from the pill), and the time gets that 9px too. */
+.top-nav-lead { gap: 9px; }
