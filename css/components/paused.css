@@ -162,6 +162,10 @@ body.is-paused .page-field {
    chrome so it reads as the nav's own link (hero.css .top-nav-link). With one
    item it sits where the first link did, on the right column's left edge. */
 button.top-nav-link {
+  /* "Portfolio" and "Close" share one width, so the pill (and its stroke) does
+     not change size when the label swaps. 3.9em just clears "Portfolio". */
+  min-width: 3.9em;
+  text-align: center;
   padding: 0;
   border: 0;
   background: none;
