@@ -122,6 +122,7 @@ body.is-paused .page-field {
 }
 
 .pause-nowrap { white-space: nowrap; }
+.pause-message em { font-style: italic; white-space: nowrap; }
 
 /* SELECTED WORK LIST — the three projects as one group: a bold name over a grey
    line of context (who, when). Stacked under the support block on small screens;
