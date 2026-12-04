@@ -144,7 +144,7 @@ body.is-paused .page-field {
 .pause-stills li { display: flex; flex-direction: column; gap: 4px; }
 /* Eyebrow: who and when, small and grey, above the project's name. */
 .pause-eyebrow { font-size: var(--size-sm); font-weight: 400; color: rgba(0, 0, 0, 0.45); }
-.pause-stills strong { font-size: var(--size-lg); font-weight: 600; color: var(--color-black); }
+.pause-stills strong { font-size: var(--size-sm); font-weight: 600; color: var(--color-black); }
 .pause-stills p { margin: 0; font-size: var(--size-sm, 14px); line-height: 1.4; color: rgba(0, 0, 0, 0.7); }
 @media (min-width: 769px) {
   /* The last four of the twelve columns: 4 x (100vw - 316px)/12 + 3 x 20px,
