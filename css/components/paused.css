@@ -178,6 +178,8 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   /* The last four of the twelve columns: 4 x (100vw - 316px)/12 + 3 x 20px,
      centred on the frame's height. */
   .pause-stills {
+    position: relative;
+    z-index: 1; /* above the title, whose fading opacity would otherwise paint over it and steal the hover */
     /* A grid item across all three rows, centred and held to the right edge, so a
        tall list makes the page taller (and scroll) instead of overflowing it. */
     grid-row: 1 / span 3;
@@ -342,8 +344,9 @@ html.is-portfolio-open .portfolio-page {
     translate: 0 -50%;
     width: auto;
     height: auto;
-    max-height: 52vh;
-    max-width: calc(7 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 120px);
+    max-height: 70vh;
+    /* the room left of the list: content width - list width - 32px */
+    max-width: calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px);
     background: transparent;
     border-radius: 4px;
     opacity: 0;
@@ -351,17 +354,19 @@ html.is-portfolio-open .portfolio-page {
   }
   /* The clip has no intrinsic size until it loads, so size it from its own ratio (set inline as --still-ratio, uncropped). */
   video.portfolio-still {
-    width: min(calc(52vh * var(--still-ratio, 1.5)), calc(7 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 120px));
+    width: min(calc(70vh * var(--still-ratio, 1.5)), calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px));
     aspect-ratio: var(--still-ratio, 3 / 2);
     object-fit: contain;
   }
-  .portfolio-title { transition: opacity 0.3s ease; }
-  .portfolio-inner:has(li[data-still="thoughts"]:hover) .portfolio-title,
-  .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-title { opacity: 0; }
+  .portfolio-title, .portfolio-desc { transition: opacity 0.3s ease; }
+  .portfolio-title { pointer-events: none; }
+  /* the still replaces the whole left lockup (title and access note) while it shows */
+  .portfolio-inner:has(li[data-still="thoughts"]:hover) :is(.portfolio-title, .portfolio-desc),
+  .portfolio-inner:has(li[data-still="share"]:hover) :is(.portfolio-title, .portfolio-desc) { opacity: 0; pointer-events: none; }
   .portfolio-inner:has(li[data-still="thoughts"]:hover) .portfolio-still[data-still="thoughts"],
   .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-still[data-still="share"] { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .portfolio-still, .portfolio-title { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-still, .portfolio-title, .portfolio-desc { transition: none; } }
 .portfolio-desc {
   grid-row: 3;
   grid-column: 1;
