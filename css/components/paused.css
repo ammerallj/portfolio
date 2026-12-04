@@ -83,6 +83,7 @@ body.is-paused .page-field {
 .pause-prev {
   font-size: var(--size-lg);
   line-height: 1.4;
+  margin-bottom: var(--space-xs);
 }
 
 .pause-links a {
@@ -113,13 +114,6 @@ body.is-paused .page-field {
   .pause-mind .pause-line { display: inline; }
   .pause-meta { display: block; }
   .pause-mind { max-width: none; contain: inline-size; }
-  /* Upper right corner, on the same right edge as the links below. */
-  .pause-prev {
-    position: absolute;
-    top: 0;
-    right: var(--page-gutter);
-    text-align: right;
-  }
   .pause-links {
     position: absolute;
     right: var(--page-gutter);
