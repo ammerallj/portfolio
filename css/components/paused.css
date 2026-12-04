@@ -21,9 +21,16 @@ body.is-paused .page-field {
 }
 
 /* The content sits on the colour: white type, as Contact's was on blue. */
+/* The home is exactly one screen tall at every width: it never scrolls and the
+   type and spacing give way to fit. (overflow-y: auto is only a safety net for
+   windows too small for the content; it shows nothing otherwise.) */
+html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
 .pause {
   position: relative;
-  min-height: 100svh;
+  height: 100svh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   align-items: center;
   /* The page's top and bottom edge gutter is the same token as the sides. */
@@ -36,13 +43,16 @@ body.is-paused .page-field {
      frame; the supporting content takes the last and rests on the bottom edge. */
   display: grid;
   grid-template-rows: 1fr auto 1fr;
+  width: 100%;
   min-height: calc(100svh - 2 * var(--page-gutter));
 }
 
 .pause-message {
   grid-row: 2;
   max-width: none;
-  font-size: var(--section-title-size);
+  /* the tier's size, held down by the window's height and width so the lockup
+     always fits one screen */
+  font-size: min(var(--section-title-size), 6.4svh, 9vw);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -121,6 +131,24 @@ body.is-paused .page-field {
     bottom: 0;
     align-items: flex-end;
   }
+}
+
+/* One screen at every size: tablets and phones let the italic line wrap, run the
+   links in a row and tighten the seams, so the graph still lands inside the frame. */
+@media (max-width: 768px) {
+  .pause-inner { grid-template-columns: minmax(0, 1fr); }
+  .pause .pause-message em { white-space: normal; }
+  .pause-support { gap: var(--gap-content); margin-top: var(--gap-content); }
+  .pause-meta { gap: var(--gap-content); }
+  .pause-links { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
+}
+@media (max-height: 560px) {
+  .pause-message { font-size: min(var(--section-title-size), 5.6svh, 8vw); }
+  .pause-support { margin-top: 12px; gap: 8px; }
+}
+
+@media (max-width: 480px) and (max-height: 600px) {
+  .pause-message { font-size: min(var(--section-title-size), 5svh, 8vw); }
 }
 
 .pause-nowrap { white-space: nowrap; }
@@ -337,7 +365,8 @@ html.is-portfolio-open .portfolio-page {
 .portfolio-desc {
   grid-row: 3;
   grid-column: 1;
-  align-self: end;
+  align-self: start; /* directly under the title, which holds the middle row */
+  margin-top: var(--gap-group);
   max-width: var(--width-right-column);
   font-size: var(--size-sm);
   line-height: 1.4;
