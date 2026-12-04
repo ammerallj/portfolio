@@ -105,9 +105,10 @@ body.is-paused .page-field {
      support block (graph over description) takes the last and rests on the
      bottom edge, the group gap token still holding the seam above it. */
   .pause-inner { position: relative; grid-template-columns: fit-content(100%); grid-template-rows: 1fr auto 1fr; }
-  /* NINE of the site's twelve columns: 9 x (100vw - 316px)/12 + 8 x 20px.
+  /* NINE of the site's twelve columns: 9 x (100vw - 2 gutters - 11 x 20px)/12 + 8 x 20px,
+     written against --page-gutter so it follows the gutter.
      The description follows, since it takes the headline's width. */
-  .pause-message { grid-row: 2; max-width: calc(75vw - 77px); }
+  .pause-message { grid-row: 2; max-width: calc(9 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 160px); }
   .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
   .pause .contact-commits { order: -1; width: 50%; }
   .pause-mind .pause-line { display: inline; }
@@ -155,7 +156,7 @@ body.is-paused .page-field {
     top: 50%;
     translate: 0 -50%;
     margin: 0;
-    width: calc(33.333vw - 45.33px);
+    width: calc(4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px);
   }
 }
 
