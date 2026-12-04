@@ -34,17 +34,20 @@ body.is-paused .page-field {
   display: flex;
   flex-direction: column;
   gap: var(--gap-group);
+  /* Fill the frame so the supporting content can sit on its bottom edge. */
+  min-height: calc(100svh - 2 * var(--gap-section));
 }
 
 .pause-message {
   max-width: 14em;
-  font-size: var(--section-title-size);
+  font-size: var(--display-size);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.01em;
 }
 
 .pause-meta {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
