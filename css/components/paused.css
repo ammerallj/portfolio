@@ -100,7 +100,9 @@ body.is-paused .page-field {
      support block (graph over description) takes the last and rests on the
      bottom edge, the group gap token still holding the seam above it. */
   .pause-inner { position: relative; grid-template-columns: fit-content(100%); grid-template-rows: 1fr auto 1fr; }
-  .pause-message { grid-row: 2; }
+  /* EIGHT of the site's twelve columns (2/3): 8 x (100vw - 316px)/12 + 7 x 20px.
+     The description follows, since it takes the headline's width. */
+  .pause-message { grid-row: 2; max-width: calc(66.667vw - 70.67px); }
   .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
   .pause .contact-commits { order: -1; width: 50%; }
   .pause-mind .pause-line { display: inline; }
