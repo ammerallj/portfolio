@@ -1,0 +1,77 @@
+/* SITE PAUSED (2026-12) — the whole page is the gradient field plus Contact's
+   contents. Loaded after responsive.css so it wins every tier without !important.
+   The field is the landing's own (JPEG + WebGL canvas + grain, all .page-field)
+   but laid FIXED over the full viewport and with NO white scrim: the mask that
+   dissolved it into cream is removed, so colour runs edge to edge. To resume the
+   site, restore archive/site-pause-2026-12/ and delete this file + its @import. */
+
+body.is-paused .page-field {
+  position: fixed;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  transform: none;
+  object-fit: cover;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* The content sits on the colour: white type, as Contact's was on blue. */
+.pause {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: var(--gap-section);
+  color: var(--color-white);
+}
+
+.pause-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+
+.pause-message {
+  max-width: 14em;
+  font-size: var(--section-title-size);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.pause-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap-group);
+}
+
+.pause-mind {
+  max-width: var(--width-right-column);
+  font-size: var(--size-lg);
+  line-height: 1.4;
+}
+
+.pause-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pause-links a {
+  color: inherit;
+  font-size: var(--size-lg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pause-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.pause .contact-commits { margin: 0; }
