@@ -83,7 +83,6 @@ body.is-paused .page-field {
 .pause-prev {
   font-size: var(--size-lg);
   line-height: 1.4;
-  margin-bottom: var(--space-xs);
 }
 
 .pause-links a {
