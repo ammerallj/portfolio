@@ -151,6 +151,20 @@ body.is-paused .page-field {
   gap: 3.25%;
 }
 .pause-still-frame--single { align-items: center; }
+/* Hanging card, like the Messaging collage's: the browser window starts inside the
+   frame's top-left and runs off its right and bottom edges, so it is cropped by
+   the frame rather than sitting white on a white-ish field. */
+.pause-still-frame--hang { justify-content: flex-start; align-items: flex-start; }
+.pause-still-frame--hang img {
+  display: block;
+  flex: 0 0 auto;
+  width: 110cqw;
+  max-width: none;
+  height: auto;
+  margin: 9cqw 0 0 9cqw;
+  border-radius: 8px 0 0 0;
+  box-shadow: 0 0 50px 6px rgba(0, 0, 0, 0.18);
+}
 .pause-still-frame--single img {
   display: block;
   width: 84%;
