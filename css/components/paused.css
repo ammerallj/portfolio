@@ -360,6 +360,9 @@ html.is-portfolio-open .portfolio-page {
   }
   .portfolio-title, .portfolio-desc { transition: opacity 0.3s ease; }
   .portfolio-title { pointer-events: none; }
+  /* hovering a project with a still dims the rest of the list by 15% */
+  .pause-stills li { transition: opacity 0.3s ease; }
+  .pause-stills:has(li[data-still]:hover) li:not(:hover) { opacity: 0.85; }
   /* the still replaces the whole left lockup (title and access note) while it shows */
   .portfolio-inner:has(li[data-still="thoughts"]:hover) :is(.portfolio-title, .portfolio-desc),
   .portfolio-inner:has(li[data-still="share"]:hover) :is(.portfolio-title, .portfolio-desc) { opacity: 0; pointer-events: none; }
