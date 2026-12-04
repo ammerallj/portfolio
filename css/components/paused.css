@@ -43,7 +43,7 @@ body.is-paused .page-field {
   max-width: none;
   font-size: var(--display-size);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
