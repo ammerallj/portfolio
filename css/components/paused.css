@@ -31,23 +31,33 @@ body.is-paused .page-field {
 }
 
 .pause-inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-group);
-  /* Fill the frame so the supporting content can sit on its bottom edge. */
+  /* Three rows: the headline sits in the middle one, so it is centred on the
+     frame; the supporting content takes the last and rests on the bottom edge. */
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
   min-height: calc(100svh - 2 * var(--gap-section));
 }
 
 .pause-message {
-  max-width: 14em;
+  grid-row: 2;
+  max-width: none;
   font-size: var(--display-size);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.01em;
 }
 
+.pause-line { display: block; }
+
+.pause-support {
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+
 .pause-meta {
-  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -78,3 +88,18 @@ body.is-paused .page-field {
 .pause-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .pause .contact-commits { margin: 0; }
+
+/* Wide screens: take the supporting content out of the grid so the headline is
+   centred on the frame whatever height the support block is. */
+@media (min-width: 769px) {
+  .pause-inner { position: relative; grid-template-rows: 1fr; align-content: center; }
+  .pause-message { grid-row: 1; align-self: center; }
+  .pause-support {
+    position: absolute; left: var(--page-gutter); right: var(--page-gutter); bottom: 0;
+    flex-direction: row; align-items: flex-end; justify-content: space-between;
+  }
+  /* Text and links stack on the left, the graph sits on the right, so the block
+     stays short enough to clear the centred headline. */
+  .pause-meta { flex-direction: column; align-items: flex-start; flex: 0 1 auto; gap: var(--gap-content); }
+  .pause .contact-commits { width: 50%; flex: none; }
+}
