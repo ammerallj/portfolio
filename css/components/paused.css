@@ -683,9 +683,21 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 .click-hint.is-on { opacity: 1; }
 @media (hover: none) { .click-hint { display: none; } }
 
-/* NAV LINKS rest a little lighter and come to full strength on hover / focus. The rest
-   value is a translucent black (not `opacity`, which would fade the hover pill too);
-   0.78 keeps the labels above 4.5:1 on the palettes — re-measure if one gets darker. */
+/* NAV LINKS rest a little lighter; on hover / focus they go to full black and a heavier
+   weight — no backplate. The rest value is a translucent black (0.78 keeps the labels above
+   4.5:1 on the palettes — re-measure if one gets darker). The label reserves its bold width
+   with a hidden copy (data-text), so the row does not shift when the weight changes. */
 .top-nav .top-nav-link { color: rgba(0, 0, 0, 0.78); transition: color 0.25s ease; }
-@media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } }
+.top-nav .top-nav-link::before { display: none; }
+.top-nav .top-nav-label { display: inline-block; transition: font-weight 0.2s ease; }
+.top-nav .top-nav-label::after {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+@media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } .top-nav .top-nav-link:hover .top-nav-label { font-weight: 600; } }
 .top-nav .top-nav-link:focus-visible { color: #000; }
+.top-nav .top-nav-link:focus-visible .top-nav-label { font-weight: 600; }
