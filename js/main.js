@@ -1098,10 +1098,10 @@ const FIELD = {
     //   magenta r .652 x .107 · violet r .5054 x .942 y .499 · red (shared
     //   ramp) · cyan r .4738 ramp { mid .62, midAlpha .6 }.
     // ⚠️ lab/field-shader.html is NOT synced with this.
-    { col: [0.8746, 0.4556, 0.8501], r: 0.36,   x: 0.10,  y: 0.375, a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // magenta #D64DCE lightened 22% (2026-12, contrast for black ink)
-    { col: [0.6665, 0.3913, 0.9144], r: 0.36,   x: 0.93,  y: 0.45,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3 lightened 22%
-    { col: [0.9765, 0.2471, 0.2471], r: 0.6275, x: 0.590, y: 0.640, a: 1.00, ramp: { mid: 0.62, midAlpha: 0.72 } }, // red     #F93F3F
-    { col: [0.0039, 0.6235, 0.8471], r: 0.48,   x: 0.547, y: 0.16,  a: 1.00, pulse: 0.15 }, // cyan #019FD8 (was r .42 y .08)
+    { col: [0.9273, 0.6842, 0.9131], r: 0.36,   x: 0.10,  y: 0.375, a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // magenta #D64DCE lightened 22% (2026-12, contrast for black ink)
+    { col: [0.8066, 0.647, 0.9504], r: 0.36,   x: 0.93,  y: 0.45,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3 lightened 22%
+    { col: [0.9864, 0.5633, 0.5633], r: 0.6275, x: 0.590, y: 0.640, a: 1.00, ramp: { mid: 0.62, midAlpha: 0.72 } }, // red     #F93F3F
+    { col: [0.4223, 0.7816, 0.9113], r: 0.48,   x: 0.547, y: 0.16,  a: 1.00, pulse: 0.15 }, // cyan #019FD8 (was r .42 y .08)
   ],
   // Calmed 2026-09 (speed 2.05 -> 1.7, drift 0.05 -> 0.032). Drift carries
   // most of the reduction on purpose: amplitude reads as restraint,
@@ -1622,7 +1622,7 @@ function initHeroField() {
   document.addEventListener('pointerleave', () => { sandLast = null; });
 
   // The ground below mid-height where no orb reaches (was a fixed salmon const).
-  const baseCol = [0.980, 0.470, 0.455];
+  const baseCol = [0.9884, 0.6926, 0.6839]; // salmon ground, lightened with the orbs
   function draw(t, entranceMs) {
     resize();
     const e = FIELD.entrance;
