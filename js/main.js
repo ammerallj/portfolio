@@ -1692,7 +1692,7 @@ function initHeroField() {
   // sooner; lower midAlpha = it fades to cream from a paler shoulder).
   const AURA_RAMP = { mid: 0.30, midAlpha: 0.45 };
   const GEOS = PALETTES.map((_, i) => i >= 4
-    ? [{ x: 0.56, y: 0.80, r: 0.21 }, { x: 0.44, y: 0.74, r: 0.24 }, { x: 0.50, y: 0.82, r: 0.23 }, { x: 0.51, y: 0.64, r: 0.21 }]
+    ? [{ x: 0.56, y: 0.80, r: 0.32 }, { x: 0.44, y: 0.74, r: 0.36 }, { x: 0.50, y: 0.82, r: 0.35 }, { x: 0.51, y: 0.64, r: 0.32 }]
         .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, AURA_RAMP) }))
     : GEO0);
   const BASEK = PALETTES.map((_, i) => (i >= 4 ? 0 : 1));
