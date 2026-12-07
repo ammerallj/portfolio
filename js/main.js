@@ -1692,10 +1692,10 @@ function initHeroField() {
   // Aura: centred, with a longer feather (lower `mid` = the ramp starts falling off
   // sooner; lower midAlpha = it fades to cream from a paler shoulder).
   const AURA_RAMP = { mid: 0.30, midAlpha: 0.45 };
-  // Swirl (index 6): big crisp-edged shapes that bleed off the page — pink upper right,
+  // Swirl (index 6): big, soft-edged shapes that bleed off the page — pink upper right,
   // coral left and lower right, butter at the top; cream shows through between them.
   const SWIRL = [{ x: 0.84, y: 0.52, r: 0.34 }, { x: 0.06, y: 0.84, r: 0.38 }, { x: 0.74, y: 0.98, r: 0.40 }, { x: 0.30, y: 0.36, r: 0.30 }]
-    .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, { mid: 0.62, midAlpha: 0.8 }) }));
+    .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, { mid: 0.48, midAlpha: 0.78 }) }));
   const GEOS = PALETTES.map((_, i) => i === 6 ? SWIRL : i >= 4
     ? [{ x: 0.56, y: 0.80, r: 0.32 }, { x: 0.44, y: 0.74, r: 0.36 }, { x: 0.50, y: 0.82, r: 0.35 }, { x: 0.51, y: 0.64, r: 0.32 }]
         .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, AURA_RAMP) }))
