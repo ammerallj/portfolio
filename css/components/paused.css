@@ -141,10 +141,10 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
      support block (graph over description) takes the last and rests on the
      bottom edge, the group gap token still holding the seam above it. */
   .pause-inner { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; }
-  /* EIGHT of the site's twelve columns (two thirds): 8 x (100vw - 2 gutters - 11 x 20px)/12 + 7 x 20px,
+  /* FIVE of the site's twelve columns (was eight): 5 x (100vw - 2 gutters - 11 x 20px)/12 + 4 x 20px,
      written against --page-gutter so it follows the gutter.
      The description follows, since it takes the headline's width. */
-  .pause-message { grid-row: 2; justify-self: center; max-width: calc(8 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 140px); }
+  .pause-message { grid-row: 2; justify-self: center; max-width: calc(5 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 80px); }
   .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
   .pause .contact-commits { order: -1; width: 50%; }
   .pause-mind .pause-line { display: inline; }
