@@ -368,6 +368,19 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
   /* the clip carries empty cream above and below the phones (same colour as the modal), so crop it to the phones: object-fit cover into the 1902 / 2150 box */
   .portfolio-still[data-still="share"] { left: 50%; translate: -50% -50%; }
   video.portfolio-still[data-still="share"] { object-fit: cover; object-position: 50% 32%; }
+  /* The caption sits under the Loop clip, level with its left edge, same size and tone as the meta lines. */
+  .portfolio-still-caption {
+    --loop-w: min(calc(var(--still-vh, 70) * 1vh * 1.732), calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px));
+    position: absolute;
+    left: 0;
+    top: calc(50% + var(--loop-w) / 1.732 * 0.39 + 28px); /* the windows end ~11% above the clip's bottom edge */
+    font-size: var(--size-sm);
+    line-height: 1.4;
+    color: rgba(0, 0, 0, 0.62);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .portfolio-inner:has(li[data-still="loop"]:hover) .portfolio-still-caption { opacity: 1; }
   .portfolio-title, .portfolio-desc { transition: opacity 0.3s ease; }
   .portfolio-title { pointer-events: none; }
   /* hovering a project with a still dims the rest of the list (to 50%) */
@@ -381,7 +394,7 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
   .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-still[data-still="share"],
   .portfolio-inner:has(li[data-still="loop"]:hover) .portfolio-still[data-still="loop"] { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .portfolio-still, .portfolio-title, .portfolio-desc { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-still, .portfolio-still-caption, .portfolio-title, .portfolio-desc { transition: none; } }
 .portfolio-desc {
   grid-row: 3;
   grid-column: 1;
