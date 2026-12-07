@@ -701,3 +701,22 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 @media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } .top-nav .top-nav-link:hover .top-nav-label { font-weight: 500; } }
 .top-nav .top-nav-link:focus-visible { color: #000; }
 .top-nav .top-nav-link:focus-visible .top-nav-label { font-weight: 500; }
+
+/* 👋 cursor over email links (js/main.js initWaveCursor): the native cursor is hidden on
+   mailto links for fine pointers, and the emoji follows the mouse in its place. */
+@media (hover: hover) and (pointer: fine) {
+  a[href^="mailto:"] { cursor: none; }
+}
+.wave-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  font-size: 26px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.wave-cursor.is-on { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .wave-cursor { display: none; } }

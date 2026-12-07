@@ -4812,3 +4812,25 @@ initMotion();
     if (e.matches && menu.classList.contains('is-open')) close();
   });
 })();
+
+// WAVE CURSOR OVER EMAIL LINKS (2026-12, Jenna: "if you hover on my email, show the wave
+// emoji cursor"). A 👋 follows a mouse pointer while it is over any mailto link and the
+// native cursor is hidden there (css/components/paused.css .wave-cursor). Mouse only;
+// touch has no pointer to follow. An emoji drawn in the page, not a cursor image, so it
+// renders in every browser.
+(function initWaveCursor() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const wave = document.createElement('div');
+  wave.className = 'wave-cursor';
+  wave.setAttribute('aria-hidden', 'true');
+  wave.textContent = '👋';
+  document.body.appendChild(wave);
+  const over = t => t instanceof Element && t.closest('a[href^="mailto:"]');
+  document.addEventListener('pointermove', ev => {
+    if (ev.pointerType !== 'mouse') return;
+    if (!over(ev.target)) { wave.classList.remove('is-on'); return; }
+    wave.style.transform = 'translate3d(' + ev.clientX + 'px,' + ev.clientY + 'px,0) translate(-50%, -50%)';
+    wave.classList.add('is-on');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => wave.classList.remove('is-on'));
+})();
