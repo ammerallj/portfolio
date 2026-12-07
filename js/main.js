@@ -1671,8 +1671,9 @@ function initHeroField() {
   const PALETTES = [
     FIELD.blobs.map(b => b.col.slice()), // lavender / sage / teal (the shipped one)
     ['#CFA9EE', '#FF9A45', '#FF8FCF', '#E8A9EA'].map(hex), // lavender / orange / pink / orchid
+    ['#F9917F', '#E6AEE6', '#FF86BC', '#EFC3EC'].map(hex), // coral / lilac / pink on peach
   ];
-  const BASES = [baseCol.slice(), hex('#DDD6BE')]; // sage / beige ground
+  const BASES = [baseCol.slice(), hex('#DDD6BE'), hex('#FBE3D6')]; // sage / beige / peach ground
   let palIdx = 0, palFrom = null, palBaseFrom = null, palT = 1;
   const PAL_MS = 900;
   function palStep(dtMs) {
