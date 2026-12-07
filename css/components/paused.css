@@ -661,3 +661,24 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 /* Ink is black everywhere on the gradient (measured >= 4.5:1 against the field at
    1440x900); the headline carries a hairline light keyline outside the glyphs. */
 .top-nav, .top-nav-link, .top-nav-clock { color: var(--color-black); }
+
+/* "Click me" — a small label that follows the mouse over the background (js/main.js,
+   initHeroField). Never takes pointer events; hidden for touch and while a modal is open. */
+.click-hint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-black);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.click-hint.is-on { opacity: 1; }
+@media (hover: none) { .click-hint { display: none; } }

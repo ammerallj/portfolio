@@ -1686,11 +1686,26 @@ function initHeroField() {
     });
     return true;
   }
+  // Is this a spot where a click recolours the field? (not a control, not a modal)
+  const isBackground = t => t instanceof Element
+    && !t.closest('a, button, input, video, nav, [role="dialog"], .pause-meta')
+    && !document.querySelector('[role="dialog"]:not([inert])');
+  // A small "Click me" label that follows a mouse pointer over those spots.
+  const hint = document.createElement('div');
+  hint.className = 'click-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  hint.textContent = '[Click me]';
+  document.body.appendChild(hint);
+  document.addEventListener('pointermove', ev => {
+    if (ev.pointerType !== 'mouse') return;
+    if (!isBackground(ev.target)) { hint.classList.remove('is-on'); return; }
+    hint.style.transform = 'translate3d(' + (ev.clientX + 14) + 'px,' + (ev.clientY + 14) + 'px,0)';
+    hint.classList.add('is-on');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => hint.classList.remove('is-on'));
   document.addEventListener('click', ev => {
     const t = ev.target;
-    if (!(t instanceof Element)) return;
-    if (t.closest('a, button, input, video, nav, [role="dialog"], .pause-meta')) return;
-    if (document.querySelector('[role="dialog"]:not([inert])')) return;
+    if (!isBackground(t)) return;
     if (String(window.getSelection())) return;
     palFrom = FIELD.blobs.map(b => b.col.slice());
     palBaseFrom = baseCol.slice();
