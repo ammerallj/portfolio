@@ -1278,7 +1278,7 @@ function initHeroField() {
   const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FRAG = [
     'precision highp float;',
-    'uniform vec2 uRes,uAmp;uniform float uAspect,uTime,uWarp,uTotal;',
+    'uniform vec2 uRes,uAmp;uniform float uAspect,uTime,uWarp,uTotal,uBaseK;',
     'uniform vec4 uBlob[4];uniform vec3 uCol[4];uniform vec4 uRamp[4];uniform vec3 uIris;',
     // KINETIC SAND (experiment): uStamp[i] = (x, y, pushX, pushY) in field uv, push already
     // faded by age on the CPU. All zero = no cost beyond the skipped branch.
@@ -1340,7 +1340,7 @@ function initHeroField() {
     // only below mid-height (the top, where cyan paints over red, is untouched, so the
     // blues don't go muddy). The page's own cream scrim is a CSS mask on top, so the
     // hero's resting look below the fold is unchanged.
-    ' vec3 col=mix(CREAM,BASE,smoothstep(.30,.95,uv.y));float cov=0.;',
+    ' vec3 col=mix(CREAM,BASE,smoothstep(.30,.95,uv.y)*uBaseK);float cov=0.;',
     ' for(int i=0;i<4;i++){float fi=float(i);',
     // Orbit periods 48/39/33/29s, deliberately unequal so the four never
     // return to the same arrangement. To calm this down lower uAmp, not the
@@ -1408,7 +1408,7 @@ function initHeroField() {
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
   const U = {};
-  ['uRes', 'uAspect', 'uTime', 'uWarp', 'uTotal', 'uAmp', 'uBlob', 'uCol', 'uRamp', 'uIris', 'uStamp']
+  ['uRes', 'uAspect', 'uTime', 'uWarp', 'uTotal', 'uBaseK', 'uAmp', 'uBlob', 'uCol', 'uRamp', 'uIris', 'uStamp']
     .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
 
   gl.uniform1f(U.uWarp, FIELD.motion.warp);
@@ -1621,6 +1621,8 @@ function initHeroField() {
   window.addEventListener('pointermove', sandMove, { passive: true });
   document.addEventListener('pointerleave', () => { sandLast = null; });
 
+  // 1 = the warm salmon ground below mid-height; 0 = plain cream (the aura palette).
+  let baseK = 1;
   function draw(t, entranceMs) {
     resize();
     const e = FIELD.entrance;
@@ -1652,6 +1654,7 @@ function initHeroField() {
     const logicalH = Math.max(1, canvas.height - heroExtPx * (canvas.height / boxH));
     gl.uniform2f(U.uRes, canvas.width, logicalH);
     gl.uniform1f(U.uTotal, canvas.height);
+    gl.uniform1f(U.uBaseK, baseK);
     gl.uniform1f(U.uAspect, canvas.width / logicalH);
     gl.uniform1f(U.uTime, t);
     gl.uniform3fv(U.uIris, irisUniform());
@@ -1681,18 +1684,26 @@ function initHeroField() {
     html.style.setProperty('--ink', INKS[i][0]);
     html.style.setProperty('--ink-edge', INKS[i][1]);
   }
-  let palIdx = 0, palFrom = null, palT = 1;
+  // Geometry per palette (x, y, r per blob). Only the aura sits smaller, so cream
+  // stays the base around it; the rest keep the original layout.
+  const GEO0 = FIELD.blobs.map(b => ({ x: b.x, y: b.y, r: b.r }));
+  const GEOS = PALETTES.map((_, i) => i === 4
+    ? [{ x: 0.60, y: 0.62, r: 0.16 }, { x: 0.40, y: 0.50, r: 0.19 }, { x: 0.46, y: 0.56, r: 0.17 }, { x: 0.53, y: 0.38, r: 0.17 }]
+    : GEO0);
+  const BASEK = PALETTES.map((_, i) => (i === 4 ? 0 : 1));
+  let palIdx = 0, palFrom = null, palGeoFrom = null, palBaseFrom = 1, palT = 1;
   const PAL_MS = 900;
   function palStep(dtMs) {
     if (palT >= 1) return false;
     palT = Math.min(1, palT + dtMs / PAL_MS);
-    const k = palT * palT * (3 - 2 * palT), to = PALETTES[palIdx];
+    const k = palT * palT * (3 - 2 * palT), to = PALETTES[palIdx], g = GEOS[palIdx];
+    baseK = palBaseFrom + (BASEK[palIdx] - palBaseFrom) * k;
     FIELD.blobs.forEach((b, i) => {
       for (let c = 0; c < 3; c++) b.col[c] = palFrom[i][c] + (to[i][c] - palFrom[i][c]) * k;
+      for (const key of ['x', 'y', 'r']) b[key] = palGeoFrom[i][key] + (g[i][key] - palGeoFrom[i][key]) * k;
     });
     return true;
   }
-  applyInk(0);
   document.addEventListener('click', ev => {
     const t = ev.target;
     if (!(t instanceof Element)) return;
@@ -1700,6 +1711,8 @@ function initHeroField() {
     if (document.querySelector('.portfolio-page[aria-hidden="false"], [role="dialog"]:not([inert])')) return;
     if (String(window.getSelection())) return;
     palFrom = FIELD.blobs.map(b => b.col.slice());
+    palBaseFrom = baseK;
+    palGeoFrom = FIELD.blobs.map(b => ({ x: b.x, y: b.y, r: b.r }));
     palIdx = (palIdx + 1) % PALETTES.length;
     palT = 0;
     applyInk(palIdx);
