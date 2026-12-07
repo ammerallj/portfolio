@@ -682,3 +682,10 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 }
 .click-hint.is-on { opacity: 1; }
 @media (hover: none) { .click-hint { display: none; } }
+
+/* NAV LINKS rest a little lighter and come to full strength on hover / focus. The rest
+   value is a translucent black (not `opacity`, which would fade the hover pill too);
+   0.78 keeps the labels above 4.5:1 on the palettes — re-measure if one gets darker. */
+.top-nav .top-nav-link { color: rgba(0, 0, 0, 0.78); transition: color 0.25s ease; }
+@media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } }
+.top-nav .top-nav-link:focus-visible { color: #000; }
