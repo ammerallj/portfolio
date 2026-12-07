@@ -19,7 +19,7 @@ The site is paused while it is redesigned; case-study pages are offline.
 
 - Shaping Accessibility Across Products
 
-- Giving Components an Identity
+- Designing portable components across apps
 
 - Helping People Navigate Communities
 
