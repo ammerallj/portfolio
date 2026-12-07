@@ -373,6 +373,8 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
     --loop-w: min(calc(var(--still-vh, 70) * 1vh * 1.732), calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px));
     position: absolute;
     left: 0;
+    width: var(--loop-w);
+    text-align: center;
     top: calc(50% + var(--loop-w) / 1.732 * 0.39 + 28px); /* the windows end ~11% above the clip's bottom edge */
     font-size: var(--size-sm);
     line-height: 1.4;
