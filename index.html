@@ -134,7 +134,7 @@
             "item": {
               "@type": "CreativeWork",
               "@id": "https://ammerallj.design/#work-loop",
-              "name": "Giving Components an Identity",
+              "name": "Designing portable components across apps",
               "description": "I established how live components preserved their identity and behavior across Microsoft 365, shaping the first components in Teams and a patented control for sharing and connections.",
               "author": { "@id": "https://ammerallj.design/#jenna" }
             }
@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=34807913" />
+  <link rel="stylesheet" href="style.css?v=48711ec7" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -277,26 +277,29 @@
     <div class="page-field page-field-grain" aria-hidden="true"></div>
 
     <!-- Top nav, as on the full site: Seattle time, the hairline, then the links.
-         There is one item now, Portfolio, and it opens the modal. Hidden at
+         Two items, About and Selected Work; each opens its own modal. Hidden at
          <=680 (the bottom link list carries Portfolio there). -->
     <nav class="top-nav" aria-label="Site navigation">
       <div class="top-nav-lead">
-        <time class="top-nav-clock">Pacific Time</time>
-        <span class="top-nav-rule" aria-hidden="true"></span>
+        <span class="top-nav-clock" data-static>Jenna Ammerall</span>
       </div>
-      <button type="button" class="top-nav-link" data-portfolio-toggle aria-controls="portfolio-page" aria-expanded="false"><span class="top-nav-label">Selected Work</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
+      <button type="button" class="top-nav-link" data-portfolio-toggle aria-controls="portfolio-page" aria-expanded="false"><span class="top-nav-label" data-text="Work">Work</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
+      <button type="button" class="top-nav-link" data-about-toggle aria-controls="about-page" aria-expanded="false"><span class="top-nav-label" data-text="About">About</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
     </nav>
 
     <section class="pause" aria-labelledby="pause-heading" id="paused" data-lenis-prevent>
       <div class="site-container pause-inner">
-        <h1 class="pause-message" id="pause-heading">Jenna Ammerall. <br>Designing connected experiences across B2C&nbsp;&amp;&nbsp;B2B ecosystems that work for everyone. <em>And yes, I mean everyone.</em></h1>
+        <h1 class="pause-message" id="pause-heading">Designing technical products and shared foundations at the edge of code. <em>Built to work for everyone.</em></h1>
         <div class="pause-support">
         <div class="pause-meta">
           <p class="pause-prev">Senior Product Designer. Previously: Meta, Microsoft.</p>
-          <nav class="pause-links" aria-label="Elsewhere and email">
-            <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
-            <a href="https://github.com/ammerallj" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
+          <time class="top-nav-clock pause-time">Pacific Time</time>
+          <nav class="pause-links" aria-label="Elsewhere">
             <a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a>
+            <span class="pause-links-sep" aria-hidden="true">/</span>
+            <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+            <span class="pause-links-sep" aria-hidden="true">/</span>
+            <a href="https://github.com/ammerallj" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
           </nav>
         </div>
         <!-- COMMITS:START (scripts/update-github-commits.py) -->
@@ -313,7 +316,7 @@
 
     <!-- Portfolio page: a white page stacked over the home, opened by the top nav's
          Portfolio item (which becomes Close). Closed = inert + hidden. -->
-    <section class="portfolio-page" id="portfolio-page" aria-labelledby="portfolio-title" aria-hidden="true" inert>
+    <section class="portfolio-page" id="portfolio-page" role="dialog" aria-modal="true" aria-labelledby="portfolio-title" aria-hidden="true" inert>
       <button type="button" class="portfolio-close" data-portfolio-close aria-label="Close selected work"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <button type="button" class="portfolio-back" data-portfolio-back aria-label="Back to selected work" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="portfolio-project" hidden><iframe class="portfolio-project-frame" title="Case study" src="about:blank"></iframe></div>
@@ -322,17 +325,52 @@
         <h2 class="portfolio-title" id="portfolio-title">Selected Work</h2>
         <div class="portfolio-stills" aria-hidden="true">
           <video class="portfolio-still" data-still="thoughts" data-src="images/thread-card.mp4?v=3" width="3360" height="2280" style="--still-ratio: 3360 / 2280" muted loop playsinline preload="none" tabindex="-1"></video>
+          <video class="portfolio-still" data-still="loop" data-src="images/loop-cover-card.mp4" width="1680" height="970" style="--still-ratio: 1680 / 970" muted loop playsinline preload="none" tabindex="-1"></video>
+          <span class="portfolio-still-caption" data-still="loop">Case study coming soon</span>
           <video class="portfolio-still" data-still="share" data-src="images/messaging-card-flow.mp4?v=2" width="1902" height="2940" style="--still-ratio: 1902 / 2150; --still-vh: 90" muted loop playsinline preload="none" tabindex="-1"></video>
         </div>
-        <p class="portfolio-desc"><span class="pause-line">Some of this work isn't public at the moment.</span> <span class="pause-line">Please reach out for access.</span> <a class="portfolio-email" href="mailto:ammerallj@gmail.com">ammerallj@gmail.com<svg class="portfolio-email-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <ul class="pause-stills" aria-label="Selected work">
-          <li><span class="pause-eyebrow">Meta, 2026</span><strong>Building accessibility foundations</strong><p>Established shared accessibility practices and AI-assisted workflows for product teams, making features and support easier for people with disabilities to find.</p></li>
-          <li data-still="thoughts"><span class="pause-eyebrow">Concept, 2026</span><strong><a class="pause-still-link" href="work/AI-conversation.html">A spatial history for AI conversations<svg class="pause-still-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></strong><p>Built a live prototype that groups chats by emerging themes and lets people explore how those themes evolve over time.</p></li>
-          <li data-still="share"><span class="pause-eyebrow">Meta, 2023</span><strong><a class="pause-still-link" href="work/facebook-messaging.html">Connecting sharing to conversation on Facebook<svg class="pause-still-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></strong><p>Redesigned what happens after a private share uncovered fragmented messaging entry points and led to a broader effort to unify them.</p></li>
-          <li><span class="pause-eyebrow">Meta, 2023</span><strong>Bringing Community Chats into Facebook Groups</strong><p>Helped shape where active chats appeared on Group Home so members could see what was happening and join the conversation.</p></li>
-          <li><span class="pause-eyebrow">Microsoft, 2022</span><strong>Designing components that stay in sync across Microsoft 365</strong><p>Designed how people edit the same content in Teams chats, Outlook emails, and the Loop canvas.</p></li>
+        <p class="portfolio-desc"><span class="pause-line">There’s more to the work than what’s here.</span> <span class="pause-line">If you’re curious, say hi and I’ll send you a link to the full case studies.</span> <a class="portfolio-email" href="mailto:ammerallj@gmail.com">ammerallj@gmail.com<svg class="portfolio-email-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <ul class="pause-stills" role="list" aria-label="Selected work">
+          <li><strong>Building accessibility foundations</strong><p>Established shared accessibility practices and AI-assisted workflows for product teams, making features and support easier for people with disabilities to find.</p><span class="pause-eyebrow">Meta, 2026</span></li>
+          <li data-still="thoughts"><strong><a class="pause-still-link" href="work/AI-conversation.html">A spatial history for AI conversations<svg class="pause-still-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></strong><p>Built a live prototype that groups chats by emerging themes and lets people explore how those themes evolve over time.</p><span class="pause-eyebrow">Concept, 2026</span></li>
+          <li data-still="share"><strong><a class="pause-still-link" href="work/facebook-messaging.html">Connecting sharing to conversation on Facebook<svg class="pause-still-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8.5 6H18V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></strong><p>Redesigned what happens after a private share uncovered fragmented messaging entry points and led to a broader effort to unify them.</p><span class="pause-eyebrow">Meta, 2023</span></li>
+          <li><strong>Bringing Community Chats into Facebook Groups</strong><p>Helped shape where active chats appeared on Group Home so members could see what was happening and join the conversation.</p><span class="pause-eyebrow">Meta, 2023</span></li>
+          <li data-still="loop"><strong>Designing portable components across apps</strong><p>Defined the early model for collaborative content across Teams, Outlook, and Loop, spanning brand identity and interaction architecture.</p><span class="pause-eyebrow">Microsoft, 2022</span><span class="visually-hidden">Case study coming soon</span></li>
         </ul>
       </div>
+      </div>
+    </section>
+
+    <!-- About page: the same white page as Selected Work, opened by the top nav's
+         About item. Closed = inert + hidden. Copy moved here from the old #about. -->
+    <section class="portfolio-page about-page" id="about-page" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true" inert>
+      <button type="button" class="portfolio-close" data-about-close aria-label="Close about"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="portfolio-scroll" data-lenis-prevent>
+        <div class="site-container about-modal-inner">
+          <h2 class="portfolio-title" id="about-title">About</h2>
+          <div class="about-modal-photos" role="group" aria-label="Photos">
+            <figure class="about-modal-portrait"><img src="images/about-portrait.jpg" width="1000" height="1333" style="object-position: 50% 34%; width: 44cqw; translate: calc(-50% + 2.6cqw) 0" alt="Portrait of Jenna Ammerall in a white t-shirt, looking off to the side" /></figure>
+            <figure><img src="images/about-carousel-3.jpg" width="1000" height="1250" style="object-position: 50% 45%; width: 62cqw; translate: calc(-50% + 4.4cqw) 0" alt="Maeve the dachshund looking up at the camera, a hand cupping her chin" loading="lazy" /></figure>
+          </div>
+          <div class="about-modal-content" data-lenis-prevent>
+            <div class="about-modal-body">
+              <p>I’m a product designer based in Seattle, with a focus on cross-product interaction design. Over the last decade, I’ve designed products used by billions, shaping how people get things done and engage meaningfully with content through messaging and communities.</p>
+              <p>Accessibility is part of how I design. I focus on building shared foundations that teams can use as their products grow. Most of my work happens in the seams between products. I think about how products behave, which patterns are worth sharing, and where context calls for a more bespoke approach.</p>
+              <p>Away from the screen, you’ll usually find me spending time with my velcro dachshund, Maeve, discovering new music, or wandering through art exhibitions. I’ve also found an unexpected appreciation for the quirks of running a small community since joining my condominium association’s board.</p>
+            </div>
+            <dl class="about-modal-facts">
+              <div class="about-modal-facts-row">
+                <dt>Now</dt>
+                <dd><span>Verisimilitude Studio</span><span>Designer &amp; Co-founder</span></dd>
+              </div>
+              <div class="about-modal-facts-row">
+                <dt>Past</dt>
+                <dd><span>Meta</span><span>2022–2026</span></dd>
+                <dd><span>Microsoft</span><span>2017–2022</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -360,7 +398,7 @@
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         // The home underneath (nav button included) is out of reach while the
         // page is up; the X inside the page dismisses it.
-        home.querySelectorAll('.pause a, .pause button, [data-portfolio-toggle]').forEach(function (el) {
+        home.querySelectorAll('.pause a, .pause button, [data-portfolio-toggle], [data-about-toggle]').forEach(function (el) {
           if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
         });
         if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
@@ -420,6 +458,34 @@
     })();
   </script>
 
-  <script src="js/main.js?v=35138e48" defer></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var page = document.getElementById('about-page');
+      var btn = document.querySelector('[data-about-toggle]');
+      var home = document.getElementById('main-content');
+      if (!page || !btn) return;
+      var closeBtn = page.querySelector('[data-about-close]');
+      function set(open) {
+        root.classList.toggle('is-about-open', open);
+        page.classList.toggle('is-open', open);
+        if (window.__lenis) { if (open) window.__lenis.stop(); else window.__lenis.start(); }
+        page.inert = !open;
+        page.setAttribute('aria-hidden', open ? 'false' : 'true');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        home.querySelectorAll('.pause a, .pause button, [data-portfolio-toggle], [data-about-toggle]').forEach(function (el) {
+          if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
+        });
+        if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
+      }
+      btn.addEventListener('click', function () { set(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && root.classList.contains('is-about-open')) { set(false); btn.focus({ preventScroll: true }); }
+      });
+    })();
+  </script>
+
+  <script src="js/main.js?v=3a3b9617" defer></script>
 </body>
 </html>

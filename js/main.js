@@ -1098,10 +1098,10 @@ const FIELD = {
     //   magenta r .652 x .107 · violet r .5054 x .942 y .499 · red (shared
     //   ramp) · cyan r .4738 ramp { mid .62, midAlpha .6 }.
     // ⚠️ lab/field-shader.html is NOT synced with this.
-    { col: [0.8392, 0.3020, 0.8078], r: 0.36,   x: 0.10,  y: 0.375, a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // magenta #D64DCE
-    { col: [0.5725, 0.2196, 0.8902], r: 0.36,   x: 0.93,  y: 0.45,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3
-    { col: [0.9765, 0.2471, 0.2471], r: 0.6275, x: 0.590, y: 0.640, a: 1.00, ramp: { mid: 0.62, midAlpha: 0.72 } }, // red     #F93F3F
-    { col: [0.0039, 0.6235, 0.8471], r: 0.48,   x: 0.547, y: 0.16,  a: 1.00, pulse: 0.15 }, // cyan #019FD8 (was r .42 y .08)
+    { col: [0.902, 0.8, 0.9647], r: 0.36,   x: 0.10,  y: 0.375, a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // magenta #D64DCE lightened 22% (2026-12, contrast for black ink)
+    { col: [0.8667, 0.749, 0.9529], r: 0.36,   x: 0.93,  y: 0.45,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3 lightened 22%
+    { col: [0.651, 0.7216, 0.5608], r: 0.6275, x: 0.590, y: 0.640, a: 1.00, ramp: { mid: 0.62, midAlpha: 0.72 } }, // red     #F93F3F
+    { col: [0.5529, 0.7098, 0.6392], r: 0.48,   x: 0.547, y: 0.16,  a: 1.00, pulse: 0.15 }, // cyan #019FD8 (was r .42 y .08)
   ],
   // Calmed 2026-09 (speed 2.05 -> 1.7, drift 0.05 -> 0.032). Drift carries
   // most of the reduction on purpose: amplitude reads as restraint,
@@ -1296,7 +1296,7 @@ function initHeroField() {
     // As uniforms rather than interpolated constants, so they cannot hit the
     // int-literal trap described above.
     'const vec3 CREAM=vec3(' + FIELD.cream.join(',') + ');',
-    'const vec3 BASE=vec3(.980,.470,.455);',
+    'uniform vec3 uBase;',
     // Each blob breathes — radius grows by up to its pulse (uRamp[i].z) on its
     // own slow cycle. Cheap life: it changes how far a blob REACHES without
     // moving its centre, so unlike drift it does not slide colour off the text.
@@ -1340,7 +1340,7 @@ function initHeroField() {
     // only below mid-height (the top, where cyan paints over red, is untouched, so the
     // blues don't go muddy). The page's own cream scrim is a CSS mask on top, so the
     // hero's resting look below the fold is unchanged.
-    ' vec3 col=mix(CREAM,BASE,smoothstep(.30,.95,uv.y));float cov=0.;',
+    ' vec3 col=mix(CREAM,uBase,smoothstep(.30,.95,uv.y));float cov=0.;',
     ' for(int i=0;i<4;i++){float fi=float(i);',
     // Orbit periods 48/39/33/29s, deliberately unequal so the four never
     // return to the same arrangement. To calm this down lower uAmp, not the
@@ -1408,7 +1408,7 @@ function initHeroField() {
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
   const U = {};
-  ['uRes', 'uAspect', 'uTime', 'uWarp', 'uTotal', 'uAmp', 'uBlob', 'uCol', 'uRamp', 'uIris', 'uStamp']
+  ['uRes', 'uAspect', 'uTime', 'uWarp', 'uTotal', 'uBase', 'uAmp', 'uBlob', 'uCol', 'uRamp', 'uIris', 'uStamp']
     .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
 
   gl.uniform1f(U.uWarp, FIELD.motion.warp);
@@ -1621,6 +1621,8 @@ function initHeroField() {
   window.addEventListener('pointermove', sandMove, { passive: true });
   document.addEventListener('pointerleave', () => { sandLast = null; });
 
+  // The ground below mid-height where no orb reaches (was a fixed salmon const).
+  const baseCol = [0.702, 0.7176, 0.6039]; // sage ground (the first palette)
   function draw(t, entranceMs) {
     resize();
     const e = FIELD.entrance;
@@ -1648,6 +1650,7 @@ function initHeroField() {
     });
     gl.uniform4fv(U.uBlob, blobData);
     gl.uniform3fv(U.uCol, colData);
+    gl.uniform3f(U.uBase, baseCol[0], baseCol[1], baseCol[2]);
     gl.uniform4fv(U.uRamp, rampData);
     const logicalH = Math.max(1, canvas.height - heroExtPx * (canvas.height / boxH));
     gl.uniform2f(U.uRes, canvas.width, logicalH);
@@ -1658,6 +1661,65 @@ function initHeroField() {
     gl.uniform4fv(U.uStamp, sandUniform());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+
+  // CLICK THE BACKGROUND, THE ORBS CHANGE COLOUR (2026-12). Palettes are in blob order:
+  // magenta, violet, red, cyan; the first is the shipped one. Each click eases
+  // FIELD.blobs[i].col toward the next (draw() reads it every frame). Static paths
+  // (phones, reduced motion) have no loop, so they redraw per frame for the ease only.
+  // Text ink stays black on every palette — keep new ones light enough for 4.5:1.
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const PALETTES = [
+    FIELD.blobs.map(b => b.col.slice()), // lavender / sage / teal (the shipped one)
+    ['#CFA9EE', '#FF9A45', '#FF8FCF', '#E8A9EA'].map(hex), // lavender / orange / pink / orchid
+    ['#F9917F', '#E6AEE6', '#FF86BC', '#EFC3EC'].map(hex), // coral / lilac / pink on peach
+  ];
+  const BASES = [baseCol.slice(), hex('#DDD6BE'), hex('#FBE3D6')]; // sage / beige / peach ground
+  let palIdx = 0, palFrom = null, palBaseFrom = null, palT = 1;
+  const PAL_MS = 900;
+  function palStep(dtMs) {
+    if (palT >= 1) return false;
+    palT = Math.min(1, palT + dtMs / PAL_MS);
+    const k = palT * palT * (3 - 2 * palT), to = PALETTES[palIdx];
+    for (let c = 0; c < 3; c++) baseCol[c] = palBaseFrom[c] + (BASES[palIdx][c] - palBaseFrom[c]) * k;
+    FIELD.blobs.forEach((b, i) => {
+      for (let c = 0; c < 3; c++) b.col[c] = palFrom[i][c] + (to[i][c] - palFrom[i][c]) * k;
+    });
+    return true;
+  }
+  // Is this a spot where a click recolours the field? (not a control, not a modal)
+  const isBackground = t => t instanceof Element
+    && !t.closest('a, button, input, video, nav, [role="dialog"], .pause-meta')
+    && !document.querySelector('[role="dialog"]:not([inert])');
+  // A small "Click me" label that follows a mouse pointer over those spots.
+  const hint = document.createElement('div');
+  hint.className = 'click-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  hint.textContent = '[Click me]';
+  document.body.appendChild(hint);
+  document.addEventListener('pointermove', ev => {
+    if (ev.pointerType !== 'mouse') return;
+    if (!isBackground(ev.target)) { hint.classList.remove('is-on'); return; }
+    hint.style.transform = 'translate3d(' + (ev.clientX + 14) + 'px,' + (ev.clientY + 14) + 'px,0)';
+    hint.classList.add('is-on');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => hint.classList.remove('is-on'));
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    if (!isBackground(t)) return;
+    if (String(window.getSelection())) return;
+    palFrom = FIELD.blobs.map(b => b.col.slice());
+    palBaseFrom = baseCol.slice();
+    palIdx = (palIdx + 1) % PALETTES.length;
+    palT = 0;
+    if (staticField) {
+      let last = performance.now();
+      (function tick(now) {
+        const more = palStep(now - last); last = now;
+        draw(0, null);
+        if (more) requestAnimationFrame(tick);
+      })(last);
+    }
+  });
 
   const FIELD_STATIC = matchMedia('(max-width: 480px)');
   const staticField = reducedMotion.matches || FIELD_STATIC.matches;
@@ -1745,6 +1807,7 @@ function initHeroField() {
     // this change exists to remove.
     if (!onScreen || !heroOnScreen || document.hidden) return;
     if (performance.now() - lastScrollAt < 140) return; // frozen while scrolling (see above)
+    palStep(dtMs);
     clock += dt * FIELD.motion.speed;
     // Shares the same capped dt, so a resuming background tab cannot jump the
     // entrance either — it picks up where it left off rather than snapping.
@@ -1933,6 +1996,7 @@ function initTopNav() {
   const tick = () => {
     const now = new Date();
     clocks.forEach((clock) => {
+      if (clock.hasAttribute('data-static')) return; // the nav's slot now holds the name
       clock.textContent = fmt.format(now); // e.g. "10:42 AM PDT"
       clock.dateTime = now.toISOString();
     });
@@ -2268,7 +2332,10 @@ function initNavMorph() {
     run.className = 'nav-morph-run';
     box.appendChild(run);
 
-    el.setAttribute('aria-label', REST);
+    // The accessible name and the pointer/focus listeners belong to the control: the
+    // <a>/<button> when the morph runs on a label span inside one, else the element itself.
+    const named = el.closest('a, button') || el;
+    named.setAttribute('aria-label', REST);
     el.textContent = '';
     el.appendChild(box);
 
@@ -2280,22 +2347,22 @@ function initNavMorph() {
 
     render(REST, false);
 
-    el.addEventListener('pointerenter', (e) => {
+    named.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch') return; // a tap is not a hover; it's a nav
       hovered = true;
       sync();
     });
-    el.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    named.addEventListener('pointerleave', () => { hovered = false; sync(); });
     // KEYBOARD focus only. Chrome focuses a link on mousedown, so a plain
     // `focus` handler leaves the item stuck on its answer for as long as it keeps
     // focus after a click — and every one of these links scrolls the page rather
     // than leaving it, so that is the whole trip to the section and beyond.
     // :focus-visible is exactly the distinction: it matches a Tab, not a click.
-    el.addEventListener('focus', () => {
-      focused = el.matches(':focus-visible');
+    named.addEventListener('focus', () => {
+      focused = named.matches(':focus-visible');
       sync();
     });
-    el.addEventListener('blur', () => { focused = false; sync(); });
+    named.addEventListener('blur', () => { focused = false; sync(); });
 
     function sync() {
       render(hovered || focused ? HOVER : REST, true);
@@ -4744,4 +4811,26 @@ initMotion();
   desktopQuery.addEventListener('change', (e) => {
     if (e.matches && menu.classList.contains('is-open')) close();
   });
+})();
+
+// WAVE CURSOR OVER EMAIL LINKS (2026-12, Jenna: "if you hover on my email, show the wave
+// emoji cursor"). A 👋 follows a mouse pointer while it is over any mailto link and the
+// native cursor is hidden there (css/components/paused.css .wave-cursor). Mouse only;
+// touch has no pointer to follow. An emoji drawn in the page, not a cursor image, so it
+// renders in every browser.
+(function initWaveCursor() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const wave = document.createElement('div');
+  wave.className = 'wave-cursor';
+  wave.setAttribute('aria-hidden', 'true');
+  wave.textContent = '👋';
+  document.body.appendChild(wave);
+  const over = t => t instanceof Element && t.closest('a[href^="mailto:"]');
+  document.addEventListener('pointermove', ev => {
+    if (ev.pointerType !== 'mouse') return;
+    if (!over(ev.target)) { wave.classList.remove('is-on'); return; }
+    wave.style.transform = 'translate3d(' + ev.clientX + 'px,' + ev.clientY + 'px,0) translate(-50%, -50%)';
+    wave.classList.add('is-on');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => wave.classList.remove('is-on'));
 })();
