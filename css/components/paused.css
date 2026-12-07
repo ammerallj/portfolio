@@ -360,6 +360,11 @@ html.is-portfolio-open .portfolio-page {
     aspect-ratio: var(--still-ratio, 3 / 2);
     object-fit: contain;
   }
+  /* Messaging's clip is centred horizontally in the room left of the list (the stills box spans that room). */
+  .portfolio-stills { width: calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px); }
+  /* the clip carries empty cream above and below the phones (same colour as the modal), so crop it to the phones: object-fit cover into the 1902 / 2150 box */
+  .portfolio-still[data-still="share"] { left: 50%; translate: -50% -50%; }
+  video.portfolio-still[data-still="share"] { object-fit: cover; object-position: 50% 32%; }
   .portfolio-title, .portfolio-desc { transition: opacity 0.3s ease; }
   .portfolio-title { pointer-events: none; }
   /* hovering a project with a still dims the rest of the list (to 50%) */
