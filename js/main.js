@@ -2197,10 +2197,6 @@ function initNavMorph() {
   const MORPHS = [
     // REDESIGN: the top nav's items take the same morph, which is also what
     // sizes each one to fit its wider label — so the two navs' items match.
-    // The pause page's two nav buttons (2026-12). The morph runs on the LABEL span, not the
-    // button, so the pill's stroke svg survives; the button carries the static aria-label.
-    { selector: '.top-nav-link[data-portfolio-toggle] .top-nav-label', rest: 'Selected Work', hover: 'What I made' },
-    { selector: '.top-nav-link[data-about-toggle] .top-nav-label', rest: 'About', hover: 'Who is Jenna' },
     { selector: '.intro-bar-links a[href$="#work-section"], .top-nav-link[href$="#work-section"]', rest: 'Work', hover: 'Selected work' },
     { selector: '.intro-bar-links a[href$="#about"], .top-nav-link[href$="#about"]', rest: 'About', hover: 'Who is Jenna' },
     { selector: '.intro-bar-cta, .top-nav-cta', rest: 'Contact', hover: 'Say hello' },

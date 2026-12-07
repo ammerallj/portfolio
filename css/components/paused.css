@@ -197,8 +197,6 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
    chrome so it reads as the nav's own link (hero.css .top-nav-link). With one
    item it sits where the first link did, on the right column's left edge. */
 button.top-nav-link {
-  /* The label's box reserves the wider of its two morph labels (js initNavMorph),
-     so the pill (and its stroke) never changes size on hover. */
   text-align: center;
   padding: 0;
   border: 0;
@@ -571,10 +569,4 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   }
   .about-modal-content { grid-row: 1 / span 2; grid-column: 2; }
   .about-modal-inner { grid-template-rows: auto 1fr; }
-}
-
-/* Phones: two pills plus the clock must fit one row, and there is no hover to answer, so
-   the nav labels stop reserving room for their (wider) hover text. */
-@media (max-width: 480px) {
-  .top-nav-link .nav-morph-sizer:nth-of-type(2) { display: none; }
 }
