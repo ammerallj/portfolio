@@ -207,7 +207,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   color: var(--color-black);
 }
 /* Eyebrow: who and when, small and grey, above the project's name. */
-.pause-eyebrow { font-size: var(--size-sm); font-weight: 400; color: rgba(0, 0, 0, 0.62); } /* 62% black on the cream = 6.1:1; 45% was 3.3:1 */
+.pause-eyebrow { font-size: var(--size-sm); font-weight: 400; color: rgba(0, 0, 0, 0.72); } /* 8.0:1 on the cream; 5.0:1 even in a dimmed row */
 .pause-stills strong { font-size: var(--size-sm); font-weight: 600; color: var(--color-black); }
 .pause-stills p { margin: 0; font-size: var(--size-sm, 14px); line-height: 1.4; color: rgba(0, 0, 0, 0.7); }
 @media (min-width: 769px) {
@@ -378,7 +378,7 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
     top: calc(50% + var(--loop-w) / 1.732 * 0.39 + 28px); /* the windows end ~11% above the clip's bottom edge */
     font-size: var(--size-sm);
     line-height: 1.4;
-    color: rgba(0, 0, 0, 0.62);
+    color: rgba(0, 0, 0, 0.72);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
@@ -387,7 +387,7 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
   .portfolio-title { pointer-events: none; }
   /* hovering a project with a still dims the rest of the list (to 50%) */
   .pause-stills li { transition: opacity 0.3s ease; }
-  .pause-stills:has(li[data-still]:hover) li:not(:hover) { opacity: 0.5; }
+  .pause-stills:has(li[data-still]:hover) li:not(:hover) { opacity: 0.8; } /* dimmed rows keep every line at 4.5:1 or better */
   /* the still replaces the whole left lockup (title and access note) while it shows */
   .portfolio-inner:has(li[data-still="thoughts"]:hover) :is(.portfolio-title, .portfolio-desc),
   .portfolio-inner:has(li[data-still="share"]:hover) :is(.portfolio-title, .portfolio-desc),
