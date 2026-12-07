@@ -272,6 +272,18 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   .top-nav-stroke path { transition: none; }
 }
 
+/* About is a plain nav item at rest: white type on the gradient, no pill. The pill
+   (and the dark type that goes with it) appears on hover and keyboard focus. Work
+   keeps its pill. */
+.top-nav .top-nav-link[data-about-toggle] { color: var(--color-white); }
+.top-nav-link[data-about-toggle]::before { background: transparent; }
+.top-nav-link[data-about-toggle]:focus-visible { color: var(--color-black); }
+.top-nav-link[data-about-toggle]:focus-visible::before { background: var(--color-white); }
+@media (hover: hover) {
+  .top-nav .top-nav-link[data-about-toggle]:hover { color: var(--color-black); }
+  .top-nav-link[data-about-toggle]:hover::before { background: var(--color-white); }
+}
+
 /* The hairline sits 32px from the time and 32px from the Portfolio pill. The pill's
    left edge is 15px outside its label, so the line stops 32 + 15 = 47px short of
    the label. (Phones keep the tighter spacing set below.) */
