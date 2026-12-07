@@ -61,11 +61,6 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance; /* lines break to near-equal widths */
-  /* Hairline light keyline OUTSIDE the glyphs (paint-order draws the stroke under
-     the fill, so half the 1.4px width is hidden): the black type keeps a light edge. */
-  -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.6);
-  paint-order: stroke fill;
-  stroke-linejoin: round;
 }
 
 .pause-line { display: block; }
@@ -77,7 +72,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -2.6em -2.4em;
+  inset: -4em -4.2em;
   background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 30%, rgba(255, 255, 255, 0.4) 62%, rgba(255, 255, 255, 0.12) 82%, rgba(255, 255, 255, 0) 100%);
   filter: blur(28px);
   pointer-events: none;
