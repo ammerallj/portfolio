@@ -545,8 +545,26 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 .about-modal-facts dt { grid-column: 1; grid-row: 1 / span 3; color: rgba(0, 0, 0, 0.45); }
 .about-modal-facts dd { grid-column: 2; margin: 0 0 8px; display: flex; flex-direction: column; }
 .about-modal-facts dd span:last-child { color: rgba(0, 0, 0, 0.7); }
-.about-modal-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.about-modal-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.about-modal-photos {
+  display: flex;
+  gap: 12px;
+  /* about the height of three 4:5 tiles, fixed so a hovered tile can change width without changing height */
+  aspect-ratio: 2.4 / 1;
+}
+.about-modal-photos img {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: flex-grow 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+/* Hover (mouse only): the tile under the pointer widens and the other two give way. */
+@media (hover: hover) {
+  .about-modal-photos img:hover { flex-grow: 2.4; }
+}
+@media (prefers-reduced-motion: reduce) { .about-modal-photos img { transition: none; } }
 @media (min-width: 769px) {
   .about-modal-inner {
     grid-template-columns: minmax(0, 1fr) calc(4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px);
