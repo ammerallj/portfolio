@@ -103,6 +103,8 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   text-underline-offset: 0.2em;
 }
 
+.pause-links-sep { opacity: 0.4; }
+.pause-time { font-size: var(--size-sm); line-height: 1.4; }
 .pause-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .pause .contact-commits { margin: 0; }
@@ -129,8 +131,12 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
     position: absolute;
     right: var(--page-gutter);
     bottom: 0;
-    align-items: flex-end;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5em;
   }
+  /* the time sits on the frame's centre line, level with the line at each side */
+  .pause-time { position: absolute; left: 50%; bottom: 0; translate: -50% 0; }
 }
 
 /* One screen at every size: tablets and phones let the italic line wrap, run the
@@ -140,7 +146,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   .pause .pause-message em { white-space: normal; }
   .pause-support { gap: var(--gap-content); margin-top: var(--gap-content); }
   .pause-meta { gap: var(--gap-content); }
-  .pause-links { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
+  .pause-links { flex-direction: row; flex-wrap: wrap; gap: 4px 0.5em; }
 }
 @media (max-height: 560px) {
   .pause-message { font-size: min(var(--section-title-size), 5.6svh, 8vw); }
