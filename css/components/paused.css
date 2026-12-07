@@ -141,7 +141,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
     position: absolute;
     left: 0;
     right: 0;
-    bottom: calc(var(--size-sm) * 1.4 + 12px);
+    bottom: calc(var(--size-sm) * 1.4 + var(--page-gutter)); /* as far above the row as the row is from the bottom edge */
     height: 1px;
     background: rgba(255, 255, 255, 0.5);
   }
@@ -155,7 +155,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   .pause-inner { grid-template-columns: minmax(0, 1fr); }
   .pause .pause-message em { white-space: normal; }
   .pause-support { gap: var(--gap-content); margin-top: var(--gap-content); }
-  .pause-meta { gap: var(--gap-content); padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.5); }
+  .pause-meta { gap: var(--gap-content); padding-top: var(--page-gutter); border-top: 1px solid rgba(255, 255, 255, 0.5); }
   .pause-links { flex-direction: row; flex-wrap: wrap; gap: 4px 0.5em; }
 }
 @media (max-height: 560px) {
