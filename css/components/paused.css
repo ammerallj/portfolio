@@ -550,7 +550,7 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   gap: 12px;
   container-type: inline-size;
   /* about the height of three 4:5 tiles, fixed so a hovered tile can change width without changing height */
-  aspect-ratio: 2.4 / 1;
+  aspect-ratio: 1.9 / 1;
 }
 .about-modal-photos figure {
   position: relative;
@@ -582,7 +582,7 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 }
 /* Hover (mouse only): the tile under the pointer widens and the other two give way. */
 @media (hover: hover) {
-  .about-modal-photos figure:hover { flex-grow: 2.4; }
+  .about-modal-photos figure:hover { flex-grow: 1.45; }
 }
 @media (prefers-reduced-motion: reduce) { .about-modal-photos figure { transition: none; } }
 @media (min-width: 769px) {
