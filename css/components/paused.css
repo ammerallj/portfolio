@@ -53,7 +53,10 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   max-width: none;
   /* the tier's size, held down by the window's height and width so the lockup
      always fits one screen */
-  font-size: min(var(--project-block-title-size), 6.4svh, 9vw);
+  font-size: min(var(--next-case-title-size), 5.6svh, 8vw); /* one step down: 32 -> 28 -> 28 */
+  text-align: center;
+  position: relative;
+  isolation: isolate;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -66,6 +69,19 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
 }
 
 .pause-line { display: block; }
+
+/* A soft white oblong orb behind the headline, so the type keeps its contrast whatever
+   the gradient is doing underneath. Wider than tall (it follows the text block), and
+   feathered to nothing at the edge so it reads as glow, not as a plate. */
+.pause-message::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1.1em -1.6em;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(14px);
+  pointer-events: none;
+}
 
 .pause-support {
   grid-row: 3;
@@ -124,11 +140,11 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   /* Three rows: the headline sits in the middle one, centred on the frame; the
      support block (graph over description) takes the last and rests on the
      bottom edge, the group gap token still holding the seam above it. */
-  .pause-inner { position: relative; grid-template-columns: fit-content(100%); grid-template-rows: 1fr auto 1fr; }
+  .pause-inner { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; }
   /* EIGHT of the site's twelve columns (two thirds): 8 x (100vw - 2 gutters - 11 x 20px)/12 + 7 x 20px,
      written against --page-gutter so it follows the gutter.
      The description follows, since it takes the headline's width. */
-  .pause-message { grid-row: 2; max-width: calc(8 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 140px); }
+  .pause-message { grid-row: 2; justify-self: center; max-width: calc(8 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 140px); }
   .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
   .pause .contact-commits { order: -1; width: 50%; }
   .pause-mind .pause-line { display: inline; }
