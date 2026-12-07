@@ -573,6 +573,13 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   height: 100%;
   object-fit: cover;
 }
+/* The portrait is shown smaller than a full hover-width tile, so its beige wall carries on
+   behind it (a left-to-right match of the wall's tone) and the photo's sides feather into it. */
+.about-modal-portrait { background: linear-gradient(to right, #cdc1b4, #e8e2da); }
+.about-modal-portrait img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
 /* Hover (mouse only): the tile under the pointer widens and the other two give way. */
 @media (hover: hover) {
   .about-modal-photos figure:hover { flex-grow: 2.4; }
