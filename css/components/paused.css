@@ -375,7 +375,7 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
     left: 0;
     width: var(--loop-w);
     text-align: center;
-    top: calc(50% + var(--loop-w) / 1.732 * 0.39 + 28px); /* the windows end ~11% above the clip's bottom edge */
+    top: calc(50% + var(--loop-w) / 1.732 * 0.39 + 48px); /* the windows end ~11% above the clip's bottom edge */
     font-size: var(--size-sm);
     line-height: 1.4;
     color: rgba(0, 0, 0, 0.72);
