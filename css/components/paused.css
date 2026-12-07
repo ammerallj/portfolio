@@ -275,8 +275,8 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
    the same fade + slight scale the modal had, and back out on close. */
 .portfolio-page {
   position: fixed;
-  /* inset by one page gutter on every side: the home shows around it */
-  inset: var(--page-gutter);
+  /* an 8px frame of the home shows around it on every side */
+  inset: 8px;
   border-radius: 4px;
   overflow: hidden; /* the 4px corners clip the cream */
   z-index: 100; /* over the home's nav (95): the nav stays on the home, covered */
@@ -512,8 +512,6 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
    nav's About item. Title left, the bio / facts / photo as one column on the right,
    the last four of the twelve columns (the width Selected Work's list takes). The page
    scrolls when the content is taller than the window; short content centres. */
-/* The About page runs nearly edge to edge: an 8px frame of the home around it. */
-.about-page { inset: 8px; }
 .about-modal-inner {
   position: relative;
   display: grid;
