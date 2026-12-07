@@ -548,23 +548,36 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 .about-modal-photos {
   display: flex;
   gap: 12px;
+  container-type: inline-size;
   /* about the height of three 4:5 tiles, fixed so a hovered tile can change width without changing height */
   aspect-ratio: 2.4 / 1;
 }
-.about-modal-photos img {
-  display: block;
+.about-modal-photos figure {
+  position: relative;
   flex: 1 1 0;
   min-width: 0;
-  height: 100%;
-  object-fit: cover;
+  margin: 0;
+  overflow: hidden;
   border-radius: 4px;
   transition: flex-grow 0.5s cubic-bezier(0.33, 1, 0.68, 1);
 }
+/* The photo itself never changes size or position: it is a fixed box (as wide as a tile gets
+   on hover) centred in its tile, so growing the tile only widens the crop window onto it. */
+.about-modal-photos img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+  width: 54cqw;
+  height: 100%;
+  object-fit: cover;
+}
 /* Hover (mouse only): the tile under the pointer widens and the other two give way. */
 @media (hover: hover) {
-  .about-modal-photos img:hover { flex-grow: 2.4; }
+  .about-modal-photos figure:hover { flex-grow: 2.4; }
 }
-@media (prefers-reduced-motion: reduce) { .about-modal-photos img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .about-modal-photos figure { transition: none; } }
 @media (min-width: 769px) {
   .about-modal-inner {
     grid-template-columns: minmax(0, 1fr) calc(4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px);
