@@ -346,7 +346,7 @@ html.is-portfolio-open .portfolio-page {
     translate: 0 -50%;
     width: auto;
     height: auto;
-    max-height: 70vh;
+    max-height: calc(var(--still-vh, 70) * 1vh);
     /* the room left of the list: content width - list width - 32px */
     max-width: calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px);
     background: transparent;
@@ -356,7 +356,7 @@ html.is-portfolio-open .portfolio-page {
   }
   /* The clip has no intrinsic size until it loads, so size it from its own ratio (set inline as --still-ratio, uncropped). */
   video.portfolio-still {
-    width: min(calc(70vh * var(--still-ratio, 1.5)), calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px));
+    width: min(calc(var(--still-vh, 70) * 1vh * var(--still-ratio, 1.5)), calc(100vw - 4 * var(--page-gutter) - (4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px) - 32px));
     aspect-ratio: var(--still-ratio, 3 / 2);
     object-fit: contain;
   }
