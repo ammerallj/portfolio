@@ -1675,12 +1675,13 @@ function initHeroField() {
     ['#FF6B9A', '#8E72FF', '#FF9E3D', '#19D9E6'].map(hex),
     ['#F2A0CB', '#F4977C', '#F7B58E', '#F8E3A3'].map(hex), // aura: soft peach / pink / butter
     FIELD.blobs.map(b => b.col.slice()), // the original colours, as a centred aura on cream
+    ['#E58BB6', '#F4764D', '#F58B60', '#FFE8BE'].map(hex), // swirl: coral / dusty pink / butter, full bleed
   ];
   // Text ink per palette, MEASURED against the rendered field behind the headline
   // (worst pixel, 1440x900, headline / footer / nav): the original white 2.7 / black
   // 4.1–6.1; the other three white 1.6–2.2 / black 4.0–9.2. Black therefore wins
   // everywhere; the keyline is the opposite. Re-measure if a palette changes.
-  const INKS = [['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)']];
+  const INKS = [['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)']];
   function applyInk(i) {
     html.style.setProperty('--ink', INKS[i][0]);
     html.style.setProperty('--ink-edge', INKS[i][1]);
@@ -1691,7 +1692,11 @@ function initHeroField() {
   // Aura: centred, with a longer feather (lower `mid` = the ramp starts falling off
   // sooner; lower midAlpha = it fades to cream from a paler shoulder).
   const AURA_RAMP = { mid: 0.30, midAlpha: 0.45 };
-  const GEOS = PALETTES.map((_, i) => i >= 4
+  // Swirl (index 6): big crisp-edged shapes that bleed off the page — pink upper right,
+  // coral left and lower right, butter at the top; cream shows through between them.
+  const SWIRL = [{ x: 0.84, y: 0.52, r: 0.34 }, { x: 0.06, y: 0.84, r: 0.38 }, { x: 0.74, y: 0.98, r: 0.40 }, { x: 0.30, y: 0.36, r: 0.30 }]
+    .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, { mid: 0.62, midAlpha: 0.8 }) }));
+  const GEOS = PALETTES.map((_, i) => i === 6 ? SWIRL : i >= 4
     ? [{ x: 0.56, y: 0.80, r: 0.32 }, { x: 0.44, y: 0.74, r: 0.36 }, { x: 0.50, y: 0.82, r: 0.35 }, { x: 0.51, y: 0.64, r: 0.32 }]
         .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, AURA_RAMP) }))
     : GEO0);
