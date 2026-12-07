@@ -597,3 +597,22 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   .about-modal-content::-webkit-scrollbar { display: none; }
   .about-modal-inner { grid-template-rows: auto 1fr; }
 }
+
+/* "Read case study": a small black pill under a project's description, on the same
+   link as its title. It sits above the title link's card-wide hit area. */
+.pause-still-button {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: var(--size-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+@media (hover: hover) { .pause-still-button:hover { background: rgba(0, 0, 0, 0.85); } }
+.pause-still-button:focus-visible { outline: 2px solid var(--color-black); outline-offset: 3px; }
