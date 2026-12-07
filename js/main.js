@@ -1669,8 +1669,17 @@ function initHeroField() {
     FIELD.blobs.map(b => b.col.slice()),
     ['#FF8A3D', '#FF3D7F', '#FFC83D', '#2FD3A6'].map(hex),
     ['#2EC4B6', '#3A5BFF', '#7AE582', '#FF5DA2'].map(hex),
-    ['#FF6B9A', '#5B2EFF', '#FF9E3D', '#19D9E6'].map(hex),
+    ['#FF6B9A', '#8E72FF', '#FF9E3D', '#19D9E6'].map(hex),
   ];
+  // Text ink per palette, MEASURED against the rendered field behind the headline
+  // (worst pixel, 1440x900, headline / footer / nav): the original white 2.7 / black
+  // 4.1–6.1; the other three white 1.6–2.2 / black 4.0–9.2. Black therefore wins
+  // everywhere; the keyline is the opposite. Re-measure if a palette changes.
+  const INKS = [['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)']];
+  function applyInk(i) {
+    html.style.setProperty('--ink', INKS[i][0]);
+    html.style.setProperty('--ink-edge', INKS[i][1]);
+  }
   let palIdx = 0, palFrom = null, palT = 1;
   const PAL_MS = 900;
   function palStep(dtMs) {
@@ -1682,6 +1691,7 @@ function initHeroField() {
     });
     return true;
   }
+  applyInk(0);
   document.addEventListener('click', ev => {
     const t = ev.target;
     if (!(t instanceof Element)) return;
@@ -1691,6 +1701,7 @@ function initHeroField() {
     palFrom = FIELD.blobs.map(b => b.col.slice());
     palIdx = (palIdx + 1) % PALETTES.length;
     palT = 0;
+    applyInk(palIdx);
     if (staticField) {
       let last = performance.now();
       (function tick(now) {

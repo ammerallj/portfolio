@@ -35,7 +35,8 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   align-items: center;
   /* The page's top and bottom edge gutter is the same token as the sides. */
   padding-block: var(--page-gutter);
-  color: var(--color-white);
+  color: var(--ink, var(--color-white));
+  transition: color 0.9s ease;
 }
 
 .pause-inner {
@@ -150,7 +151,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
     right: 0;
     bottom: calc(var(--size-sm) * 1.4 + var(--page-gutter)); /* as far above the row as the row is from the bottom edge */
     height: 1px;
-    background: rgba(255, 255, 255, 0.5);
+    background: color-mix(in srgb, var(--ink, #fff) 50%, transparent);
   }
   /* the time sits on the frame's centre line, level with the line at each side */
   .pause-time { position: absolute; left: 50%; bottom: 0; translate: -50% 0; }
@@ -162,7 +163,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   .pause-inner { grid-template-columns: minmax(0, 1fr); }
   .pause .pause-message em { white-space: normal; }
   .pause-support { gap: var(--gap-content); margin-top: var(--gap-content); }
-  .pause-meta { gap: var(--gap-content); padding-top: var(--page-gutter); border-top: 1px solid rgba(255, 255, 255, 0.5); }
+  .pause-meta { gap: var(--gap-content); padding-top: var(--page-gutter); border-top: 1px solid color-mix(in srgb, var(--ink, #fff) 50%, transparent); }
   .pause-links { flex-direction: row; flex-wrap: wrap; gap: 4px 0.5em; }
 }
 @media (max-height: 560px) {
@@ -641,3 +642,9 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   .about-modal-content::-webkit-scrollbar { display: none; }
   .about-modal-inner { grid-template-rows: auto 1fr; }
 }
+
+/* TEXT INK FOLLOWS THE ORBS (js/main.js PALETTES sets --ink on <html> per click):
+   white where the field is dark enough, black where it is light, so the type clears
+   4.5:1 on every palette. The headline's keyline takes the opposite colour. */
+.top-nav, .top-nav-link, .top-nav-clock { color: var(--ink, var(--color-white)); }
+.pause-message { -webkit-text-stroke-color: var(--ink-edge, rgba(0, 0, 0, 0.55)); }
