@@ -355,9 +355,11 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
   .pause-stills:has(li[data-still]:hover) li:not(:hover) { opacity: 0.5; }
   /* the still replaces the whole left lockup (title and access note) while it shows */
   .portfolio-inner:has(li[data-still="thoughts"]:hover) :is(.portfolio-title, .portfolio-desc),
-  .portfolio-inner:has(li[data-still="share"]:hover) :is(.portfolio-title, .portfolio-desc) { opacity: 0; pointer-events: none; }
+  .portfolio-inner:has(li[data-still="share"]:hover) :is(.portfolio-title, .portfolio-desc),
+  .portfolio-inner:has(li[data-still="loop"]:hover) :is(.portfolio-title, .portfolio-desc) { opacity: 0; pointer-events: none; }
   .portfolio-inner:has(li[data-still="thoughts"]:hover) .portfolio-still[data-still="thoughts"],
-  .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-still[data-still="share"] { opacity: 1; }
+  .portfolio-inner:has(li[data-still="share"]:hover) .portfolio-still[data-still="share"],
+  .portfolio-inner:has(li[data-still="loop"]:hover) .portfolio-still[data-still="loop"] { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .portfolio-still, .portfolio-title, .portfolio-desc { transition: none; } }
 .portfolio-desc {
