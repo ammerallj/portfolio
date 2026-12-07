@@ -553,7 +553,24 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
     align-content: normal;
     align-items: start;
     column-gap: 64px;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
   }
-  .about-modal-content { grid-row: 1 / span 2; grid-column: 2; }
+  /* Left side (title + photos) stays put; the right side scrolls on its own. */
+  .about-page .portfolio-scroll { overflow: hidden; }
+  .about-modal-content {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* run the scroller out to the page's edges so text slides off cleanly under the top and bottom */
+    margin-block: calc(-1 * (var(--page-gutter) + 52px));
+    padding-block: calc(var(--page-gutter) + 52px);
+  }
+  .about-modal-content::-webkit-scrollbar { display: none; }
   .about-modal-inner { grid-template-rows: auto 1fr; }
 }
