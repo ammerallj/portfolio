@@ -197,9 +197,8 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
    chrome so it reads as the nav's own link (hero.css .top-nav-link). With one
    item it sits where the first link did, on the right column's left edge. */
 button.top-nav-link {
-  /* "Portfolio" and "Close" share one width, so the pill (and its stroke) does
-     not change size when the label swaps. 3.9em just clears "Portfolio". */
-  min-width: 3.9em;
+  /* The label's box reserves the wider of its two morph labels (js initNavMorph),
+     so the pill (and its stroke) never changes size on hover. */
   text-align: center;
   padding: 0;
   border: 0;
@@ -213,7 +212,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 
 /* One nav item, so the bar runs the full page width: the hairline fills the
    space and Portfolio sits on the right gutter. */
-.top-nav { grid-template-columns: minmax(0, 1fr) auto; }
+.top-nav { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 46px; } /* 46 = the two pills' 15px overhangs + 16 of air */
 /* Top edge: the Portfolio pill's top (7px above its label) sits one page gutter
    from the top of the screen, as the content sits one gutter from the sides. */
 .top-nav { height: auto; padding-top: calc(var(--page-gutter) + 7px); padding-bottom: 0; }
@@ -269,7 +268,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 /* The nav stays on at every width now: it carries Portfolio / Close, and the
    bottom link list no longer has its own copy. */
 @media (max-width: 680px) {
-  .top-nav { display: flex; gap: var(--gap-group); padding-inline: 24px; }
+  .top-nav { display: flex; gap: 32px; padding-inline: 24px; }
   .top-nav-lead { flex: 1 1 auto; padding-right: 0; }
 }
 
@@ -294,8 +293,9 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
     scale 0.35s cubic-bezier(0.33, 1, 0.68, 1),
     visibility 0s linear 0.35s;
 }
-html.is-portfolio-open { overflow: hidden; } /* the home underneath does not scroll */
-html.is-portfolio-open .portfolio-page {
+html.is-portfolio-open, html.is-about-open { overflow: hidden; } /* the home underneath does not scroll */
+html.is-portfolio-open .portfolio-page:not(.about-page),
+.portfolio-page.is-open {
   opacity: 1;
   scale: 1;
   visibility: visible;
@@ -508,3 +508,56 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 .portfolio-back:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (hover: hover) { .portfolio-back:hover svg { translate: -2px 0; } }
 @media (prefers-reduced-motion: reduce) { .portfolio-back svg { transition: none; } }
+
+
+/* ABOUT PAGE — the same white page as Selected Work (.portfolio-page), opened by the
+   nav's About item. Title left, the bio / facts / photo as one column on the right,
+   the last four of the twelve columns (the width Selected Work's list takes). The page
+   scrolls when the content is taller than the window; short content centres. */
+.about-modal-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--gap-group);
+  align-content: start;
+  min-height: 100%;
+  padding-block: calc(var(--page-gutter) + 52px);
+}
+.about-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  min-width: 0;
+}
+.about-modal-inner .portfolio-title { grid-row: 1; grid-column: 1; }
+.about-modal-content { grid-row: 2; grid-column: 1; }
+.about-modal-body { display: flex; flex-direction: column; gap: var(--gap-content); }
+.about-modal-body p { margin: 0; font-size: var(--size-base); line-height: 1.45; color: var(--color-black); }
+.about-modal-facts { margin: 0; display: flex; flex-direction: column; gap: var(--gap-content); }
+.about-modal-facts-row {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  column-gap: var(--gap-content);
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  font-size: var(--size-sm);
+  line-height: 1.4;
+}
+.about-modal-facts dt { grid-column: 1; grid-row: 1 / span 3; color: rgba(0, 0, 0, 0.45); }
+.about-modal-facts dd { grid-column: 2; margin: 0 0 8px; display: flex; flex-direction: column; }
+.about-modal-facts dd span:last-child { color: rgba(0, 0, 0, 0.7); }
+.about-modal-photo { display: block; width: 100%; height: auto; border-radius: 4px; }
+@media (min-width: 769px) {
+  .about-modal-inner {
+    grid-template-columns: minmax(0, 1fr) calc(4 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 60px);
+    align-content: normal;
+    align-items: start;
+  }
+  .about-modal-content { grid-row: 1; grid-column: 2; }
+}
+
+/* Phones: two pills plus the clock must fit one row, and there is no hover to answer, so
+   the nav labels stop reserving room for their (wider) hover text. */
+@media (max-width: 480px) {
+  .top-nav-link .nav-morph-sizer:nth-of-type(2) { display: none; }
+}

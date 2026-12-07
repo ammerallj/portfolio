@@ -2197,6 +2197,10 @@ function initNavMorph() {
   const MORPHS = [
     // REDESIGN: the top nav's items take the same morph, which is also what
     // sizes each one to fit its wider label — so the two navs' items match.
+    // The pause page's two nav buttons (2026-12). The morph runs on the LABEL span, not the
+    // button, so the pill's stroke svg survives; the button carries the static aria-label.
+    { selector: '.top-nav-link[data-portfolio-toggle] .top-nav-label', rest: 'Selected Work', hover: 'What I made' },
+    { selector: '.top-nav-link[data-about-toggle] .top-nav-label', rest: 'About', hover: 'Who is Jenna' },
     { selector: '.intro-bar-links a[href$="#work-section"], .top-nav-link[href$="#work-section"]', rest: 'Work', hover: 'Selected work' },
     { selector: '.intro-bar-links a[href$="#about"], .top-nav-link[href$="#about"]', rest: 'About', hover: 'Who is Jenna' },
     { selector: '.intro-bar-cta, .top-nav-cta', rest: 'Contact', hover: 'Say hello' },
@@ -2268,7 +2272,10 @@ function initNavMorph() {
     run.className = 'nav-morph-run';
     box.appendChild(run);
 
-    el.setAttribute('aria-label', REST);
+    // The accessible name and the pointer/focus listeners belong to the control: the
+    // <a>/<button> when the morph runs on a label span inside one, else the element itself.
+    const named = el.closest('a, button') || el;
+    named.setAttribute('aria-label', REST);
     el.textContent = '';
     el.appendChild(box);
 
@@ -2280,22 +2287,22 @@ function initNavMorph() {
 
     render(REST, false);
 
-    el.addEventListener('pointerenter', (e) => {
+    named.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch') return; // a tap is not a hover; it's a nav
       hovered = true;
       sync();
     });
-    el.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    named.addEventListener('pointerleave', () => { hovered = false; sync(); });
     // KEYBOARD focus only. Chrome focuses a link on mousedown, so a plain
     // `focus` handler leaves the item stuck on its answer for as long as it keeps
     // focus after a click — and every one of these links scrolls the page rather
     // than leaving it, so that is the whole trip to the section and beyond.
     // :focus-visible is exactly the distinction: it matches a Tab, not a click.
-    el.addEventListener('focus', () => {
-      focused = el.matches(':focus-visible');
+    named.addEventListener('focus', () => {
+      focused = named.matches(':focus-visible');
       sync();
     });
-    el.addEventListener('blur', () => { focused = false; sync(); });
+    named.addEventListener('blur', () => { focused = false; sync(); });
 
     function sync() {
       render(hovered || focused ? HOVER : REST, true);

@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=34807913" />
+  <link rel="stylesheet" href="style.css?v=65377189" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -277,13 +277,14 @@
     <div class="page-field page-field-grain" aria-hidden="true"></div>
 
     <!-- Top nav, as on the full site: Seattle time, the hairline, then the links.
-         There is one item now, Portfolio, and it opens the modal. Hidden at
+         Two items, About and Selected Work; each opens its own modal. Hidden at
          <=680 (the bottom link list carries Portfolio there). -->
     <nav class="top-nav" aria-label="Site navigation">
       <div class="top-nav-lead">
         <time class="top-nav-clock">Pacific Time</time>
         <span class="top-nav-rule" aria-hidden="true"></span>
       </div>
+      <button type="button" class="top-nav-link" data-about-toggle aria-controls="about-page" aria-expanded="false"><span class="top-nav-label">About</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
       <button type="button" class="top-nav-link" data-portfolio-toggle aria-controls="portfolio-page" aria-expanded="false"><span class="top-nav-label">Selected Work</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
     </nav>
 
@@ -336,6 +337,36 @@
       </div>
     </section>
 
+    <!-- About page: the same white page as Selected Work, opened by the top nav's
+         About item. Closed = inert + hidden. Copy moved here from the old #about. -->
+    <section class="portfolio-page about-page" id="about-page" aria-labelledby="about-title" aria-hidden="true" inert>
+      <button type="button" class="portfolio-close" data-about-close aria-label="Close about"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="portfolio-scroll" data-lenis-prevent>
+        <div class="site-container about-modal-inner">
+          <h2 class="portfolio-title" id="about-title">About</h2>
+          <div class="about-modal-content">
+            <div class="about-modal-body">
+              <p>I’m a product designer based in Seattle, with a focus on interaction design. Over the last decade, I’ve designed products used by billions, shaping how people get things done and build community, while making social experiences more accessible.</p>
+              <p>Good interaction design lives in the seams: how products behave, the patterns worth sharing, and where context calls for a more bespoke approach.</p>
+              <p>Away from the screen, you’ll usually find me spending time with my velcro dachshund, Maeve, discovering new music, or wandering through art exhibitions. I’ve also found an unexpected appreciation for the quirks of running a small community since joining my condominium association’s board.</p>
+            </div>
+            <dl class="about-modal-facts">
+              <div class="about-modal-facts-row">
+                <dt>Now</dt>
+                <dd><span>Verisimilitude Studio</span><span>Designer &amp; Co-founder</span></dd>
+              </div>
+              <div class="about-modal-facts-row">
+                <dt>Past</dt>
+                <dd><span>Meta</span><span>2022–2026</span></dd>
+                <dd><span>Microsoft</span><span>2017–2022</span></dd>
+              </div>
+            </dl>
+            <img class="about-modal-photo" src="images/about-photo2-crop.jpg?v=1" width="802" height="444" loading="lazy" alt="Jenna Ammerall holding Maeve, her dachshund, outdoors in Seattle" />
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
 
@@ -360,7 +391,7 @@
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         // The home underneath (nav button included) is out of reach while the
         // page is up; the X inside the page dismisses it.
-        home.querySelectorAll('.pause a, .pause button, [data-portfolio-toggle]').forEach(function (el) {
+        home.querySelectorAll('.pause a, .pause button, [data-portfolio-toggle], [data-about-toggle]').forEach(function (el) {
           if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
         });
         if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
@@ -420,6 +451,34 @@
     })();
   </script>
 
-  <script src="js/main.js?v=35138e48" defer></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var page = document.getElementById('about-page');
+      var btn = document.querySelector('[data-about-toggle]');
+      var home = document.getElementById('main-content');
+      if (!page || !btn) return;
+      var closeBtn = page.querySelector('[data-about-close]');
+      function set(open) {
+        root.classList.toggle('is-about-open', open);
+        page.classList.toggle('is-open', open);
+        if (window.__lenis) { if (open) window.__lenis.stop(); else window.__lenis.start(); }
+        page.inert = !open;
+        page.setAttribute('aria-hidden', open ? 'false' : 'true');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        home.querySelectorAll('.pause a, .pause button, [data-portfolio-toggle], [data-about-toggle]').forEach(function (el) {
+          if (open) el.setAttribute('tabindex', '-1'); else el.removeAttribute('tabindex');
+        });
+        if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
+      }
+      btn.addEventListener('click', function () { set(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && root.classList.contains('is-about-open')) { set(false); btn.focus({ preventScroll: true }); }
+      });
+    })();
+  </script>
+
+  <script src="js/main.js?v=d0d5da52" defer></script>
 </body>
 </html>
