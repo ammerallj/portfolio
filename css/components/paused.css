@@ -696,8 +696,8 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   height: 0;
   overflow: hidden;
   visibility: hidden;
-  font-weight: 600;
+  font-weight: 500;
 }
-@media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } .top-nav .top-nav-link:hover .top-nav-label { font-weight: 600; } }
+@media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } .top-nav .top-nav-link:hover .top-nav-label { font-weight: 500; } }
 .top-nav .top-nav-link:focus-visible { color: #000; }
-.top-nav .top-nav-link:focus-visible .top-nav-label { font-weight: 600; }
+.top-nav .top-nav-link:focus-visible .top-nav-label { font-weight: 500; }
