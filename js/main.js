@@ -1278,7 +1278,7 @@ function initHeroField() {
   const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FRAG = [
     'precision highp float;',
-    'uniform vec2 uRes,uAmp;uniform float uAspect,uTime,uWarp,uTotal,uBaseK;',
+    'uniform vec2 uRes,uAmp;uniform float uAspect,uTime,uWarp,uTotal;',
     'uniform vec4 uBlob[4];uniform vec3 uCol[4];uniform vec4 uRamp[4];uniform vec3 uIris;',
     // KINETIC SAND (experiment): uStamp[i] = (x, y, pushX, pushY) in field uv, push already
     // faded by age on the CPU. All zero = no cost beyond the skipped branch.
@@ -1340,7 +1340,7 @@ function initHeroField() {
     // only below mid-height (the top, where cyan paints over red, is untouched, so the
     // blues don't go muddy). The page's own cream scrim is a CSS mask on top, so the
     // hero's resting look below the fold is unchanged.
-    ' vec3 col=mix(CREAM,BASE,smoothstep(.30,.95,uv.y)*uBaseK);float cov=0.;',
+    ' vec3 col=mix(CREAM,BASE,smoothstep(.30,.95,uv.y));float cov=0.;',
     ' for(int i=0;i<4;i++){float fi=float(i);',
     // Orbit periods 48/39/33/29s, deliberately unequal so the four never
     // return to the same arrangement. To calm this down lower uAmp, not the
@@ -1408,7 +1408,7 @@ function initHeroField() {
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
   const U = {};
-  ['uRes', 'uAspect', 'uTime', 'uWarp', 'uTotal', 'uBaseK', 'uAmp', 'uBlob', 'uCol', 'uRamp', 'uIris', 'uStamp']
+  ['uRes', 'uAspect', 'uTime', 'uWarp', 'uTotal', 'uAmp', 'uBlob', 'uCol', 'uRamp', 'uIris', 'uStamp']
     .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
 
   gl.uniform1f(U.uWarp, FIELD.motion.warp);
@@ -1621,8 +1621,6 @@ function initHeroField() {
   window.addEventListener('pointermove', sandMove, { passive: true });
   document.addEventListener('pointerleave', () => { sandLast = null; });
 
-  // 1 = the warm salmon ground below mid-height; 0 = plain cream (the aura palette).
-  let baseK = 1;
   function draw(t, entranceMs) {
     resize();
     const e = FIELD.entrance;
@@ -1654,89 +1652,12 @@ function initHeroField() {
     const logicalH = Math.max(1, canvas.height - heroExtPx * (canvas.height / boxH));
     gl.uniform2f(U.uRes, canvas.width, logicalH);
     gl.uniform1f(U.uTotal, canvas.height);
-    gl.uniform1f(U.uBaseK, baseK);
     gl.uniform1f(U.uAspect, canvas.width / logicalH);
     gl.uniform1f(U.uTime, t);
     gl.uniform3fv(U.uIris, irisUniform());
     gl.uniform4fv(U.uStamp, sandUniform());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-
-  // CLICK THE BACKGROUND, THE ORBS CHANGE COLOUR (2026-12, Jenna: "something
-  // unexpected"). Palettes are in blob order: magenta, violet, red, cyan; the
-  // first is the original. Each click eases FIELD.blobs[i].col toward the next
-  // palette (draw() reads it every frame). Static paths (phones, reduced motion)
-  // have no loop, so they redraw per frame for the length of the ease only.
-  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  const PALETTES = [
-    FIELD.blobs.map(b => b.col.slice()),
-    ['#FF8A3D', '#FF3D7F', '#FFC83D', '#2FD3A6'].map(hex),
-    ['#2EC4B6', '#3A5BFF', '#7AE582', '#FF5DA2'].map(hex),
-    ['#FF6B9A', '#8E72FF', '#FF9E3D', '#19D9E6'].map(hex),
-    ['#F2A0CB', '#F4977C', '#F7B58E', '#F8E3A3'].map(hex), // aura: soft peach / pink / butter
-    FIELD.blobs.map(b => b.col.slice()), // the original colours, as a centred aura on cream
-    ['#E58BB6', '#F4764D', '#F58B60', '#FFE8BE'].map(hex), // swirl: coral / dusty pink / butter, full bleed
-  ];
-  // Text ink per palette, MEASURED against the rendered field behind the headline
-  // (worst pixel, 1440x900, headline / footer / nav): the original white 2.7 / black
-  // 4.1–6.1; the other three white 1.6–2.2 / black 4.0–9.2. Black therefore wins
-  // everywhere; the keyline is the opposite. Re-measure if a palette changes.
-  const INKS = [['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)']];
-  function applyInk(i) {
-    html.style.setProperty('--ink', INKS[i][0]);
-    html.style.setProperty('--ink-edge', INKS[i][1]);
-  }
-  // Geometry per palette (x, y, r per blob). Only the aura sits smaller, so cream
-  // stays the base around it; the rest keep the original layout.
-  const GEO0 = FIELD.blobs.map(b => Object.assign({ x: b.x, y: b.y, r: b.r }, { ramp: Object.assign({}, FIELD.ramp, b.ramp) }));
-  // Aura: centred, with a longer feather (lower `mid` = the ramp starts falling off
-  // sooner; lower midAlpha = it fades to cream from a paler shoulder).
-  const AURA_RAMP = { mid: 0.30, midAlpha: 0.45 };
-  // Swirl (index 6): big, soft-edged shapes that bleed off the page — pink upper right,
-  // coral left and lower right, butter at the top; cream shows through between them.
-  const SWIRL = [{ x: 0.84, y: 0.52, r: 0.34 }, { x: 0.06, y: 0.84, r: 0.38 }, { x: 0.74, y: 0.98, r: 0.40 }, { x: 0.30, y: 0.36, r: 0.30 }]
-    .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, { mid: 0.48, midAlpha: 0.78 }) }));
-  const GEOS = PALETTES.map((_, i) => i === 6 ? SWIRL : i >= 4
-    ? [{ x: 0.56, y: 0.80, r: 0.32 }, { x: 0.44, y: 0.74, r: 0.36 }, { x: 0.50, y: 0.82, r: 0.35 }, { x: 0.51, y: 0.64, r: 0.32 }]
-        .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, AURA_RAMP) }))
-    : GEO0);
-  const BASEK = PALETTES.map((_, i) => (i >= 4 ? 0 : 1));
-  let palIdx = 0, palFrom = null, palGeoFrom = null, palBaseFrom = 1, palT = 1;
-  const PAL_MS = 900;
-  function palStep(dtMs) {
-    if (palT >= 1) return false;
-    palT = Math.min(1, palT + dtMs / PAL_MS);
-    const k = palT * palT * (3 - 2 * palT), to = PALETTES[palIdx], g = GEOS[palIdx];
-    baseK = palBaseFrom + (BASEK[palIdx] - palBaseFrom) * k;
-    FIELD.blobs.forEach((b, i) => {
-      for (let c = 0; c < 3; c++) b.col[c] = palFrom[i][c] + (to[i][c] - palFrom[i][c]) * k;
-      for (const key of ['x', 'y', 'r']) b[key] = palGeoFrom[i][key] + (g[i][key] - palGeoFrom[i][key]) * k;
-      const f = palGeoFrom[i].ramp, t2 = g[i].ramp;
-      b.ramp = { mid: f.mid + (t2.mid - f.mid) * k, midAlpha: f.midAlpha + (t2.midAlpha - f.midAlpha) * k };
-    });
-    return true;
-  }
-  document.addEventListener('click', ev => {
-    const t = ev.target;
-    if (!(t instanceof Element)) return;
-    if (t.closest('a, button, input, video, nav, [role="dialog"], .pause-meta')) return;
-    if (document.querySelector('.portfolio-page[aria-hidden="false"], [role="dialog"]:not([inert])')) return;
-    if (String(window.getSelection())) return;
-    palFrom = FIELD.blobs.map(b => b.col.slice());
-    palBaseFrom = baseK;
-    palGeoFrom = FIELD.blobs.map(b => ({ x: b.x, y: b.y, r: b.r, ramp: Object.assign({}, FIELD.ramp, b.ramp) }));
-    palIdx = (palIdx + 1) % PALETTES.length;
-    palT = 0;
-    applyInk(palIdx);
-    if (staticField) {
-      let last = performance.now();
-      (function tick(now) {
-        const more = palStep(now - last); last = now;
-        draw(0, null);
-        if (more) requestAnimationFrame(tick);
-      })(last);
-    }
-  });
 
   const FIELD_STATIC = matchMedia('(max-width: 480px)');
   const staticField = reducedMotion.matches || FIELD_STATIC.matches;
@@ -1824,7 +1745,6 @@ function initHeroField() {
     // this change exists to remove.
     if (!onScreen || !heroOnScreen || document.hidden) return;
     if (performance.now() - lastScrollAt < 140) return; // frozen while scrolling (see above)
-    palStep(dtMs);
     clock += dt * FIELD.motion.speed;
     // Shares the same capped dt, so a resuming background tab cannot jump the
     // entrance either — it picks up where it left off rather than snapping.
