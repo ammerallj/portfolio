@@ -170,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=774f38c5" />
+  <link rel="stylesheet" href="style.css?v=601d53d0" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -344,9 +344,10 @@
       <div class="portfolio-scroll" data-lenis-prevent>
         <div class="site-container about-modal-inner">
           <h2 class="portfolio-title" id="about-title">About</h2>
-          <div class="about-modal-carousel" role="group" aria-roledescription="carousel" aria-label="Photos">
-            <div class="about-modal-track" tabindex="0" aria-label="Photos, scroll sideways"><img src="images/about-photo2-crop.jpg?v=1" width="802" height="444" style="object-position: 50% 50%" alt="Jenna Ammerall holding Maeve, her dachshund, outdoors in Seattle" /><img src="images/about-carousel-1.jpg" width="1000" height="1333" loading="lazy" style="object-position: 50% 62%" alt="Jenna on a granite ridge above Seoul at dusk" /><img src="images/about-carousel-3.jpg" width="1000" height="1333" alt="Maeve the dachshund looking up at the camera, a hand cupping her chin" loading="lazy" style="object-position: 50% 42%" /></div>
-            <div class="about-modal-dots"><button type="button" class="about-modal-arrow" data-about-prev aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="about-modal-count" aria-live="polite">1 / 3</span><button type="button" class="about-modal-arrow" data-about-next aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="about-modal-photos" role="group" aria-label="Photos">
+            <img src="images/about-photo2-crop.jpg?v=1" width="802" height="444" style="object-position: 57% 50%" alt="Jenna Ammerall holding Maeve, her dachshund, outdoors in Seattle" />
+            <img src="images/about-carousel-1.jpg" width="1000" height="1333" loading="lazy" style="object-position: 50% 62%" alt="Jenna on a granite ridge above Seoul at dusk" />
+            <img src="images/about-carousel-3.jpg" width="1000" height="1333" alt="Maeve the dachshund looking up at the camera, a hand cupping her chin" loading="lazy" style="object-position: 50% 42%" />
           </div>
           <div class="about-modal-content">
             <div class="about-modal-body">
@@ -475,16 +476,6 @@
         if (open) { if (closeBtn) closeBtn.focus({ preventScroll: true }); }
       }
       btn.addEventListener('click', function () { set(true); });
-      var track = page.querySelector('.about-modal-track');
-      if (track) {
-        var slides = track.children, count = page.querySelector('.about-modal-count');
-        var index = function () { return Math.round(track.scrollLeft / track.clientWidth); };
-        track.addEventListener('scroll', function () { count.textContent = (index() + 1) + ' / ' + slides.length; }, { passive: true });
-        var go = function (d) { var n = (index() + d + slides.length) % slides.length; track.scrollTo({ left: n * track.clientWidth, behavior: 'smooth' }); };
-        page.querySelector('[data-about-prev]').addEventListener('click', function () { go(-1); });
-        page.querySelector('[data-about-next]').addEventListener('click', function () { go(1); });
-        track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-      }
       if (closeBtn) closeBtn.addEventListener('click', function () { set(false); btn.focus({ preventScroll: true }); });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && root.classList.contains('is-about-open')) { set(false); btn.focus({ preventScroll: true }); }
