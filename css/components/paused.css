@@ -56,6 +56,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
+  text-wrap: balance; /* lines break to near-equal widths */
 }
 
 .pause-line { display: block; }
