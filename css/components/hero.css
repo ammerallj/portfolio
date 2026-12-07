@@ -106,7 +106,7 @@ html.is-field-live .page-field-canvas { opacity: 1; }
   background-size: 160px 160px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.8' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
-html.is-field-live .page-field-grain { opacity: 0.2; } /* was 0.1; 0.15 before 2026-09-29; 2026-12: "a bit more grain" */
+html.is-field-live .page-field-grain { opacity: 0.15; } /* 2026-12: "a bit more grain" (was 0.1) */
 
 /* Reduced motion still gets the shader — one static frame, drawn and left alone
    (initHeroField never starts its loop). The artwork should not change character
