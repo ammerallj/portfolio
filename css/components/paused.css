@@ -236,53 +236,10 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 .top-nav .top-nav-link,
 .top-nav .top-nav-link:first-of-type { justify-self: end; }
 
-/* The container hover used to reveal (the soft white pill) is the REST state now;
-   hover and keyboard focus draw a white stroke around it, clockwise from the top
-   centre. The path (a pill drawn from 12 o'clock) has pathLength="1", so the dash
-   runs 0 -> 1 whatever the size. */
-.top-nav-link::before { background: var(--color-white); }
-.top-nav .top-nav-link { color: var(--color-black); }
-
-.top-nav-stroke {
-  position: absolute;
-  inset: -7px -15px;
-  width: calc(100% + 30px);
-  height: calc(100% + 14px);
-  overflow: visible;
-  pointer-events: none;
-}
-.top-nav-stroke path {
-  fill: none;
-  stroke: var(--color-black);
-  stroke-width: 1;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  /* hidden at rest: a zero-length dash still paints a dot at the start point */
-  stroke-opacity: 0;
-  transition: stroke-dashoffset 0.6s cubic-bezier(0.33, 1, 0.68, 1);
-}
-.top-nav-link:focus-visible .top-nav-stroke path { stroke-dashoffset: 0; stroke-opacity: 1; }
-/* Hover only eases the pill's white from 100% to 85%; the label stays solid. The
-   stroke is for keyboard focus. (hero.css has its own hover fill for this selector,
-   so it is restated here at the same specificity, later.) */
-@media (hover: hover) {
-  .top-nav-link:hover::before { background: rgba(255, 255, 255, 0.85); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .top-nav-stroke path { transition: none; }
-}
-
-/* About is a plain nav item at rest: white type on the gradient, no pill. Hover and
-   keyboard focus introduce an OUTLINE that draws clockwise from the top centre (the
-   .top-nav-stroke path); the label stays white. Work keeps its pill and takes the same
-   stroke on hover. */
-.top-nav .top-nav-link[data-about-toggle] { color: var(--color-white); }
-.top-nav-link[data-about-toggle]::before { background: transparent; }
-.top-nav-link[data-about-toggle] .top-nav-stroke path { stroke: var(--color-white); }
-@media (hover: hover) {
-  .top-nav-link[data-about-toggle]:hover::before { background: transparent; }
-  .top-nav-link:hover .top-nav-stroke path { stroke-dashoffset: 0; stroke-opacity: 1; }
-}
+/* Nav states are the site's own (hero.css .top-nav-link): white type on the gradient, a
+   soft translucent pill and the letter morph on hover. The outline svg the paused page
+   once used is not part of them. */
+.top-nav-stroke { display: none; }
 
 /* The hairline sits 32px from the time and 32px from the Portfolio pill. The pill's
    left edge is 15px outside its label, so the line stops 32 + 15 = 47px short of
