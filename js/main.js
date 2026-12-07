@@ -1659,6 +1659,48 @@ function initHeroField() {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  // CLICK THE BACKGROUND, THE ORBS CHANGE COLOUR (2026-12, Jenna: "something
+  // unexpected"). Palettes are in blob order: magenta, violet, red, cyan; the
+  // first is the original. Each click eases FIELD.blobs[i].col toward the next
+  // palette (draw() reads it every frame). Static paths (phones, reduced motion)
+  // have no loop, so they redraw per frame for the length of the ease only.
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const PALETTES = [
+    FIELD.blobs.map(b => b.col.slice()),
+    ['#FF8A3D', '#FF3D7F', '#FFC83D', '#2FD3A6'].map(hex),
+    ['#2EC4B6', '#3A5BFF', '#7AE582', '#FF5DA2'].map(hex),
+    ['#FF6B9A', '#5B2EFF', '#FF9E3D', '#19D9E6'].map(hex),
+  ];
+  let palIdx = 0, palFrom = null, palT = 1;
+  const PAL_MS = 900;
+  function palStep(dtMs) {
+    if (palT >= 1) return false;
+    palT = Math.min(1, palT + dtMs / PAL_MS);
+    const k = palT * palT * (3 - 2 * palT), to = PALETTES[palIdx];
+    FIELD.blobs.forEach((b, i) => {
+      for (let c = 0; c < 3; c++) b.col[c] = palFrom[i][c] + (to[i][c] - palFrom[i][c]) * k;
+    });
+    return true;
+  }
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest('a, button, input, video, nav, [role="dialog"], .pause-meta')) return;
+    if (document.querySelector('.portfolio-page[aria-hidden="false"], [role="dialog"]:not([inert])')) return;
+    if (String(window.getSelection())) return;
+    palFrom = FIELD.blobs.map(b => b.col.slice());
+    palIdx = (palIdx + 1) % PALETTES.length;
+    palT = 0;
+    if (staticField) {
+      let last = performance.now();
+      (function tick(now) {
+        const more = palStep(now - last); last = now;
+        draw(0, null);
+        if (more) requestAnimationFrame(tick);
+      })(last);
+    }
+  });
+
   const FIELD_STATIC = matchMedia('(max-width: 480px)');
   const staticField = reducedMotion.matches || FIELD_STATIC.matches;
   // ⚠️ TWO SEPARATE CONDITIONS THAT COINCIDE TODAY. The entrance needs the
@@ -1745,6 +1787,7 @@ function initHeroField() {
     // this change exists to remove.
     if (!onScreen || !heroOnScreen || document.hidden) return;
     if (performance.now() - lastScrollAt < 140) return; // frozen while scrolling (see above)
+    palStep(dtMs);
     clock += dt * FIELD.motion.speed;
     // Shares the same capped dt, so a resuming background tab cannot jump the
     // entrance either — it picks up where it left off rather than snapping.
