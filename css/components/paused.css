@@ -25,6 +25,11 @@ body.is-paused .page-field {
    type and spacing give way to fit. (overflow-y: auto is only a safety net for
    windows too small for the content; it shows nothing otherwise.) */
 html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
+:root { --edge: min(var(--page-gutter), 20px); } /* the tighter edge for the nav and footer */
+/* TIGHTER EDGES (2026-12): the nav and the footer/home frame sit 20px from the screen's
+   edges (16 on phones) instead of the page gutter. Scoped, so the modals keep theirs. */
+.pause, .top-nav { --page-gutter: var(--edge); }
+
 .pause {
   position: relative;
   height: 100svh;
@@ -267,10 +272,10 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 .top-nav { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 46px; } /* 46 = the two pills' 15px overhangs + 16 of air */
 /* Top edge: the Portfolio pill's top (7px above its label) sits one page gutter
    from the top of the screen, as the content sits one gutter from the sides. */
-.top-nav { height: auto; padding-top: calc(var(--page-gutter) + 7px); padding-bottom: 0; }
+.top-nav { height: auto; padding-top: var(--page-gutter); padding-bottom: 0; }
 /* The pill pokes 15px past its label, so the label stops 15px short of the gutter
    and the PILL's outer edge lands on it, like the top edge does. */
-.top-nav { padding-right: calc(var(--page-gutter) + 15px); }
+.top-nav { padding-right: var(--page-gutter); }
 .top-nav .top-nav-link,
 .top-nav .top-nav-link:first-of-type { justify-self: end; }
 
@@ -289,7 +294,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 /* The nav stays on at every width now: it carries Portfolio / Close, and the
    bottom link list no longer has its own copy. */
 @media (max-width: 680px) {
-  .top-nav { display: flex; gap: 32px; padding-inline: 24px; }
+  .top-nav { display: flex; gap: 32px; padding-inline: var(--page-gutter); }
   .top-nav-lead { flex: 1 1 auto; padding-right: 0; }
 }
 
