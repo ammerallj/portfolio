@@ -1674,23 +1674,28 @@ function initHeroField() {
     ['#2EC4B6', '#3A5BFF', '#7AE582', '#FF5DA2'].map(hex),
     ['#FF6B9A', '#8E72FF', '#FF9E3D', '#19D9E6'].map(hex),
     ['#F2A0CB', '#F4977C', '#F7B58E', '#F8E3A3'].map(hex), // aura: soft peach / pink / butter
+    FIELD.blobs.map(b => b.col.slice()), // the original colours, as a centred aura on cream
   ];
   // Text ink per palette, MEASURED against the rendered field behind the headline
   // (worst pixel, 1440x900, headline / footer / nav): the original white 2.7 / black
   // 4.1–6.1; the other three white 1.6–2.2 / black 4.0–9.2. Black therefore wins
   // everywhere; the keyline is the opposite. Re-measure if a palette changes.
-  const INKS = [['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)']];
+  const INKS = [['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)'], ['#000', 'rgba(255,255,255,0.6)']];
   function applyInk(i) {
     html.style.setProperty('--ink', INKS[i][0]);
     html.style.setProperty('--ink-edge', INKS[i][1]);
   }
   // Geometry per palette (x, y, r per blob). Only the aura sits smaller, so cream
   // stays the base around it; the rest keep the original layout.
-  const GEO0 = FIELD.blobs.map(b => ({ x: b.x, y: b.y, r: b.r }));
-  const GEOS = PALETTES.map((_, i) => i === 4
-    ? [{ x: 0.60, y: 0.62, r: 0.16 }, { x: 0.40, y: 0.50, r: 0.19 }, { x: 0.46, y: 0.56, r: 0.17 }, { x: 0.53, y: 0.38, r: 0.17 }]
+  const GEO0 = FIELD.blobs.map(b => Object.assign({ x: b.x, y: b.y, r: b.r }, { ramp: Object.assign({}, FIELD.ramp, b.ramp) }));
+  // Aura: centred, with a longer feather (lower `mid` = the ramp starts falling off
+  // sooner; lower midAlpha = it fades to cream from a paler shoulder).
+  const AURA_RAMP = { mid: 0.30, midAlpha: 0.45 };
+  const GEOS = PALETTES.map((_, i) => i >= 4
+    ? [{ x: 0.56, y: 0.80, r: 0.21 }, { x: 0.44, y: 0.74, r: 0.24 }, { x: 0.50, y: 0.82, r: 0.23 }, { x: 0.51, y: 0.64, r: 0.21 }]
+        .map(g => Object.assign(g, { ramp: Object.assign({}, FIELD.ramp, AURA_RAMP) }))
     : GEO0);
-  const BASEK = PALETTES.map((_, i) => (i === 4 ? 0 : 1));
+  const BASEK = PALETTES.map((_, i) => (i >= 4 ? 0 : 1));
   let palIdx = 0, palFrom = null, palGeoFrom = null, palBaseFrom = 1, palT = 1;
   const PAL_MS = 900;
   function palStep(dtMs) {
@@ -1701,6 +1706,8 @@ function initHeroField() {
     FIELD.blobs.forEach((b, i) => {
       for (let c = 0; c < 3; c++) b.col[c] = palFrom[i][c] + (to[i][c] - palFrom[i][c]) * k;
       for (const key of ['x', 'y', 'r']) b[key] = palGeoFrom[i][key] + (g[i][key] - palGeoFrom[i][key]) * k;
+      const f = palGeoFrom[i].ramp, t2 = g[i].ramp;
+      b.ramp = { mid: f.mid + (t2.mid - f.mid) * k, midAlpha: f.midAlpha + (t2.midAlpha - f.midAlpha) * k };
     });
     return true;
   }
@@ -1712,7 +1719,7 @@ function initHeroField() {
     if (String(window.getSelection())) return;
     palFrom = FIELD.blobs.map(b => b.col.slice());
     palBaseFrom = baseK;
-    palGeoFrom = FIELD.blobs.map(b => ({ x: b.x, y: b.y, r: b.r }));
+    palGeoFrom = FIELD.blobs.map(b => ({ x: b.x, y: b.y, r: b.r, ramp: Object.assign({}, FIELD.ramp, b.ramp) }));
     palIdx = (palIdx + 1) % PALETTES.length;
     palT = 0;
     applyInk(palIdx);
