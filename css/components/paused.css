@@ -512,6 +512,8 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
    nav's About item. Title left, the bio / facts / photo as one column on the right,
    the last four of the twelve columns (the width Selected Work's list takes). The page
    scrolls when the content is taller than the window; short content centres. */
+/* The About page runs nearly edge to edge: an 8px frame of the home around it. */
+.about-page { inset: 8px; }
 .about-modal-inner {
   position: relative;
   display: grid;
