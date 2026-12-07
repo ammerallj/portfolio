@@ -272,16 +272,16 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
   .top-nav-stroke path { transition: none; }
 }
 
-/* About is a plain nav item at rest: white type on the gradient, no pill. The pill
-   (and the dark type that goes with it) appears on hover and keyboard focus. Work
-   keeps its pill. */
+/* About is a plain nav item at rest: white type on the gradient, no pill. Hover and
+   keyboard focus introduce an OUTLINE that draws clockwise from the top centre (the
+   .top-nav-stroke path); the label stays white. Work keeps its pill and takes the same
+   stroke on hover. */
 .top-nav .top-nav-link[data-about-toggle] { color: var(--color-white); }
 .top-nav-link[data-about-toggle]::before { background: transparent; }
-.top-nav-link[data-about-toggle]:focus-visible { color: var(--color-black); }
-.top-nav-link[data-about-toggle]:focus-visible::before { background: var(--color-white); }
+.top-nav-link[data-about-toggle] .top-nav-stroke path { stroke: var(--color-white); }
 @media (hover: hover) {
-  .top-nav .top-nav-link[data-about-toggle]:hover { color: var(--color-black); }
-  .top-nav-link[data-about-toggle]:hover::before { background: var(--color-white); }
+  .top-nav-link[data-about-toggle]:hover::before { background: transparent; }
+  .top-nav-link:hover .top-nav-stroke path { stroke-dashoffset: 0; stroke-opacity: 1; }
 }
 
 /* The hairline sits 32px from the time and 32px from the Portfolio pill. The pill's
