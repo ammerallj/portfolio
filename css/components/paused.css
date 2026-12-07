@@ -597,9 +597,3 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   .about-modal-content::-webkit-scrollbar { display: none; }
   .about-modal-inner { grid-template-rows: auto 1fr; }
 }
-
-/* Phones: two items plus the name must fit one row, and there is no hover to answer, so
-   the nav labels stop reserving room for their (wider) hover text. */
-@media (max-width: 480px) {
-  .top-nav-link .nav-morph-sizer:nth-of-type(2) { display: none; }
-}
