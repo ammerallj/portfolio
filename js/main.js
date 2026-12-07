@@ -1098,10 +1098,10 @@ const FIELD = {
     //   magenta r .652 x .107 · violet r .5054 x .942 y .499 · red (shared
     //   ramp) · cyan r .4738 ramp { mid .62, midAlpha .6 }.
     // ⚠️ lab/field-shader.html is NOT synced with this.
-    { col: [0.9273, 0.6842, 0.9131], r: 0.36,   x: 0.10,  y: 0.375, a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // magenta #D64DCE lightened 22% (2026-12, contrast for black ink)
-    { col: [0.8066, 0.647, 0.9504], r: 0.36,   x: 0.93,  y: 0.45,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3 lightened 22%
-    { col: [0.9864, 0.5633, 0.5633], r: 0.6275, x: 0.590, y: 0.640, a: 1.00, ramp: { mid: 0.62, midAlpha: 0.72 } }, // red     #F93F3F
-    { col: [0.4223, 0.7816, 0.9113], r: 0.48,   x: 0.547, y: 0.16,  a: 1.00, pulse: 0.15 }, // cyan #019FD8 (was r .42 y .08)
+    { col: [0.902, 0.8, 0.9647], r: 0.36,   x: 0.10,  y: 0.375, a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // magenta #D64DCE lightened 22% (2026-12, contrast for black ink)
+    { col: [0.8667, 0.749, 0.9529], r: 0.36,   x: 0.93,  y: 0.45,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3 lightened 22%
+    { col: [0.651, 0.7216, 0.5608], r: 0.6275, x: 0.590, y: 0.640, a: 1.00, ramp: { mid: 0.62, midAlpha: 0.72 } }, // red     #F93F3F
+    { col: [0.5529, 0.7098, 0.6392], r: 0.48,   x: 0.547, y: 0.16,  a: 1.00, pulse: 0.15 }, // cyan #019FD8 (was r .42 y .08)
   ],
   // Calmed 2026-09 (speed 2.05 -> 1.7, drift 0.05 -> 0.032). Drift carries
   // most of the reduction on purpose: amplitude reads as restraint,
@@ -1622,7 +1622,7 @@ function initHeroField() {
   document.addEventListener('pointerleave', () => { sandLast = null; });
 
   // The ground below mid-height where no orb reaches (was a fixed salmon const).
-  const baseCol = [0.9884, 0.6926, 0.6839]; // salmon ground, lightened with the orbs
+  const baseCol = [0.702, 0.7176, 0.6039]; // sage ground (the first palette)
   function draw(t, entranceMs) {
     resize();
     const e = FIELD.entrance;
@@ -1669,11 +1669,10 @@ function initHeroField() {
   // Text ink stays black on every palette — keep new ones light enough for 4.5:1.
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const PALETTES = [
-    FIELD.blobs.map(b => b.col.slice()),
-    ['#E6CCF6', '#DDBFF3', '#A6B88F', '#8DB5A3'].map(hex), // lavender / sage / teal
+    FIELD.blobs.map(b => b.col.slice()), // lavender / sage / teal (the shipped one)
     ['#CFA9EE', '#FF9A45', '#FF8FCF', '#E8A9EA'].map(hex), // lavender / orange / pink / orchid
   ];
-  const BASES = [baseCol.slice(), hex('#B3B79A'), hex('#DDD6BE')]; // salmon / sage / beige ground
+  const BASES = [baseCol.slice(), hex('#DDD6BE')]; // sage / beige ground
   let palIdx = 0, palFrom = null, palBaseFrom = null, palT = 1;
   const PAL_MS = 900;
   function palStep(dtMs) {
