@@ -1933,6 +1933,7 @@ function initTopNav() {
   const tick = () => {
     const now = new Date();
     clocks.forEach((clock) => {
+      if (clock.hasAttribute('data-static')) return; // the nav's slot now holds the name
       clock.textContent = fmt.format(now); // e.g. "10:42 AM PDT"
       clock.dateTime = now.toISOString();
     });
