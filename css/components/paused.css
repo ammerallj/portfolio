@@ -77,9 +77,9 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -2em -1.7em;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.8) 55%, rgba(255, 255, 255, 0) 100%);
-  filter: blur(14px);
+  inset: -2.6em -2.4em;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 30%, rgba(255, 255, 255, 0.4) 62%, rgba(255, 255, 255, 0.12) 82%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(28px);
   pointer-events: none;
 }
 
