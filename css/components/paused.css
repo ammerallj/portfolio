@@ -57,6 +57,12 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance; /* lines break to near-equal widths */
+  /* Hairline dark keyline OUTSIDE the glyphs (paint-order draws the stroke under
+     the fill, so half the 1.4px width is hidden): the white type then always has a
+     dark edge to read against, whatever palette the orbs are on. */
+  -webkit-text-stroke: 1.4px rgba(0, 0, 0, 0.55);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
 }
 
 .pause-line { display: block; }
