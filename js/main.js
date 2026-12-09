@@ -1672,8 +1672,9 @@ function initHeroField() {
     FIELD.blobs.map(b => b.col.slice()), // lavender / sage / teal (the shipped one)
     ['#CFA9EE', '#FF9A45', '#FF8FCF', '#E8A9EA'].map(hex), // lavender / orange / pink / orchid
     ['#F9917F', '#E6AEE6', '#FF86BC', '#EFC3EC'].map(hex), // coral / lilac / pink on peach
+    ['#FF9FC8', '#CBCFDC', '#F2B0D8', '#A4A3A8'].map(hex), // pink glow / cool mist / smoke on warm grey
   ];
-  const BASES = [baseCol.slice(), hex('#DDD6BE'), hex('#FBE3D6')]; // sage / beige / peach ground
+  const BASES = [baseCol.slice(), hex('#DDD6BE'), hex('#FBE3D6'), hex('#BDB8B6')]; // sage / beige / peach / warm-grey ground
   let palIdx = 0, palFrom = null, palBaseFrom = null, palT = 1;
   const PAL_MS = 900;
   function palStep(dtMs) {
@@ -1688,8 +1689,17 @@ function initHeroField() {
   }
   // Is this a spot where a click recolours the field? (not a control, not a modal)
   const isBackground = t => t instanceof Element
-    && !t.closest('a, button, input, video, nav, [role="dialog"], .pause-meta')
+    && !t.closest('a, button, input, video, nav, [role="dialog"], .pause-meta, .contact-commits')
     && !document.querySelector('[role="dialog"]:not([inert])');
+  // The dot graph's region: its own box plus the stretch its scattered dots reach out to on
+  // the left and top (see initCommitTips' scatter). No label and no recolour there.
+  const inGraphZone = (x, y) => {
+    const fig = document.querySelector('.pause .contact-commits');
+    if (!fig) return false;
+    const r = fig.getBoundingClientRect();
+    if (!r.width || getComputedStyle(fig).position !== 'absolute') return false;
+    return x > r.left - 300 && y > r.top - 120 && y < r.bottom + 40;
+  };
   // A small "Click me" label that follows a mouse pointer over those spots.
   const hint = document.createElement('div');
   hint.className = 'click-hint';
@@ -1698,14 +1708,14 @@ function initHeroField() {
   document.body.appendChild(hint);
   document.addEventListener('pointermove', ev => {
     if (ev.pointerType !== 'mouse') return;
-    if (!isBackground(ev.target)) { hint.classList.remove('is-on'); return; }
+    if (!isBackground(ev.target) || inGraphZone(ev.clientX, ev.clientY)) { hint.classList.remove('is-on'); return; }
     hint.style.transform = 'translate3d(' + (ev.clientX + 14) + 'px,' + (ev.clientY + 14) + 'px,0)';
     hint.classList.add('is-on');
   }, { passive: true });
   document.addEventListener('pointerleave', () => hint.classList.remove('is-on'));
   document.addEventListener('click', ev => {
     const t = ev.target;
-    if (!isBackground(t)) return;
+    if (!isBackground(t) || inGraphZone(ev.clientX, ev.clientY)) return;
     if (String(window.getSelection())) return;
     palFrom = FIELD.blobs.map(b => b.col.slice());
     palBaseFrom = baseCol.slice();
@@ -4688,13 +4698,19 @@ initMotion();
     const label = (cell) => {
       const [, m, d] = cell.dataset.d.split('-').map(Number);
       const n = Number(cell.dataset.n);
-      return MONTHS[m - 1] + ' ' + d + ' \u00b7 ' + (n === 0 ? 'no commits' : n + (n === 1 ? ' commit' : ' commits'));
+      return String(m).padStart(2, '0') + '/' + String(d).padStart(2, '0') + ' \u00b7 ' + (n === 0 ? 'no commits' : n + (n === 1 ? ' commit' : ' commits'));
     };
     const show = (cell) => {
       tip.textContent = label(cell);
+      // Keep the pill on screen: slide it in from the left/right edges (it is centred on the
+      // dot, so only the clamp moves it) and flip it below the dot when there is no room above.
       const r = cell.getBoundingClientRect();
-      tip.style.left = r.left + r.width / 2 + 'px';
-      tip.style.top = r.top - 8 + 'px';
+      const w = tip.offsetWidth, h = tip.offsetHeight, m = 12;
+      const cx = r.left + r.width / 2;
+      const left = Math.min(Math.max(cx, m + w / 2), document.documentElement.clientWidth - m - w / 2);
+      const above = r.top - 8 - h >= m;
+      tip.style.left = left + 'px';
+      tip.style.top = (above ? r.top - 8 : r.bottom + 8 + h) + 'px';
       tip.classList.add('is-on');
     };
     grid.addEventListener('pointerover', (e) => {
@@ -4703,6 +4719,149 @@ initMotion();
     });
     grid.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
     window.addEventListener('scroll', () => tip.classList.remove('is-on'), { passive: true });
+
+    // The hero's graph is spark artwork: only the last six months, and each block lights up
+    // with the pointer's nearness (a soft glowing swell) and with click ripples that travel
+    // outward. Energy is written as --s (0..1) on each block; css/components/paused.css
+    // turns it into scale + glow. Idle it costs nothing: the loop only runs while there is
+    // energy to show or decay.
+    if (!grid.closest('.pause')) return;
+    const all = Array.from(grid.querySelectorAll('i[data-d]'));
+    const WEEKS = 53; // the whole year
+    const keep = WEEKS * 7 - 7 + (all.length % 7 || 7); // whole columns, plus the current partial one
+    all.forEach((c, i) => c.classList.toggle('is-old', i < all.length - keep));
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cells = all.filter((c) => !c.classList.contains('is-old'));
+    let afterLayout = () => {};
+    // Fill the figure's box with square slots: the most columns-per-row that still fit its height.
+    const layout = () => {
+      const fig = grid.parentElement;
+      if (getComputedStyle(fig).position !== 'absolute') { grid.style.removeProperty('--cols'); return; }
+      const W = fig.clientWidth, H = fig.clientHeight, n = cells.length;
+      if (!W || !H) return;
+      let cols = Math.ceil(n / Math.max(1, Math.floor(H / (W / 7))));
+      for (let c = 4; c <= 80; c++) { if (Math.ceil(n / c) * (W / c) <= H) { cols = c; break; } }
+      grid.style.setProperty('--cols', cols);
+      afterLayout();
+    };
+    layout();
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(grid.parentElement);
+    const energy = new Float32Array(cells.length); // the pointer's and the ripples' glow
+    const shown = new Float32Array(cells.length);
+    let pts = [];
+    let ptr = null;
+    let ripples = [];
+    let raf = 0;
+    const R = 170; // px reach of the pointer's glow
+    const measure = () => {
+      pts = cells.map((c) => { const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    };
+
+    // FALLING STARS: a bright four-point star drips down the graph on a thin line that fades
+    // out above it, like the reference. The stars are NOT locked to the dot columns: each one
+    // gets a random x across the whole width, its own speed (55-155px/s), tail length
+    // (70-200px) and brightness, and the waits between them are random (exponential gaps, so
+    // they come in loose clusters and lulls). The dots themselves are nudged off the grid by
+    // a random amount (--jx / --jy, set once) so the lines run through uneven gaps, not a
+    // rigid lattice. The stars are plain elements moved by transform; see .commit-drop.
+    const layer = document.createElement('div');
+    layer.className = 'commit-drops';
+    layer.setAttribute('aria-hidden', 'true');
+    grid.parentElement.appendChild(layer);
+    // Where each dot sits: nudged off the lattice at random everywhere, and towards the LEFT
+    // and TOP edges (the headline and the top nav) it is scattered further out, so the field
+    // thins into loose dust that reaches toward them. Random seeds are drawn once; the
+    // positions are recomputed whenever the layout changes. --fade is the left-to-right
+    // ramp, 30% at the left to full at the right, per dot.
+    const seeds = cells.map(() => [Math.random(), Math.random(), Math.random(), Math.random()]);
+    const scatter = () => {
+      const cols = Number(grid.style.getPropertyValue('--cols')) || 7;
+      const rows = Math.ceil(cells.length / cols);
+      const W = grid.parentElement.clientWidth;
+      if (!W) return;
+      const pitch = grid.clientWidth / cols;
+      const gr = grid.getBoundingClientRect();
+      const ab = document.querySelector('[data-about-toggle]');
+      const abr = ab ? ab.getBoundingClientRect() : null;
+      const keepOut = abr && abr.width ? { left: abr.left - 60, right: abr.right + 60, top: abr.top - 30, bottom: abr.bottom + 30 } : null;
+      cells.forEach((c, i) => {
+        const [a, b, d, e] = seeds[i];
+        const u = cols > 1 ? (i % cols) / (cols - 1) : 1;
+        const v = rows > 1 ? Math.floor(i / cols) / (rows - 1) : 1;
+        const left = Math.pow(1 - u, 1.4), top = Math.pow(1 - v, 1.4);
+        const dx = (a * 2 - 1) * 0.38 * pitch - d * d * left * 280;
+        const dy = (b * 2 - 1) * 0.38 * pitch - e * e * top * 110;
+        // Keep clear of the About link: a dot that would land in (or near) its box is moved
+        // down to just below it, so hovering About never lights or labels a dot.
+        let jy = dy;
+        if (keepOut) {
+          const px = gr.left + ((i % cols) + 0.5) * pitch + dx;
+          const py = gr.top + (Math.floor(i / cols) + 0.5) * pitch + dy;
+          if (px > keepOut.left && px < keepOut.right && py > keepOut.top && py < keepOut.bottom) {
+            jy = dy + (keepOut.bottom - py) + Math.abs(b - 0.5) * pitch;
+          }
+        }
+        c.style.setProperty('--jx', dx.toFixed(1));
+        c.style.setProperty('--jy', jy.toFixed(1));
+        const x = ((i % cols) + 0.5) * pitch + dx;
+        c.style.setProperty('--fade', Math.min(1, Math.max(0.12, 0.3 + 0.7 * (x / W))).toFixed(2));
+      });
+    };
+    afterLayout = scatter;
+    scatter();
+    let drops = [];
+    let nextDrop = 0;
+    let last = 0;
+    const spawn = (now) => {
+      const fig = grid.parentElement;
+      const W = fig.clientWidth, H = fig.clientHeight;
+      if (!W || !H || getComputedStyle(fig).position !== 'absolute') { nextDrop = now + 1000; return; }
+      const el = document.createElement('i');
+      const len = 70 + Math.random() * 130;
+      el.className = 'commit-drop';
+      el.style.setProperty('--len', len.toFixed(0) + 'px');
+      el.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+      layer.appendChild(el);
+      drops.push({ el, x: Math.random() * W, y: -10, speed: 55 + Math.random() * 100, len, H });
+      nextDrop = now - Math.log(1 - Math.random()) * 900 + 250; // random gap, mean ~1.15s
+    };
+    const frame = (now) => {
+      const dt = Math.min(100, now - (last || now));
+      last = now;
+      if (now >= nextDrop && drops.length < 8) spawn(now);
+      drops = drops.filter((d) => {
+        d.y += (d.speed * dt) / 1000;
+        d.el.style.transform = 'translate(' + d.x.toFixed(1) + 'px,' + d.y.toFixed(1) + 'px)';
+        if (d.y - d.len > d.H) { d.el.remove(); return false; }
+        return true;
+      });
+      ripples = ripples.filter((rp) => now - rp.t0 < 1100);
+      for (let i = 0; i < cells.length; i++) {
+        let e = energy[i] * 0.9;
+        if (ptr) {
+          const d = Math.hypot(pts[i][0] - ptr[0], pts[i][1] - ptr[1]);
+          const t = Math.max(0, 1 - d / R);
+          e = Math.max(e, t * t);
+        }
+        for (const rp of ripples) {
+          const age = now - rp.t0;
+          const d = Math.hypot(pts[i][0] - rp.x, pts[i][1] - rp.y);
+          const w = (d - age * 0.35) / 22;
+          e = Math.max(e, Math.exp(-w * w) * (1 - age / 1100));
+        }
+        energy[i] = e;
+        const v = e < 0.01 ? 0 : Math.round(e * 100) / 100;
+        if (v !== shown[i]) { shown[i] = v; cells[i].style.setProperty('--s', v); }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const wake = () => { if (!raf) { measure(); nextDrop = performance.now() + 300; raf = requestAnimationFrame(frame); } };
+    grid.addEventListener('pointermove', (e) => { ptr = [e.clientX, e.clientY]; });
+    grid.addEventListener('pointerenter', measure);
+    grid.addEventListener('pointerleave', () => { ptr = null; });
+    grid.addEventListener('pointerdown', (e) => { measure(); ripples.push({ x: e.clientX, y: e.clientY, t0: performance.now() }); });
+    window.addEventListener('resize', () => { layout(); measure(); }, { passive: true });
+    wake();
   } catch (e) { /* decorative */ }
 })();
 
