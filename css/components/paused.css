@@ -57,7 +57,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
 .pause-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.9em;
+  gap: 0.55em;
   box-sizing: border-box;
   height: 38px;
   padding: 0 14px;
@@ -68,10 +68,24 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   font: inherit;
   font-size: var(--size-base);
   cursor: pointer;
-  transition: background-color 0.25s ease;
 }
 /* hover: a translucent white backplate fades in behind the label */
-.pause-cta:hover, .pause-cta:focus-visible { background-color: rgba(255, 255, 255, 0.55); }
+/* The backplate is its own layer behind the label, grown past the button and blurred, so its edges
+   dissolve into the gradient instead of ending on the hairline. */
+.pause-cta { position: relative; isolation: isolate; }
+.pause-cta::before {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  filter: blur(9px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.pause-cta:hover::before, .pause-cta:focus-visible::before { opacity: 1; }
 .pause-cta-arrow { display: inline-block; transition: translate 0.25s ease; }
 .pause-cta:hover .pause-cta-arrow, .pause-cta:focus-visible .pause-cta-arrow { translate: 4px 0; }
 
@@ -191,6 +205,38 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   transition-delay: calc(var(--i) * 35ms);
 }
 .pause-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Copy-to-clipboard feedback on a mailto link (js/main.js initCopyEmail): the address fades out and
+   "Copied to clipboard" spells in over it, letter by letter like the clock's place, then spells back
+   when .is-copied is removed. The underline drops while it shows; the ink is captured by JS (--copy-ink). */
+a[href^="mailto:"] { position: relative; }
+a[href^="mailto:"] > *:not(.copy-reveal):not(.copy-orig) { transition: opacity 0.25s ease; }
+a[href^="mailto:"].is-copied, a[href^="mailto:"].is-reverting { color: transparent; text-decoration: none; }
+a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0; }
+.copy-reveal, .copy-orig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--copy-ink);
+  pointer-events: none;
+}
+.copy-reveal { justify-content: center; }
+.copy-orig { justify-content: flex-start; }
+.copy-reveal span, .copy-orig span {
+  opacity: 0;
+  translate: 0 5px;
+  filter: blur(3px);
+  transition: opacity 0.3s ease, translate 0.3s ease, filter 0.3s ease;
+}
+.is-copied .copy-reveal span,
+.is-reverting .copy-orig span {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  transition-delay: calc(var(--i) * 35ms);
+}
 
 .pause .contact-commits { margin: 0; }
 /* The graph here is SPARK ARTWORK: white blocks, the last six months only (js/main.js
@@ -735,6 +781,28 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
+/* Black and white at rest (a crisp, slightly high-contrast mono); full colour returns on hover.
+   On the figure, so the portrait's beige wall goes grey with the photo. Touch has no hover, so it
+   stays mono there. */
+.about-modal-photos figure {
+  filter: grayscale(1) brightness(1.02) contrast(1.2); /* rich blacks, detail kept in dark hair */
+  transition: flex-grow 0.5s cubic-bezier(0.33, 1, 0.68, 1), filter 0.5s ease;
+}
+.about-modal-photos figure:hover { filter: none; }
+/* A slight film grain over each photo: fine monochrome noise, soft-light so it only roughens
+   the tones instead of greying them. It is part of the figure, so it fades with the colour. */
+.about-modal-photos figure { position: relative; }
+.about-modal-photos figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+@media (prefers-reduced-motion: reduce) { .about-modal-photos figure { transition: none; } }
 /* Hover (mouse only): the tile under the pointer widens and the other two give way. */
 @media (hover: hover) {
   .about-modal-photos figure:hover { flex-grow: 1.45; }
@@ -798,7 +866,30 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
    4.5:1 on the palettes — re-measure if one gets darker). The label reserves its bold width
    with a hidden copy (data-text), so the row does not shift when the weight changes. */
 .top-nav .top-nav-link { color: rgba(0, 0, 0, 0.78); transition: color 0.25s ease; }
-.top-nav .top-nav-link::before { display: none; }
+.top-nav .top-nav-link::before { display: none; } /* (the old chip; replaced by the fuzzy backplate below) */
+/* FUZZY WHITE BACKPLATE on hover / focus, for the nav's links and About: a white layer behind the
+   label, grown past it and blurred so its edges dissolve (the same as the Selected work button). */
+.pause-links a, .top-nav .top-nav-link { position: relative; isolation: isolate; }
+.pause-links a::before,
+.top-nav .top-nav-link::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: -6px -10px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .pause-links a:hover::before,
+  .top-nav .top-nav-link:hover::before { opacity: 1; }
+}
+.pause-links a:focus-visible::before,
+.top-nav .top-nav-link:focus-visible::before { opacity: 1; }
 .top-nav .top-nav-label { display: inline-block; transition: font-weight 0.2s ease; }
 .top-nav .top-nav-label::after {
   content: attr(data-text);
@@ -811,25 +902,6 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 @media (hover: hover) { .top-nav .top-nav-link:hover { color: #000; } .top-nav .top-nav-link:hover .top-nav-label { font-weight: 500; } }
 .top-nav .top-nav-link:focus-visible { color: #000; }
 .top-nav .top-nav-link:focus-visible .top-nav-label { font-weight: 500; }
-
-/* 👋 cursor over email links (js/main.js initWaveCursor): the native cursor is hidden on
-   mailto links for fine pointers, and the emoji follows the mouse in its place. */
-@media (hover: hover) and (pointer: fine) {
-  a[href^="mailto:"] { cursor: none; }
-}
-.wave-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 200;
-  pointer-events: none;
-  font-size: 26px;
-  line-height: 1;
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
-.wave-cursor.is-on { opacity: 1; }
-@media (hover: none), (pointer: coarse) { .wave-cursor { display: none; } }
 
 /* A falling star: a four-point star at the origin of the element, and a thin line trailing
    above it that fades to nothing. js/main.js moves it by transform and sets --len. */
@@ -862,3 +934,21 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
 }
 @media (prefers-reduced-motion: reduce) { .commit-drops { display: none; } }
+
+/* ---------- LOAD SEQUENCE (2026-12) ----------
+   On landing: the headline group arrives first (a soft rise and fade), then the top nav, the footer
+   line and the dot graph all fade in together. Only where motion is on (html.is-motion is set
+   pre-paint and withheld for reduced motion), and only opacity/translate, so nothing here fights the
+   elements' own transforms. Without JS or with reduced motion everything is simply there. */
+@keyframes pause-lead-in {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pause-chrome-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html.is-motion .pause-lead { animation: pause-lead-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+html.is-motion .top-nav,
+html.is-motion .pause-meta,
+html.is-motion .pause .contact-commits { animation: pause-chrome-in 0.9s ease 1.2s both; }

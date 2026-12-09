@@ -4972,24 +4972,58 @@ initMotion();
   });
 })();
 
-// WAVE CURSOR OVER EMAIL LINKS (2026-12, Jenna: "if you hover on my email, show the wave
-// emoji cursor"). A 👋 follows a mouse pointer while it is over any mailto link and the
-// native cursor is hidden there (css/components/paused.css .wave-cursor). Mouse only;
-// touch has no pointer to follow. An emoji drawn in the page, not a cursor image, so it
-// renders in every browser.
-(function initWaveCursor() {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const wave = document.createElement('div');
-  wave.className = 'wave-cursor';
-  wave.setAttribute('aria-hidden', 'true');
-  wave.textContent = '👋';
-  document.body.appendChild(wave);
-  const over = t => t instanceof Element && t.closest('a[href^="mailto:"]');
-  document.addEventListener('pointermove', ev => {
-    if (ev.pointerType !== 'mouse') return;
-    if (!over(ev.target)) { wave.classList.remove('is-on'); return; }
-    wave.style.transform = 'translate3d(' + ev.clientX + 'px,' + ev.clientY + 'px,0) translate(-50%, -50%)';
-    wave.classList.add('is-on');
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => wave.classList.remove('is-on'));
+// COPY THE EMAIL (2026-12): clicking any mailto link copies the address, and the link's own
+// text spells itself out as "[Copied to clipboard]" (the same letter-by-letter reveal as the
+// footer clock's "Seattle, WA") for 5s, then spells back. No mail app opens; if the browser
+// refuses the copy, the link works as normal. The overlay is decorative, and a visually-hidden
+// live region carries the message to screen readers.
+(function initCopyEmail() {
+  const MSG = '[Copied to clipboard]', HOLD = 5000, BACK = 1100;
+  const live = document.createElement('div');
+  live.className = 'visually-hidden';
+  live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  const timers = new WeakMap();
+  const letters = (cls, text, pad) => {
+    const ov = document.createElement('span');
+    ov.className = cls;
+    ov.setAttribute('aria-hidden', 'true');
+    if (pad) ov.style.paddingLeft = pad;
+    [...text].forEach((ch, i) => {
+      const sp = document.createElement('span');
+      sp.style.setProperty('--i', i);
+      sp.textContent = ch === ' ' ? '\u00a0' : ch;
+      ov.appendChild(sp);
+    });
+    return ov;
+  };
+  const reveal = a => {
+    if (!a.querySelector('.copy-reveal')) {
+      // the link's own words, kept as letters so they can spell back in on the way out
+      const own = [...a.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+      a.appendChild(letters('copy-reveal', MSG));
+      a.appendChild(letters('copy-orig', own, getComputedStyle(a).paddingLeft));
+    }
+    a.style.setProperty('--copy-ink', getComputedStyle(a).color);
+    a.classList.remove('is-reverting');
+    a.classList.add('is-copied');
+    live.textContent = '';
+    setTimeout(() => { live.textContent = MSG; }, 50);
+    clearTimeout(timers.get(a));
+    timers.set(a, setTimeout(() => {
+      // spell back: the message fades as the address spells in, then the real text takes over
+      a.classList.remove('is-copied');
+      a.classList.add('is-reverting');
+      live.textContent = '';
+      timers.set(a, setTimeout(() => a.classList.remove('is-reverting'), BACK));
+    }, HOLD));
+  };
+  document.addEventListener('click', ev => {
+    const a = ev.target instanceof Element && ev.target.closest('a[href^="mailto:"]');
+    if (!a || !navigator.clipboard || ev.defaultPrevented) return;
+    if (a.classList.contains('is-copied') || a.classList.contains('is-reverting')) { ev.preventDefault(); return; } // mid-message: nothing happens
+    const addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    ev.preventDefault();
+    navigator.clipboard.writeText(addr).then(() => reveal(a), () => { window.location.href = a.href; });
+  });
 })();
