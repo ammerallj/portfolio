@@ -53,13 +53,34 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   min-height: calc(100svh - 2 * var(--page-gutter));
 }
 
+.pause-lead { grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; /* headline to button */ }
+.pause-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--size-base);
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+/* hover: a translucent white backplate fades in behind the label */
+.pause-cta:hover, .pause-cta:focus-visible { background-color: rgba(255, 255, 255, 0.55); }
+.pause-cta-arrow { display: inline-block; transition: translate 0.25s ease; }
+.pause-cta:hover .pause-cta-arrow, .pause-cta:focus-visible .pause-cta-arrow { translate: 4px 0; }
+
 .pause-message {
-  grid-row: 2;
   max-width: none;
   /* the tier's size, held down by the window's height and width so the lockup
      always fits one screen */
-  font-size: min(var(--next-case-title-size), 5.6svh, 8vw); /* one step down: 32 -> 28 -> 28 */
-  text-align: center;
+  font-size: min(var(--project-block-title-size), 5.6svh, 8vw); /* one step up: 40 -> 36 -> 32 */
+  text-align: left;
   position: relative;
   isolation: isolate;
   font-weight: 500;
@@ -127,10 +148,82 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
 }
 
 .pause-links-sep { opacity: 0.4; }
+/* The links live in the top nav now: centred on the bar at wide widths, and on
+   phones (where the bar is full) pinned to the bottom-right corner of the frame. */
+.top-nav .pause-links {
+  position: fixed;
+  right: var(--page-gutter);
+  bottom: var(--page-gutter);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+}
+@media (min-width: 681px) {
+  .top-nav .pause-links { position: absolute; right: auto; bottom: auto; top: var(--page-gutter); left: 50%; translate: -50% 0; line-height: 22px; }
+}
 .pause-time { font-size: var(--size-sm); line-height: 1.4; }
+/* Hover the time and the place spells itself in, letter by letter, as the time fades out. */
+.pause-clock { position: relative; display: inline-block; cursor: default; }
+.pause-clock .pause-time { display: block; transition: opacity 0.25s ease; }
+.pause-place {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: var(--size-sm);
+  line-height: 1.4;
+  pointer-events: none;
+}
+.pause-place span {
+  opacity: 0;
+  translate: 0 5px;
+  filter: blur(3px);
+  transition: opacity 0.3s ease, translate 0.3s ease, filter 0.3s ease;
+}
+.pause-clock:hover .pause-time { opacity: 0; }
+.pause-clock:hover .pause-place span {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  transition-delay: calc(var(--i) * 35ms);
+}
 .pause-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .pause .contact-commits { margin: 0; }
+/* The graph here is SPARK ARTWORK: white blocks, the last six months only (js/main.js
+   initCommitTips hides the older weeks, .is-old), and every block carries --s (0..1), its
+   energy from the pointer's nearness and from click ripples. --s lifts it: bigger, brighter,
+   glowing. At rest --s is 0 and it reads as the plain graph. */
+.pause .commit-grid { --commit-gap: 0px; }
+.pause .commit-grid i {
+  position: relative;
+  background: none;
+  aspect-ratio: 1;
+  opacity: var(--fade, 1);
+}
+/* each cell is a square slot; the dot is a small disc in its middle */
+.pause .commit-grid i::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--jx, 0) * 1px) calc(-50% + var(--jy, 0) * 1px); /* nudged off the lattice at random, and spread out at the left and top edges (js) */
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.55);
+  background-image: linear-gradient(rgba(255, 255, 255, calc(var(--s, 0) * 0.9)), rgba(255, 255, 255, calc(var(--s, 0) * 0.9)));
+  scale: calc(1 + var(--s, 0) * 1.6);
+  box-shadow: 0 0 calc(var(--s, 0) * 18px) calc(var(--s, 0) * 2px) rgba(255, 255, 255, calc(var(--s, 0) * 0.85));
+}
+.pause .commit-grid .is-old { display: none; }
+.pause .commit-grid .c1::before { background-color: rgba(255, 255, 255, 0.66); }
+.pause .commit-grid .c2::before { background-color: rgba(255, 255, 255, 0.78); }
+.pause .commit-grid .c3::before { background-color: rgba(255, 255, 255, 0.9); }
+.pause .commit-grid .c4::before { background-color: var(--color-white); }
 
 /* Wide screens: the links go to the bottom-right corner of the frame. The
    description takes the headline's width (the column is sized by the headline
@@ -144,20 +237,50 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   /* FIVE of the site's twelve columns (was eight): 5 x (100vw - 2 gutters - 11 x 20px)/12 + 4 x 20px,
      written against --page-gutter so it follows the gutter.
      The description follows, since it takes the headline's width. */
-  .pause-message { grid-row: 2; justify-self: center; max-width: calc(5 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 80px); }
+  .pause-lead { justify-self: start; margin-left: calc(2 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 40px); /* indented two columns, like the reference */ max-width: calc(5 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 80px); }
+  /* The headline + button are one group, centred on the space BETWEEN the top nav (~51px) and the footer
+     row (~40px): the grid centres on the whole frame, so nudge it by half the difference. */
+  .pause-lead { align-self: center; margin-top: 11px; }
   .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
-  .pause .contact-commits { order: -1; width: 50%; }
+  /* The graph is stood up in the LAST THIRD of the frame and centred vertically between the top nav
+     and the footer hairline, as small dots. The headline lead rides above it. */
+  .pause .contact-commits {
+    position: absolute;
+    z-index: 0;
+    left: 66.667%;
+    right: var(--page-gutter); /* the right gutter, where About ends */
+    top: calc(var(--page-gutter) * 2 + 38px);
+    bottom: calc(var(--size-sm) * 1.4 + var(--page-gutter) * 2);
+    width: auto;
+    justify-content: center; /* the dots sit vertically centred in that space */
+  }
+  /* A full year, one column per week, across the right half. It starts at 30% opacity on
+     the left and builds to full on the right, so the eye stays on the headline. */
+  .pause .contact-commits .commit-grid {
+    /* (the left-to-right fade is per dot now, --fade set by js, so dots scattered out past
+       the grid's edge keep it) */
+    /* The days run in reading order, wrapped to fill the whole last third: js/main.js
+       (initCommitTips) picks the column count --cols so square slots cover the width and
+       fit the height, so the gap between rows equals the gap between columns. */
+    width: auto;
+    margin-right: calc(-0.38 * 100% / var(--cols, 7)); /* the last dots' edge, not their slot's, sits on the gutter */
+    grid-auto-flow: row;
+    grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+  .pause .contact-commits .commit-drops {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3), #000);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3), #000);
+  }
+  .pause-lead { position: relative; z-index: 1; }
   .pause-mind .pause-line { display: inline; }
   .pause-meta { display: block; }
   .pause-mind { max-width: none; contain: inline-size; }
-  .pause-links {
-    position: absolute;
-    right: var(--page-gutter);
-    bottom: 0;
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.5em;
-  }
   /* a hairline across the whole frame, one line-gap above the footer row */
   .pause-inner::after {
     content: '';
@@ -169,7 +292,8 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
     background: rgba(0, 0, 0, 0.5);
   }
   /* the time sits on the frame's centre line, level with the line at each side */
-  .pause-time { position: absolute; left: 50%; bottom: 0; translate: -50% 0; }
+  .pause-clock { position: absolute; right: var(--page-gutter); bottom: 0; } /* bottom-right of the footer row, on the same right gutter as About */
+  .pause-place { justify-content: flex-end; } /* the place spells in from the same right edge */
 }
 
 /* One screen at every size: tablets and phones let the italic line wrap, run the
@@ -208,26 +332,12 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   gap: 32px; /* between projects */
   line-height: 1.3;
 }
-.pause-stills { counter-reset: work; }
-/* each project: a bold Hanken numeral in the left column, the text beside it */
+/* each project: its text in one column (the numerals are gone) */
 .pause-stills li {
-  counter-increment: work;
   display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 4px;
   align-items: start;
-}
-.pause-stills li > * { grid-column: 2; }
-.pause-stills li::before {
-  content: counter(work) / ""; /* the numerals are decoration: screen readers skip them */
-  grid-column: 1;
-  grid-row: 1 / span 5;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 2rem;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--color-black);
 }
 /* Eyebrow: who and when, small and grey, above the project's name. */
 .pause-eyebrow { font-size: var(--size-sm); font-weight: 400; color: rgba(0, 0, 0, 0.72); } /* 8.0:1 on the cream; 5.0:1 even in a dimmed row */
@@ -269,7 +379,7 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 
 /* One nav item, so the bar runs the full page width: the hairline fills the
    space and Portfolio sits on the right gutter. */
-.top-nav { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 46px; } /* 46 = the two pills' 15px overhangs + 16 of air */
+.top-nav { grid-template-columns: minmax(0, 1fr) auto; column-gap: 46px; } /* 46 = the two pills' 15px overhangs + 16 of air */
 /* Top edge: the Portfolio pill's top (7px above its label) sits one page gutter
    from the top of the screen, as the content sits one gutter from the sides. */
 .top-nav { height: auto; padding-top: var(--page-gutter); padding-bottom: 0; }
@@ -720,3 +830,35 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
 }
 .wave-cursor.is-on { opacity: 1; }
 @media (hover: none), (pointer: coarse) { .wave-cursor { display: none; } }
+
+/* A falling star: a four-point star at the origin of the element, and a thin line trailing
+   above it that fades to nothing. js/main.js moves it by transform and sets --len. */
+.commit-drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.commit-drop::before {
+  content: '';
+  position: absolute;
+  left: -0.75px;
+  bottom: 0;
+  width: 1.5px;
+  height: var(--len, 100px);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+}
+.commit-drop::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+}
+@media (prefers-reduced-motion: reduce) { .commit-drops { display: none; } }

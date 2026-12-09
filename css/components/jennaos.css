@@ -270,7 +270,7 @@
   position: absolute; right: 0; bottom: 68px; white-space: nowrap; pointer-events: none;
   padding: 8px 14px; border-radius: 999px; color: var(--color-white);
   background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
-  font: 500 13px/1.2 var(--font-body, 'Inter', system-ui, sans-serif);
+  font: 500 12px/1.2 var(--font-body, 'Inter', system-ui, sans-serif);
   opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 100% 100%;
   transition: opacity .25s, transform .45s var(--jos-ease-spring);
 }

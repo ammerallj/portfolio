@@ -1527,7 +1527,7 @@ html.has-top-nav.is-work-in #work-section .site-container {
   backdrop-filter: blur(16px) saturate(1.2);
   color: var(--color-white);
   font-family: var(--font-body);
-  font-size: var(--size-xs);
+  font-size: 12px; /* toasts: one notch down from 13 */
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
