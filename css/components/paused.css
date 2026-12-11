@@ -55,13 +55,16 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
 
 .pause-lead { grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; /* headline to button */ }
 /* headline + a tapering vertical hairline + a line of body text to its right */
-.pause-head { display: flex; align-items: stretch; gap: 64px; } /* headline to the vertical line; the body text sits the same 64px beyond it (padding-left on .pause-aside) */
+.pause-head { display: flex; align-items: stretch; gap: 64px;
+  max-width: 100%;
+} /* headline to the vertical line; the body text sits the same 64px beyond it (padding-left on .pause-aside) */
 /* the headline box is shrunk to its widest line (js: initCrosshair), so the gap to the vertical line equals the gap between the line and the body text */
 .pause-head .pause-message { flex: 0 0 auto; }
 .pause-aside {
   --pause-line-top: 72px; /* page y where the vertical line begins: clear of the top nav */
   flex: 0 0 auto;
   width: 500px;
+  flex-shrink: 1; min-width: 0;
   align-self: stretch;
   display: block;
   margin: 0;
@@ -91,7 +94,7 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   top: calc(var(--pause-line-top) - var(--page-gutter)); /* starts below the top nav, so it never runs through the links */
   bottom: calc(-1 * var(--page-gutter));
   width: 1px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) calc(var(--pause-iy, 0px) + var(--page-gutter) - var(--pause-line-top)), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the horizontal line */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) calc(var(--pause-iy, 0px) + var(--pause-dy, 0px) + var(--page-gutter) - var(--pause-line-top)), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the horizontal line */
 }
 /* a hairline under the button across the whole frame, solid at the left and tapering to nothing at the right.
    Left unplaced vertically so it sits just below the button; the frame (.pause-inner) is its containing block. */
@@ -101,7 +104,8 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   right: 0;
   margin-top: 102px; /* the button's 38px plus a 64px gap (the same 64px as every other gap at the crossing): its static position is the row's top */
   height: 1px;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) var(--pause-ix, 0px), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the vertical line */
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) calc(var(--pause-ix, 0px) + var(--pause-dx, 0px)), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the vertical line */
+  translate: 0 var(--pause-dy, 0px);
   pointer-events: none;
 }
 .pause-cta {
@@ -326,7 +330,7 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
    description takes the headline's width (the column is sized by the headline
    alone — contain: inline-size keeps the description's own text out of that
    sizing) and rests on the bottom edge, with the graph stacked above it. */
-@media (min-width: 1025px) { /* the crossing layout holds down to the largest tablet; below it only the horizontal line stays */
+@media (min-width: 1024px) { /* the crossing layout holds down to the largest tablet; below it only the horizontal line stays */
   /* Three rows: the headline sits in the middle one, centred on the frame; the
      support block (graph over description) takes the last and rests on the
      bottom edge, the group gap token still holding the seam above it. */
@@ -334,7 +338,7 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
   /* FIVE of the site's twelve columns (was eight): 5 x (100vw - 2 gutters - 11 x 20px)/12 + 4 x 20px,
      written against --page-gutter so it follows the gutter.
      The description follows, since it takes the headline's width. */
-  .pause-lead { justify-self: start; margin-left: calc((100vw - 2 * var(--page-gutter) - 220px) / 12 + 20px); /* one column in: the column that starts nearest the END of "Jenna Ammerall" in the top nav */ max-width: none; }
+  .pause-lead { justify-self: start; margin-left: calc((100vw - 2 * var(--page-gutter) - 220px) / 12 + 20px); /* one column in: the column that starts nearest the END of "Jenna Ammerall" in the top nav */ max-width: calc(100% - ((100vw - 2 * var(--page-gutter) - 220px) / 12 + 20px)); /* never past the frame: the body text shrinks to fit */ }
   .pause-message { max-width: calc(6 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 100px); } /* six columns */
   /* The headline + button are one group, centred on the space BETWEEN the top nav (~51px) and the footer
      row (~40px): the grid centres on the whole frame, so nudge it by half the difference. */
@@ -387,7 +391,7 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
 
 /* One screen at every size: tablets and phones let the italic line wrap, run the
    links in a row and tighten the seams, so the graph still lands inside the frame. */
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .pause-inner { grid-template-columns: minmax(0, 1fr); }
   .pause .pause-message em { white-space: normal; }
   .pause-support { gap: var(--gap-content); margin-top: var(--gap-content); }
@@ -403,7 +407,7 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
 }
 /* Stacked layouts (tablets and phones): the role line and the time sit on the frame's bottom edge, like the desktop's.
    (The phones' links now live in the [Menu].) */
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .pause-inner { position: relative; }
   .pause-meta { position: absolute; left: var(--page-gutter); right: var(--page-gutter); bottom: var(--page-gutter); flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
   .pause-meta .pause-clock { flex: none; }
@@ -1050,3 +1054,47 @@ html.is-motion .pause .contact-commits { animation: pause-chrome-in 0.9s ease 1.
 @media (prefers-reduced-motion: reduce) { .top-contact-menu { transition: none; scale: 1; } }
 .top-contact-menu a { color: var(--color-black); font-size: var(--size-sm); text-decoration: underline; text-underline-offset: 0.2em; }
 .top-nav > .pause-links { display: none; } /* folded into Contact at every width */
+
+
+/* DRAGGABLE CROSSING (desktop with a pointer, >1024): hover the intersection and drag it up to 80px each way;
+   the headline + button, the body and both lines follow (--pause-dx / --pause-dy, written by initCrosshair). */
+@media (min-width: 1024px) and (hover: hover) {
+  .pause-message, .pause-cta, .pause-aside-text { translate: var(--pause-dx, 0px) var(--pause-dy, 0px); }
+  .pause-aside::before { translate: var(--pause-dx, 0px) 0; }
+  .pause-handle {
+    position: absolute; z-index: 2; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+    cursor: grab; touch-action: none;
+  }
+  .pause-handle::after {
+    /* the favicon's four-point star */
+    content: ''; position: absolute; inset: 0; background: #000;
+    clip-path: polygon(50% 21.9%, 55.6% 41.3%, 78.1% 50%, 55.6% 58.8%, 50% 78.1%, 44.4% 58.8%, 21.9% 50%, 44.4% 41.3%);
+    opacity: 0; scale: 0.5; rotate: -45deg;
+    transition: opacity 0.25s ease, scale 0.3s cubic-bezier(0.33, 1, 0.68, 1), rotate 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .pause-handle:hover::after, .pause-handle.is-dragging::after { opacity: 1; scale: 1.25; rotate: 0deg; }
+  .pause-handle.is-dragging { cursor: grabbing; }
+  html.is-pause-dragging, html.is-pause-dragging * { cursor: grabbing !important; user-select: none; }
+}
+@media not all and (min-width: 1024px) { .pause-handle { display: none; } }
+
+
+/* LOAD: the lines draw towards each other. Each line grows in from both of its ends and the four tips meet at the
+   crossing. --pause-draw runs 0 -> 1 on .pause-inner (registered, so it can animate and be read by the masks). */
+@property --pause-draw { syntax: '<number>'; inherits: true; initial-value: 1; }
+@keyframes pause-draw { from { --pause-draw: 0; } to { --pause-draw: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.is-motion .pause-inner { animation: pause-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both; }
+}
+.pause-rule {
+  --cx: calc(var(--pause-ix, 50%) + var(--pause-dx, 0px));
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(var(--pause-draw) * var(--cx)), transparent calc(var(--pause-draw) * var(--cx)), transparent calc(100% - var(--pause-draw) * (100% - var(--cx))), #000 calc(100% - var(--pause-draw) * (100% - var(--cx))));
+          mask-image: linear-gradient(to right, #000 0, #000 calc(var(--pause-draw) * var(--cx)), transparent calc(var(--pause-draw) * var(--cx)), transparent calc(100% - var(--pause-draw) * (100% - var(--cx))), #000 calc(100% - var(--pause-draw) * (100% - var(--cx))));
+}
+@media (min-width: 1024px) {
+  .pause-aside::before {
+    --cy: calc(var(--pause-iy, 0px) + var(--pause-dy, 0px) + var(--page-gutter) - var(--pause-line-top));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--pause-draw) * var(--cy)), transparent calc(var(--pause-draw) * var(--cy)), transparent calc(100% - var(--pause-draw) * (100% - var(--cy))), #000 calc(100% - var(--pause-draw) * (100% - var(--cy))));
+            mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--pause-draw) * var(--cy)), transparent calc(var(--pause-draw) * var(--cy)), transparent calc(100% - var(--pause-draw) * (100% - var(--cy))), #000 calc(100% - var(--pause-draw) * (100% - var(--cy))));
+  }
+}
