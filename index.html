@@ -169,8 +169,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=42e23a85" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Inter:ital,wght@0,400..700;1,400..700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=e8aeea37" />
   <!-- The landing field's JPEG fallback — PHONES ONLY since 2026-09, so the
        preload is gated to match the <picture> in <main>. Without the media
        attribute this fetches 1.4MB on every desktop and tablet visit for an
@@ -290,14 +290,27 @@
         <span class="pause-links-sep" aria-hidden="true">/</span>
         <a href="https://github.com/ammerallj" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
       </nav>
-      <button type="button" class="top-nav-link" data-about-toggle aria-controls="about-page" aria-expanded="false"><span class="top-nav-label" data-text="About">About</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
+      <div class="top-nav-actions">
+        <button type="button" class="top-nav-link" data-about-toggle aria-controls="about-page" aria-expanded="false"><span class="top-nav-label" data-text="About">About</span><svg class="top-nav-stroke" viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M46 0.5H73A18.5 18.5 0 0 1 73 37.5H19A18.5 18.5 0 0 1 19 0.5Z" pathLength="1" vector-effect="non-scaling-stroke" /></svg></button>
+        <div class="top-contact">
+          <button type="button" class="top-nav-link top-contact-toggle" aria-expanded="false" aria-controls="top-contact-menu"><span class="top-nav-label" data-text="Contact">Contact</span></button>
+          <div class="top-contact-menu" id="top-contact-menu" inert>
+            <a href="mailto:ammerallj@gmail.com">ammerallj@gmail.com</a>
+            <a href="https://www.linkedin.com/in/ammerallj/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+            <a href="https://github.com/ammerallj" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <section class="pause" aria-labelledby="pause-heading" id="paused" data-lenis-prevent>
       <div class="site-container pause-inner">
         <div class="pause-lead">
-        <h1 class="pause-message" id="pause-heading">Designing complex workflows and the foundations that help them scale across products.<br> <em>Built to work for everyone.</em></h1>
-        <button type="button" class="pause-cta" data-portfolio-open aria-controls="portfolio-page"><span>Selected work</span><span class="pause-cta-arrow" aria-hidden="true">&rarr;</span></button>
+        <div class="pause-head">
+        <h1 class="pause-message" id="pause-heading">Deciding what should feel familiar across products and where a different approach makes sense.</h1>
+        <p class="pause-aside"><span class="pause-aside-text">Designed with everyone in mind. I make complex products feel more connected by building shared foundations that teams can use as their products grow.</span></p>
+        </div>
+        <div class="pause-cta-row"><button type="button" class="pause-cta" data-portfolio-open aria-controls="portfolio-page"><span>Selected work</span><span class="pause-cta-arrow" aria-hidden="true">&rarr;</span></button><span class="pause-rule" aria-hidden="true"></span></div>
         </div>
         <div class="pause-support">
         <div class="pause-meta">
@@ -488,6 +501,6 @@
     })();
   </script>
 
-  <script src="js/main.js?v=ccc5d713" defer></script>
+  <script src="js/main.js?v=75c7904b" defer></script>
 </body>
 </html>

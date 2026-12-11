@@ -54,6 +54,56 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
 }
 
 .pause-lead { grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; /* headline to button */ }
+/* headline + a tapering vertical hairline + a line of body text to its right */
+.pause-head { display: flex; align-items: stretch; gap: 64px; } /* headline to the vertical line; the body text sits the same 64px beyond it (padding-left on .pause-aside) */
+/* the headline box is shrunk to its widest line (js: initCrosshair), so the gap to the vertical line equals the gap between the line and the body text */
+.pause-head .pause-message { flex: 0 0 auto; }
+.pause-aside {
+  --pause-line-top: 72px; /* page y where the vertical line begins: clear of the top nav */
+  flex: 0 0 auto;
+  width: 500px;
+  align-self: stretch;
+  display: block;
+  margin: 0;
+  padding-left: 64px;
+  font-size: var(--size-base);
+  line-height: 1.4;
+}
+/* the line runs the full height of the page, solid at the top and tapering to nothing at the bottom */
+/* the text drops below the headline into the lower-right quadrant: top: 100% is the headline's height, then
+   the lead's 32px gap + the rule's 66px offset below the row's top + a 24px inset under the horizontal line */
+.pause-aside-text { display: block; position: relative; top: calc(100% + 32px + 102px + 64px); }
+/* The second spotlight: the same soft white orb the headline has, behind the body text. */
+.pause-aside-text { isolation: isolate; }
+.pause-aside-text::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -3.5em -4.5em;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 30%, rgba(255, 255, 255, 0.4) 62%, rgba(255, 255, 255, 0.12) 82%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+.pause-aside::before {
+  content: '';
+  position: absolute; /* left unset: it starts where the text column does; the containing block is the frame (.pause-inner) */
+  margin-left: -64px;
+  top: calc(var(--pause-line-top) - var(--page-gutter)); /* starts below the top nav, so it never runs through the links */
+  bottom: calc(-1 * var(--page-gutter));
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) calc(var(--pause-iy, 0px) + var(--page-gutter) - var(--pause-line-top)), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the horizontal line */
+}
+/* a hairline under the button across the whole frame, solid at the left and tapering to nothing at the right.
+   Left unplaced vertically so it sits just below the button; the frame (.pause-inner) is its containing block. */
+.pause-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-top: 102px; /* the button's 38px plus a 64px gap (the same 64px as every other gap at the crossing): its static position is the row's top */
+  height: 1px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) var(--pause-ix, 0px), rgba(0, 0, 0, 0)); /* clear at both ends, full where it crosses the vertical line */
+  pointer-events: none;
+}
 .pause-cta {
   display: inline-flex;
   align-items: center;
@@ -97,7 +147,8 @@ html:has(body.is-paused), body.is-paused { overflow: hidden; height: 100%; }
   text-align: left;
   position: relative;
   isolation: isolate;
-  font-weight: 500;
+  font-family: 'PT Serif', Georgia, 'Times New Roman', serif; /* PT Serif ships 400 and 700 only */
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance; /* lines break to near-equal widths */
@@ -275,7 +326,7 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
    description takes the headline's width (the column is sized by the headline
    alone — contain: inline-size keeps the description's own text out of that
    sizing) and rests on the bottom edge, with the graph stacked above it. */
-@media (min-width: 769px) {
+@media (min-width: 1025px) { /* the crossing layout holds down to the largest tablet; below it only the horizontal line stays */
   /* Three rows: the headline sits in the middle one, centred on the frame; the
      support block (graph over description) takes the last and rests on the
      bottom edge, the group gap token still holding the seam above it. */
@@ -283,10 +334,11 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
   /* FIVE of the site's twelve columns (was eight): 5 x (100vw - 2 gutters - 11 x 20px)/12 + 4 x 20px,
      written against --page-gutter so it follows the gutter.
      The description follows, since it takes the headline's width. */
-  .pause-lead { justify-self: start; margin-left: calc(2 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 40px); /* indented two columns, like the reference */ max-width: calc(5 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 80px); }
+  .pause-lead { justify-self: start; margin-left: calc((100vw - 2 * var(--page-gutter) - 220px) / 12 + 20px); /* one column in: the column that starts nearest the END of "Jenna Ammerall" in the top nav */ max-width: none; }
+  .pause-message { max-width: calc(6 * (100vw - 2 * var(--page-gutter) - 220px) / 12 + 100px); } /* six columns */
   /* The headline + button are one group, centred on the space BETWEEN the top nav (~51px) and the footer
      row (~40px): the grid centres on the whole frame, so nudge it by half the difference. */
-  .pause-lead { align-self: center; margin-top: 11px; }
+  .pause-lead { align-self: center; margin-top: -120px; } /* raised: the headline, button and both hairlines ride up together */
   .pause-support { grid-row: 3; align-self: end; gap: var(--gap-content); }
   /* The graph is stood up in the LAST THIRD of the frame and centred vertically between the top nav
      and the footer hairline, as small dots. The headline lead rides above it. */
@@ -323,20 +375,11 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
     -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3), #000);
     mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3), #000);
   }
-  .pause-lead { position: relative; z-index: 1; }
+  .pause-lead { z-index: 1; } /* a grid item, so no position needed; it must not become the line's containing block */
   .pause-mind .pause-line { display: inline; }
   .pause-meta { display: block; }
   .pause-mind { max-width: none; contain: inline-size; }
-  /* a hairline across the whole frame, one line-gap above the footer row */
-  .pause-inner::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: calc(var(--size-sm) * 1.4 + var(--page-gutter)); /* as far above the row as the row is from the bottom edge */
-    height: 1px;
-    background: rgba(0, 0, 0, 0.5);
-  }
+
   /* the time sits on the frame's centre line, level with the line at each side */
   .pause-clock { position: absolute; right: var(--page-gutter); bottom: 0; } /* bottom-right of the footer row, on the same right gutter as About */
   .pause-place { justify-content: flex-end; } /* the place spells in from the same right edge */
@@ -344,12 +387,26 @@ a[href^="mailto:"].is-copied > *:not(.copy-reveal):not(.copy-orig) { opacity: 0;
 
 /* One screen at every size: tablets and phones let the italic line wrap, run the
    links in a row and tighten the seams, so the graph still lands inside the frame. */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .pause-inner { grid-template-columns: minmax(0, 1fr); }
   .pause .pause-message em { white-space: normal; }
   .pause-support { gap: var(--gap-content); margin-top: var(--gap-content); }
-  .pause-meta { gap: var(--gap-content); padding-top: var(--page-gutter); border-top: 1px solid rgba(0, 0, 0, 0.5); }
+  .pause-meta { gap: var(--gap-content); }
+  .pause-head { flex-direction: column; gap: var(--gap-content); }
+  .pause-aside { width: auto; padding-left: 0; }
+  .pause-aside-text { position: static; margin-top: 0; }
+  .pause-aside-text::before { display: none; }
+  .pause-aside::before { display: none; } /* no vertical line: only the horizontal one stays */
+  .pause-cta-row { padding-bottom: 64px; } /* room for the line, with the same gap above and below it */
+  .pause-rule { margin-top: calc(38px + 32px); }
   .pause-links { flex-direction: row; flex-wrap: wrap; gap: 4px 0.5em; }
+}
+/* Stacked layouts (tablets and phones): the role line and the time sit on the frame's bottom edge, like the desktop's.
+   (The phones' links now live in the [Menu].) */
+@media (max-width: 1024px) {
+  .pause-inner { position: relative; }
+  .pause-meta { position: absolute; left: var(--page-gutter); right: var(--page-gutter); bottom: var(--page-gutter); flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .pause-meta .pause-clock { flex: none; }
 }
 @media (max-height: 560px) {
   .pause-message { font-size: min(var(--section-title-size), 5.6svh, 8vw); }
@@ -450,7 +507,8 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
 /* The nav stays on at every width now: it carries Portfolio / Close, and the
    bottom link list no longer has its own copy. */
 @media (max-width: 680px) {
-  .top-nav { display: flex; gap: 32px; padding-inline: var(--page-gutter); }
+  .top-nav { display: flex; align-items: flex-start; gap: 32px; padding-inline: var(--page-gutter); }
+  .top-nav-actions { margin-top: 2.5px; } /* the links' 24px lines level with the name beside them */
   .top-nav-lead { flex: 1 1 auto; padding-right: 0; }
 }
 
@@ -475,6 +533,8 @@ button.top-nav-link:focus-visible { outline: 2px solid currentColor; outline-off
     scale 0.35s cubic-bezier(0.33, 1, 0.68, 1),
     visibility 0s linear 0.35s;
 }
+.pause { transition: color 0.9s ease, opacity 0.35s ease; }
+html.is-portfolio-open .pause { opacity: 0; } /* the home's type and lines would show through the email pill's hole */
 html.is-portfolio-open, html.is-about-open { overflow: hidden; } /* the home underneath does not scroll */
 html.is-portfolio-open .portfolio-page:not(.about-page),
 .portfolio-page.is-open {
@@ -491,7 +551,19 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* The Selected Work page's cream is its own layer so the email pill can be a HOLE in it, showing the
+   gradient underneath. initPortfolioHole (js/main.js) writes the hole's outline into --portfolio-hole. */
+.portfolio-page:not(.about-page) { background: transparent; }
+.portfolio-page:not(.about-page) .portfolio-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-bg);
+  clip-path: var(--portfolio-hole, none);
+}
 .portfolio-inner {
+  isolation: isolate;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -607,16 +679,15 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
 }
 @media (prefers-reduced-motion: reduce) { .pause-still-arrow { transition: none; } }
 
-/* Email as a black pill; the arrow nudges up-right on hover, as on the Messaging page's closing link. */
+/* Email as a pill-shaped window onto the gradient, with black type; the arrow nudges up-right on hover. */
 .portfolio-email {
   display: inline-block;
   margin-top: var(--gap-content);
   padding: 8px 16px;
   border-radius: 999px;
-  background: var(--color-black);
-  color: var(--color-white);
+  background: transparent; /* the cream behind it has a pill-shaped hole (--portfolio-hole) */
+  color: var(--color-black);
   text-decoration: none;
-  transition: background-color 0.3s ease;
 }
 .portfolio-email-arrow {
   display: inline-block;
@@ -627,7 +698,6 @@ html.is-portfolio-open .portfolio-page:not(.about-page),
   transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
-  .portfolio-email:hover { background: rgba(0, 0, 0, 0.85); }
   .portfolio-email:hover .portfolio-email-arrow { translate: 0.12em -0.12em; }
 }
 .portfolio-email:focus-visible { outline: 2px solid var(--color-black); outline-offset: 3px; }
@@ -942,13 +1012,41 @@ main:has(.case-closing-section) > .page-section { border-bottom: none; }
    elements' own transforms. Without JS or with reduced motion everything is simply there. */
 @keyframes pause-lead-in {
   from { opacity: 0; translate: 0 14px; }
-  to { opacity: 1; translate: 0 0; }
+  to { opacity: 1; translate: none; }
 }
 @keyframes pause-chrome-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-html.is-motion .pause-lead { animation: pause-lead-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+/* backwards, not both: a held translate would make the lead the line's containing block */
+html.is-motion .pause-lead { animation: pause-lead-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards; }
 html.is-motion .top-nav,
 html.is-motion .pause-meta,
 html.is-motion .pause .contact-commits { animation: pause-chrome-in 0.9s ease 1.2s both; }
+
+
+/* All widths: the nav reads [About / Contact]; Contact drops a menu with the email,
+   LinkedIn and GitHub (the centred link row is folded into it). */
+.top-nav-actions { display: flex; align-items: baseline; gap: 32px; justify-self: end; }
+.top-contact { position: relative; }
+.top-contact-menu {
+  position: absolute; top: calc(100% + 14px); right: 0;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  padding: 16px 20px; border-radius: 8px; white-space: nowrap;
+  background: rgba(251, 252, 248, 0.82);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  z-index: 96;
+}
+/* Same fade + slight scale as the Selected Work / About page, in and out. */
+.top-contact-menu {
+  transform-origin: top right;
+  opacity: 0; scale: 0.98; visibility: hidden;
+  transition:
+    opacity 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    scale 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0.35s;
+}
+.top-contact-menu.is-open { opacity: 1; scale: 1; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .top-contact-menu { transition: none; scale: 1; } }
+.top-contact-menu a { color: var(--color-black); font-size: var(--size-sm); text-decoration: underline; text-underline-offset: 0.2em; }
+.top-nav > .pause-links { display: none; } /* folded into Contact at every width */
