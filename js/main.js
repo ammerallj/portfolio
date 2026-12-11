@@ -1099,7 +1099,7 @@ const FIELD = {
     //   ramp) · cyan r .4738 ramp { mid .62, midAlpha .6 }.
     // ⚠️ lab/field-shader.html is NOT synced with this.
     { col: [0.902, 0.8, 0.9647], r: 0.36,   x: 0.10,  y: 0.375, a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // magenta #D64DCE lightened 22% (2026-12, contrast for black ink)
-    { col: [0.8667, 0.749, 0.9529], r: 0.36,   x: 0.93,  y: 0.45,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3 lightened 22%
+    { col: [0.8667, 0.749, 0.9529], r: 0.36,   x: 0.78,  y: 0.92,  a: 1.00, ramp: { mid: 0.60, midAlpha: 0.65 } }, // violet  #9238E3 lightened 22% (2026-12: was x .93 y .45; moved down-left to glow behind the body text in the lower-right quadrant)
     { col: [0.651, 0.7216, 0.5608], r: 0.6275, x: 0.590, y: 0.640, a: 1.00, ramp: { mid: 0.62, midAlpha: 0.72 } }, // red     #F93F3F
     { col: [0.5529, 0.7098, 0.6392], r: 0.48,   x: 0.547, y: 0.16,  a: 1.00, pulse: 0.15 }, // cyan #019FD8 (was r .42 y .08)
   ],
@@ -4679,6 +4679,88 @@ if (window.innerWidth <= 1024) {
 }
 
 initMotion();
+
+// DESKTOP/TABLET: the nav's "Contact" toggle drops a menu with the email, LinkedIn and GitHub.
+(function initTopContact() {
+  try {
+    const t = document.querySelector('.top-contact-toggle'), m = document.getElementById('top-contact-menu');
+    if (!t || !m) return;
+    const set = (open) => { m.classList.toggle('is-open', open); m.inert = !open; t.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    t.addEventListener('click', (e) => { e.stopPropagation(); set(!m.classList.contains('is-open')); });
+    document.addEventListener('click', (e) => { if (m.classList.contains('is-open') && !m.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) { set(false); t.focus(); } });
+  } catch (e) { /* decorative */ }
+})();
+
+// ============================================================
+// SELECTED WORK PAGE: the email pill is a hole in the page's cream, showing the gradient underneath.
+// The cream is .portfolio-inner::before; this writes its clip-path (the whole layer minus a pill) from the
+// pill's measured box. Offsets, not rects, so the page's open/close scale animation can't skew it.
+// ============================================================
+(function initPortfolioHole() {
+  try {
+    const inner = document.querySelector('.portfolio-page:not(.about-page) .portfolio-inner');
+    const pill = inner && inner.querySelector('.portfolio-email');
+    if (!pill) return;
+    const measure = () => {
+      const W = inner.offsetWidth, H = inner.scrollHeight;
+      const x = pill.offsetLeft, y = pill.offsetTop, w = pill.offsetWidth, h = pill.offsetHeight;
+      if (!W || !w) return;
+      const r = h / 2;
+      inner.style.setProperty('--portfolio-hole',
+        `path(evenodd, "M0 0H${W}V${H}H0Z M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z")`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(inner);
+    new MutationObserver(measure).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) { /* decorative */ }
+})();
+
+// ============================================================
+// LANDING CROSSHAIRS: the two hairlines are clear at the page's edges and strongest where they cross.
+// CSS can't know where that is (the headline block is centred and its height varies), so measure the
+// crossing and publish it as --pause-ix / --pause-iy on .pause-inner. Desktop only, above 1024 (the vertical line
+// is hidden on stacked layouts); without JS the lines just fade from one end.
+// ============================================================
+(function initCrosshair() {
+  try {
+    const inner = document.querySelector('.pause-inner');
+    const rule = inner && inner.querySelector('.pause-rule');
+    const aside = inner && inner.querySelector('.pause-aside');
+    if (!rule || !aside) return;
+    const wide = window.matchMedia('(min-width: 1025px)');
+    const measure = () => {
+      if (!wide.matches) {
+        inner.style.removeProperty('--pause-ix');
+        inner.style.removeProperty('--pause-iy');
+        const m = inner.querySelector('.pause-message');
+        if (m) m.style.width = '';
+        return;
+      }
+      // shrink the headline box to its widest line, so its right edge (not the column's) is what the line sits beside
+      const h1 = inner.querySelector('.pause-message');
+      if (h1) {
+        h1.style.width = '';
+        const range = document.createRange();
+        range.selectNodeContents(h1);
+        let right = 0;
+        for (const r of range.getClientRects()) right = Math.max(right, r.right);
+        const w = right - h1.getBoundingClientRect().left;
+        if (w > 0) h1.style.width = Math.ceil(w) + 'px';
+      }
+      const box = inner.getBoundingClientRect();
+      inner.style.setProperty('--pause-ix', (aside.getBoundingClientRect().left - box.left) + 'px');
+      inner.style.setProperty('--pause-iy', rule.offsetTop + 'px');
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  } catch (e) { /* decorative */ }
+})();
 
 // ============================================================
 // GITHUB COMMITS GRAPH — hover a square to see its month, day and count (2026-10, Jenna).
