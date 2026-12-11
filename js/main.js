@@ -4731,9 +4731,60 @@ initMotion();
     const rule = inner && inner.querySelector('.pause-rule');
     const aside = inner && inner.querySelector('.pause-aside');
     if (!rule || !aside) return;
-    const wide = window.matchMedia('(min-width: 1025px)');
+    const wide = window.matchMedia('(min-width: 1024px)');
+    // Drag the crossing: up to LIMIT px each way, headline / body / lines follow (desktop with a pointer only).
+    const LIMIT = 80;
+    const canDrag = window.matchMedia('(min-width: 1024px) and (hover: hover)');
+    const handle = document.createElement('div');
+    handle.className = 'pause-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    inner.appendChild(handle);
+    let dx = 0, dy = 0;
+    const apply = () => {
+      inner.style.setProperty('--pause-dx', dx + 'px');
+      inner.style.setProperty('--pause-dy', dy + 'px');
+      place();
+    };
+    function place() {
+      const ix = parseFloat(inner.style.getPropertyValue('--pause-ix')) || 0;
+      const iy = parseFloat(inner.style.getPropertyValue('--pause-iy')) || 0;
+      handle.style.left = (ix + dx) + 'px';
+      handle.style.top = (iy + dy) + 'px';
+    }
+    handle.addEventListener('pointerdown', (e) => {
+      if (!canDrag.matches) return;
+      e.preventDefault();
+      handle.setPointerCapture(e.pointerId);
+      handle.classList.add('is-dragging');
+      document.documentElement.classList.add('is-pause-dragging');
+      const sx = e.clientX - dx, sy = e.clientY - dy;
+      // the body must stay inside the page: cap the rightward drag at the room left of its right edge
+      const txt = inner.querySelector('.pause-aside-text');
+      const room = txt ? Math.max(0, inner.getBoundingClientRect().right - 20 - (txt.getBoundingClientRect().right - dx)) : LIMIT;
+      const maxDx = Math.min(LIMIT, room);
+      const move = (ev) => {
+        dx = Math.max(-LIMIT, Math.min(maxDx, ev.clientX - sx));
+        dy = Math.max(-LIMIT, Math.min(LIMIT, ev.clientY - sy));
+        apply();
+      };
+      const up = () => {
+        handle.classList.remove('is-dragging');
+        document.documentElement.classList.remove('is-pause-dragging');
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        handle.removeEventListener('pointercancel', up);
+      };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+      handle.addEventListener('pointercancel', up);
+    });
+    handle.addEventListener('dblclick', () => { dx = 0; dy = 0; apply(); });
+    canDrag.addEventListener('change', () => { if (!canDrag.matches) { dx = 0; dy = 0; apply(); } });
     const measure = () => {
       if (!wide.matches) {
+        dx = 0; dy = 0;
+        inner.style.removeProperty('--pause-dx');
+        inner.style.removeProperty('--pause-dy');
         inner.style.removeProperty('--pause-ix');
         inner.style.removeProperty('--pause-iy');
         const m = inner.querySelector('.pause-message');
@@ -4754,6 +4805,7 @@ initMotion();
       const box = inner.getBoundingClientRect();
       inner.style.setProperty('--pause-ix', (aside.getBoundingClientRect().left - box.left) + 'px');
       inner.style.setProperty('--pause-iy', rule.offsetTop + 'px');
+      place();
     };
     measure();
     window.addEventListener('resize', measure);
